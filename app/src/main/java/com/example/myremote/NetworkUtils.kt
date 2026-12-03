@@ -7,7 +7,8 @@ import java.net.NetworkInterface
 import java.util.Collections
 
 object NetworkUtils {
-    fun getIpAddress(context: Context): String {
+    fun getIpAddresses(context: Context): List<String> {
+        val found = LinkedHashSet<String>()
         try {
             val interfaces = Collections.list(NetworkInterface.getNetworkInterfaces())
             for (intf in interfaces) {
@@ -17,7 +18,7 @@ object NetworkUtils {
                         if (!addr.isLoopbackAddress && addr is Inet4Address) {
                             val hostAddress = addr.hostAddress
                             if (hostAddress != null && !hostAddress.startsWith("127.")) {
-                                return hostAddress
+                                found.add(hostAddress)
                             }
                         }
                     }
@@ -26,6 +27,25 @@ object NetworkUtils {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+        val wifiIp = readWifiIp(context)
+        if (wifiIp != null) found.add(wifiIp)
+        return found.sortedBy { privateRank(it) }
+    }
+
+    fun getIpAddress(context: Context): String {
+        return getIpAddresses(context).firstOrNull() ?: readWifiIp(context) ?: "127.0.0.1"
+    }
+
+    private fun privateRank(ip: String): Int {
+        return when {
+            ip.startsWith("192.168.") -> 0
+            ip.startsWith("10.") -> 1
+            ip.startsWith("172.") -> 2
+            else -> 3
+        }
+    }
+
+    private fun readWifiIp(context: Context): String? {
 
         try {
             val wifiManager = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
@@ -42,7 +62,6 @@ object NetworkUtils {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-
-        return "127.0.0.1"
+        return null
     }
 }

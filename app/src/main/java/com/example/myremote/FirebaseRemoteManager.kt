@@ -209,10 +209,12 @@ object FirebaseRemoteManager {
         isHostActive = true
 
         val roomRef = db.collection(COLLECTION_ROOMS).document(roomCode)
+        val ips = NetworkUtils.getIpAddresses(context)
         val hostData = mapOf(
             "hostOnline" to true,
             "lastUpdated" to System.currentTimeMillis(),
-            "ipAddress" to NetworkUtils.getIpAddress(context)
+            "ipAddress" to (ips.firstOrNull() ?: NetworkUtils.getIpAddress(context)),
+            "ipAddresses" to ips
         )
         roomRef.set(hostData, SetOptions.merge())
 
@@ -300,7 +302,7 @@ object FirebaseRemoteManager {
         roomCode: String,
         onFrameReceived: (Bitmap) -> Unit,
         onStatusChanged: (Boolean, String) -> Unit,
-        onHostIp: (String) -> Unit = {}
+        onHostIps: (List<String>) -> Unit = {}
     ) {
         val db = firestore ?: run {
             onStatusChanged(false, "Firebase not initialized. Check google-services.json.")
@@ -322,10 +324,14 @@ object FirebaseRemoteManager {
                 return@addSnapshotListener
             }
 
-            val hostIp = snapshot.getString("ipAddress").orEmpty()
-            if (!reportedHostIp && hostIp.isNotEmpty()) {
+            val listed = (snapshot.get("ipAddresses") as? List<*>)?.mapNotNull { it as? String }.orEmpty()
+            val hostIps = (listOf(snapshot.getString("ipAddress").orEmpty()) + listed)
+                .map { it.trim() }
+                .filter { it.isNotEmpty() && it != "127.0.0.1" }
+                .distinct()
+            if (!reportedHostIp && hostIps.isNotEmpty()) {
                 reportedHostIp = true
-                onHostIp(hostIp)
+                onHostIps(hostIps)
             }
 
             val isOnline = snapshot.getBoolean("hostOnline") ?: false

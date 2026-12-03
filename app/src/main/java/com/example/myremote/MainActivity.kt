@@ -627,17 +627,19 @@ class MainActivity : AppCompatActivity() {
                             Toast.makeText(this@MainActivity, statusMsg, Toast.LENGTH_SHORT).show()
                         }
                     }
-                }, { hostIp ->
-                    thread(name = "direct-probe") {
-                        if (!hostIsReachable(hostIp) || switchedToDirect) return@thread
-                        handler.post {
-                            if (switchedToDirect) return@post
-                            switchedToDirect = true
-                            FirebaseRemoteManager.disconnectController()
-                            imageViewRemote.visibility = View.GONE
-                            webViewRemote.visibility = View.VISIBLE
-                            webViewRemote.loadUrl("http://$hostIp:8080/")
-                            Toast.makeText(this@MainActivity, "Direct connection", Toast.LENGTH_SHORT).show()
+                }, { hostIps ->
+                    hostIps.forEach { hostIp ->
+                        thread(name = "direct-probe") {
+                            if (!hostIsReachable(hostIp)) return@thread
+                            handler.post {
+                                if (switchedToDirect) return@post
+                                switchedToDirect = true
+                                FirebaseRemoteManager.disconnectController()
+                                imageViewRemote.visibility = View.GONE
+                                webViewRemote.visibility = View.VISIBLE
+                                webViewRemote.loadUrl("http://$hostIp:8080/")
+                                Toast.makeText(this@MainActivity, "Direct connection", Toast.LENGTH_SHORT).show()
+                            }
                         }
                     }
                 })
