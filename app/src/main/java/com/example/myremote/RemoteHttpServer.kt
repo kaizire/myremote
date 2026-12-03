@@ -426,7 +426,7 @@ class RemoteHttpServer(
                 }
             } else {
                 try {
-                    Thread.sleep(2)
+                    Thread.sleep(1)
                 } catch (e: InterruptedException) {
                     break
                 }

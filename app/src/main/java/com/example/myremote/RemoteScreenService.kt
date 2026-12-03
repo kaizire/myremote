@@ -42,7 +42,6 @@ class RemoteScreenService : Service() {
     private var frameId: Long = 0
     private var captureThread: HandlerThread? = null
     private val encoding = AtomicBoolean(false)
-    private var lastEncodeNs = 0L
     private var paddedBitmap: Bitmap? = null
     private var tightBitmap: Bitmap? = null
     private var frameCanvas: Canvas? = null
@@ -138,7 +137,7 @@ class RemoteScreenService : Service() {
         val height = metrics.heightPixels.coerceAtLeast(1)
         val density = metrics.densityDpi
 
-        imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
+        imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 3)
         val thread = HandlerThread("remote-capture").also { it.start() }
         captureThread = thread
         val captureHandler = Handler(thread.looper)
@@ -190,10 +189,6 @@ class RemoteScreenService : Service() {
                     tight
                 }
 
-                val now = System.nanoTime()
-                if (now - lastEncodeNs < 50_000_000L) return@setOnImageAvailableListener
-                lastEncodeNs = now
-
                 val jpegBytes = encodeJpeg(frame)
                 latestJpegFrame = jpegBytes
                 frameId++
@@ -213,10 +208,7 @@ class RemoteScreenService : Service() {
 
     private fun encodeJpeg(bitmap: Bitmap): ByteArray {
         jpegBuffer.reset()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, jpegBuffer)
-        if (jpegBuffer.size() <= 650_000) return jpegBuffer.toByteArray()
-        jpegBuffer.reset()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 92, jpegBuffer)
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 72, jpegBuffer)
         return jpegBuffer.toByteArray()
     }
 
