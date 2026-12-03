@@ -123,8 +123,11 @@ class RemoteScreenService : Service() {
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getRealMetrics(metrics)
 
-        val width = metrics.widthPixels / 2
-        val height = metrics.heightPixels / 2
+        val maxEdge = 480
+        val longest = maxOf(metrics.widthPixels, metrics.heightPixels).coerceAtLeast(1)
+        val scale = minOf(1f, maxEdge.toFloat() / longest)
+        val width = (metrics.widthPixels * scale).toInt().coerceAtLeast(1)
+        val height = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
         val density = metrics.densityDpi
 
         imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 3)
@@ -162,7 +165,7 @@ class RemoteScreenService : Service() {
                 }
 
                 val os = ByteArrayOutputStream()
-                croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 45, os)
+                croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 30, os)
                 val jpegBytes = os.toByteArray()
                 latestJpegFrame = jpegBytes
                 frameId++
