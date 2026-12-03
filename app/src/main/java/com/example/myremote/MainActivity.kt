@@ -346,26 +346,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openAccessibilitySettings() {
-        AlertDialog.Builder(this)
-            .setTitle("My Remote is hidden")
-            .setMessage(
-                "Downloaded apps do not appear in Accessibility until restricted settings are allowed.\n\n" +
-                    "1. Tap App settings.\n" +
-                    "2. Tap the three-dot menu in the top corner.\n" +
-                    "3. Tap Allow restricted settings.\n" +
-                    "4. Come back and tap Open Accessibility. My Remote is under Installed apps."
-            )
-            .setPositiveButton("App settings") { _, _ ->
-                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                    data = android.net.Uri.fromParts("package", packageName, null)
-                }
-                startActivity(intent)
-            }
-            .setNeutralButton("Open Accessibility") { _, _ ->
-                openAccessibilityServicePage()
-            }
-            .setNegativeButton("Close", null)
-            .show()
+        openAccessibilityServicePage()
     }
 
     private fun openAccessibilityServicePage() {
