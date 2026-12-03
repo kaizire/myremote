@@ -61,6 +61,14 @@ class RemoteScreenService : Service() {
             startForegroundServiceNotification()
             startScreenCapture(resultCode, resultData)
             startHttpServer()
+            
+            // Start Firebase Online Host Session
+            FirebaseRemoteManager.init(this)
+            val roomCode = FirebaseRemoteManager.getOrCreateRoomCode(this)
+            FirebaseRemoteManager.startHostSession(this, roomCode) { cmd, x, y, x2, y2 ->
+                handleFirebaseCommand(cmd, x, y, x2, y2)
+            }
+            
             isServiceRunning = true
         } else {
             stopSelf()
@@ -153,7 +161,13 @@ class RemoteScreenService : Service() {
 
                 val os = ByteArrayOutputStream()
                 croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 60, os)
-                latestJpegFrame = os.toByteArray()
+                val jpegBytes = os.toByteArray()
+                latestJpegFrame = jpegBytes
+
+                val roomCode = FirebaseRemoteManager.currentRoomCode
+                if (roomCode.isNotEmpty()) {
+                    FirebaseRemoteManager.publishFrame(roomCode, jpegBytes)
+                }
 
                 if (croppedBitmap != bitmap) {
                     bitmap.recycle()
@@ -172,9 +186,50 @@ class RemoteScreenService : Service() {
         httpServer?.start()
     }
 
+    private fun handleFirebaseCommand(cmd: String, x: Float?, y: Float?, x2: Float?, y2: Float?) {
+        val windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        val metrics = DisplayMetrics()
+        @Suppress("DEPRECATION")
+        windowManager.defaultDisplay.getRealMetrics(metrics)
+
+        when (cmd) {
+            "screen_off" -> {
+                val success = RemoteAccessibilityService.instance?.lockScreen() ?: false
+                if (!success) {
+                    val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as android.app.admin.DevicePolicyManager
+                    val compName = android.content.ComponentName(this, RemoteDeviceAdminReceiver::class.java)
+                    if (dpm.isAdminActive(compName)) {
+                        dpm.lockNow()
+                    }
+                }
+            }
+            "screen_on" -> {
+                val intent = Intent(this, WakeActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                }
+                startActivity(intent)
+            }
+            "power_menu" -> RemoteAccessibilityService.instance?.openPowerMenu()
+            "back" -> RemoteAccessibilityService.instance?.pressBack()
+            "home" -> RemoteAccessibilityService.instance?.pressHome()
+            "recents" -> RemoteAccessibilityService.instance?.pressRecents()
+            "tap" -> {
+                if (x != null && y != null) {
+                    RemoteAccessibilityService.instance?.tap(x, y, metrics.widthPixels, metrics.heightPixels)
+                }
+            }
+            "swipe" -> {
+                if (x != null && y != null && x2 != null && y2 != null) {
+                    RemoteAccessibilityService.instance?.swipe(x, y, x2, y2, 300, metrics.widthPixels, metrics.heightPixels)
+                }
+            }
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         isServiceRunning = false
+        FirebaseRemoteManager.stopHostSession(FirebaseRemoteManager.currentRoomCode)
         httpServer?.stop()
         virtualDisplay?.release()
         imageReader?.close()

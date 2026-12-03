@@ -28,8 +28,9 @@
 
     <!-- Controller Mode -->
     <string name="controller_title">Remote Device Controller</string>
-    <string name="controller_subtitle">View and control another phone on your local network.</string>
-    <string name="target_ip_hint">Target IP (e.g., 192.168.1.5:8080)</string>
+    <string name="controller_subtitle">View and control another phone on local network or online.</string>
+    <string name="target_ip_hint">Target IP (192.168...) or Room Code (839201)</string>
+    <string name="online_room_code">Online Room Code (4G/5G/Internet):</string>
     <string name="connect">Connect</string>
     <string name="disconnect">Disconnect</string>
 

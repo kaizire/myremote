@@ -1,0 +1,304 @@
+package com.example.myremote
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.os.Handler
+import android.os.Looper
+import android.util.Base64
+import android.util.Log
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.SetOptions
+import java.io.ByteArrayOutputStream
+import java.util.UUID
+
+object FirebaseRemoteManager {
+    private const val TAG = "FirebaseRemoteManager"
+    private const val COLLECTION_ROOMS = "remote_rooms"
+    private const val COLLECTION_COMMANDS = "commands"
+    private const val COLLECTION_HOSTS = "hosts"
+
+    private var firestore: FirebaseFirestore? = null
+    private var auth: FirebaseAuth? = null
+    private var hostCommandListener: ListenerRegistration? = null
+    private var controllerRoomListener: ListenerRegistration? = null
+
+    @Volatile
+    var currentRoomCode: String = ""
+        private set
+
+    @Volatile
+    var isHostActive: Boolean = false
+        private set
+
+    private var lastFrameTime = 0L
+    private const val FRAME_INTERVAL_MS = 250L
+
+    fun init(context: Context): Boolean {
+        return try {
+            firestore = FirebaseFirestore.getInstance()
+            auth = FirebaseAuth.getInstance()
+            true
+        } catch (e: Exception) {
+            Log.e(TAG, "Firebase initialization error: ${e.message}")
+            false
+        }
+    }
+
+    fun getCurrentUser(): FirebaseUser? {
+        return auth?.currentUser
+    }
+
+    fun signUpHostAccount(email: String, pass: String, onResult: (Boolean, String) -> Unit) {
+        val a = auth ?: run {
+            onResult(false, "Firebase Auth not initialized")
+            return
+        }
+        a.createUserWithEmailAndPassword(email, pass)
+            .addOnSuccessListener { result ->
+                val user = result.user
+                if (user != null && currentRoomCode.isNotEmpty()) {
+                    saveHostProfile(user, currentRoomCode)
+                }
+                onResult(true, "Host account created: ${user?.email}")
+            }
+            .addOnFailureListener { e ->
+                onResult(false, "Sign Up Failed: ${e.message}")
+            }
+    }
+
+    fun signInHostAccount(email: String, pass: String, onResult: (Boolean, String) -> Unit) {
+        val a = auth ?: run {
+            onResult(false, "Firebase Auth not initialized")
+            return
+        }
+        a.signInWithEmailAndPassword(email, pass)
+            .addOnSuccessListener { result ->
+                val user = result.user
+                if (user != null && currentRoomCode.isNotEmpty()) {
+                    saveHostProfile(user, currentRoomCode)
+                }
+                onResult(true, "Logged in as: ${user?.email}")
+            }
+            .addOnFailureListener { e ->
+                onResult(false, "Sign In Failed: ${e.message}")
+            }
+    }
+
+    fun signInAnonymously(onResult: (Boolean, String) -> Unit) {
+        val a = auth ?: run {
+            onResult(false, "Firebase Auth not initialized")
+            return
+        }
+        a.signInAnonymously()
+            .addOnSuccessListener { result ->
+                val user = result.user
+                if (user != null && currentRoomCode.isNotEmpty()) {
+                    saveHostProfile(user, currentRoomCode)
+                }
+                onResult(true, "Signed in as Guest Host")
+            }
+            .addOnFailureListener { e ->
+                onResult(false, "Guest sign-in failed: ${e.message}")
+            }
+    }
+
+    fun signOutHostAccount() {
+        auth?.signOut()
+    }
+
+    private fun saveHostProfile(user: FirebaseUser, roomCode: String) {
+        val db = firestore ?: return
+        val hostData = mapOf(
+            "uid" to user.uid,
+            "email" to (user.email ?: "Guest Host"),
+            "isAnonymous" to user.isAnonymous,
+            "roomCode" to roomCode,
+            "deviceModel" to "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}",
+            "lastActive" to System.currentTimeMillis()
+        )
+        db.collection(COLLECTION_HOSTS).document(user.uid).set(hostData, SetOptions.merge())
+    }
+
+    fun getOrCreateRoomCode(context: Context): String {
+        val prefs = context.getSharedPreferences("my_remote_prefs", Context.MODE_PRIVATE)
+        val savedCode = prefs.getString("room_code", null)
+        val code = if (savedCode.isNullOrEmpty()) {
+            val newCode = (100000..999999).random().toString()
+            prefs.edit().putString("room_code", newCode).apply()
+            newCode
+        } else {
+            savedCode
+        }
+        currentRoomCode = code
+        return code
+    }
+
+    fun startHostSession(context: Context, roomCode: String, onCommandReceived: (String, Float?, Float?, Float?, Float?) -> Unit) {
+        val db = firestore ?: return
+        currentRoomCode = roomCode
+        isHostActive = true
+
+        val roomRef = db.collection(COLLECTION_ROOMS).document(roomCode)
+        val hostData = mapOf(
+            "hostOnline" to true,
+            "lastUpdated" to System.currentTimeMillis(),
+            "ipAddress" to NetworkUtils.getIpAddress(context)
+        )
+        roomRef.set(hostData, SetOptions.merge())
+
+        // Listen for incoming commands
+        hostCommandListener?.remove()
+        hostCommandListener = roomRef.collection(COLLECTION_COMMANDS)
+            .whereEqualTo("processed", false)
+            .addSnapshotListener { snapshot, e ->
+                if (e != null) {
+                    Log.e(TAG, "Host command listen error", e)
+                    return@addSnapshotListener
+                }
+                if (snapshot == null || snapshot.isEmpty) return@addSnapshotListener
+
+                for (doc in snapshot.documents) {
+                    val cmd = doc.getString("command") ?: continue
+                    val x = doc.getDouble("x")?.toFloat()
+                    val y = doc.getDouble("y")?.toFloat()
+                    val x2 = doc.getDouble("x2")?.toFloat()
+                    val y2 = doc.getDouble("y2")?.toFloat()
+
+                    // Mark as processed
+                    doc.reference.update("processed", true)
+
+                    onCommandReceived(cmd, x, y, x2, y2)
+                }
+            }
+    }
+
+    fun publishFrame(roomCode: String, jpegBytes: ByteArray) {
+        val db = firestore ?: return
+        if (!isHostActive || roomCode.isEmpty()) return
+
+        val now = System.currentTimeMillis()
+        if (now - lastFrameTime < FRAME_INTERVAL_MS) return
+        lastFrameTime = now
+
+        try {
+            val base64Frame = Base64.encodeToString(jpegBytes, Base64.NO_WRAP)
+            val roomRef = db.collection(COLLECTION_ROOMS).document(roomCode)
+            val update = mapOf(
+                "screenFrameBase64" to base64Frame,
+                "lastUpdated" to now
+            )
+            roomRef.set(update, SetOptions.merge())
+        } catch (e: Exception) {
+            Log.e(TAG, "Publish frame error", e)
+        }
+    }
+
+    fun stopHostSession(roomCode: String) {
+        isHostActive = false
+        hostCommandListener?.remove()
+        hostCommandListener = null
+
+        val db = firestore ?: return
+        if (roomCode.isNotEmpty()) {
+            val roomRef = db.collection(COLLECTION_ROOMS).document(roomCode)
+            roomRef.update("hostOnline", false)
+        }
+    }
+
+    fun connectAsController(
+        roomCode: String,
+        onFrameReceived: (Bitmap) -> Unit,
+        onStatusChanged: (Boolean, String) -> Unit
+    ) {
+        val db = firestore ?: run {
+            onStatusChanged(false, "Firebase not initialized. Check google-services.json.")
+            return
+        }
+
+        controllerRoomListener?.remove()
+
+        val roomRef = db.collection(COLLECTION_ROOMS).document(roomCode)
+        controllerRoomListener = roomRef.addSnapshotListener { snapshot, e ->
+            if (e != null) {
+                onStatusChanged(false, "Connection error: ${e.message}")
+                return@addSnapshotListener
+            }
+
+            if (snapshot == null || !snapshot.exists()) {
+                onStatusChanged(false, "Room $roomCode not found")
+                return@addSnapshotListener
+            }
+
+            val isOnline = snapshot.getBoolean("hostOnline") ?: false
+            if (!isOnline) {
+                onStatusChanged(false, "Host is offline")
+                return@addSnapshotListener
+            }
+
+            val base64Frame = snapshot.getString("screenFrameBase64")
+            if (!base64Frame.isNull_or_empty()) {
+                try {
+                    val bytes = Base64.decode(base64Frame, Base64.DEFAULT)
+                    val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                    if (bitmap != null) {
+                        onFrameReceived(bitmap)
+                    }
+                } catch (ex: Exception) {
+                    Log.e(TAG, "Frame decode error", ex)
+                }
+            }
+
+            onStatusChanged(true, "Connected Online via Room $roomCode")
+        }
+    }
+
+    fun disconnectController() {
+        controllerRoomListener?.remove()
+        controllerRoomListener = null
+    }
+
+    fun sendRemoteCommand(
+        roomCode: String,
+        command: String,
+        x: Float? = null,
+        y: Float? = null,
+        x2: Float? = null,
+        y2: Float? = null,
+        onResult: (Boolean, String) -> Unit
+    ) {
+        val db = firestore ?: run {
+            onResult(false, "Firebase not initialized")
+            return
+        }
+
+        val commandData = mapOf(
+            "command" to command,
+            "x" to x,
+            "y" to y,
+            "x2" to x2,
+            "y2" to y2,
+            "timestamp" to System.currentTimeMillis(),
+            "senderId" to UUID.randomUUID().toString(),
+            "processed" to false
+        )
+
+        db.collection(COLLECTION_ROOMS)
+            .document(roomCode)
+            .collection(COLLECTION_COMMANDS)
+            .add(commandData)
+            .addOnSuccessListener {
+                onResult(true, "Command $command sent online")
+            }
+            .addOnFailureListener { e ->
+                onResult(false, "Failed to send command: ${e.message}")
+            }
+    }
+
+    private fun String?.isNull_or_empty(): Boolean = this == null || this.isEmpty()
+}

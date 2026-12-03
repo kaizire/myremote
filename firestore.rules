@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /remote_rooms/{roomCode} {
+      allow read, write: if true;
+
+      match /commands/{commandId} {
+        allow read, write: if true;
+      }
+
+      match /devices/{deviceId} {
+        allow read, write: if true;
+      }
+    }
+  }
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Remote - Online Firebase Controller</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 12px;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 480px;
+            margin-bottom: 12px;
+        }
+        h1 { font-size: 1.3rem; color: #38bdf8; }
+        .badge {
+            background: #3b82f6;
+            color: #ffffff;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 480px;
+            width: 100%;
+            gap: 12px;
+        }
+        .room-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 12px;
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            border: 1px solid #334155;
+        }
+        input[type="text"] {
+            flex: 1;
+            background: #0f172a;
+            border: 1px solid #475569;
+            color: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        .btn-connect {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-connect:active { background: #0369a1; }
+
+        .screen-wrapper {
+            position: relative;
+            border: 3px solid #334155;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+            width: 100%;
+            min-height: 250dp;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .screen-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        .placeholder-text {
+            color: #64748b;
+            font-size: 0.9rem;
+            padding: 40px;
+            text-align: center;
+        }
+        .controls-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        button.action-btn {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #475569;
+            padding: 12px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        button.action-btn:active {
+            transform: scale(0.95);
+            background: #334155;
+        }
+        .btn-danger { background: #7f1d1d; border-color: #991b1b; color: #fecaca; }
+        .btn-success { background: #14532d; border-color: #166534; color: #bbf7d0; }
+        .btn-warning { background: #854d0e; border-color: #a16207; color: #fef08a; }
+
+        #status-msg {
+            font-size: 0.8rem;
+            color: #38bdf8;
+            text-align: center;
+            min-height: 1.2em;
+        }
+
+        .download-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 12px;
+            padding: 14px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #38bdf8;
+            box-shadow: 0 4px 15px rgba(56,189,248,0.15);
+            margin-top: 4px;
+        }
+        .download-info h3 {
+            font-size: 0.95rem;
+            color: #38bdf8;
+            margin-bottom: 2px;
+        }
+        .download-info p {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        .btn-download {
+            background: #22c55e;
+            color: #052e16;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 8px rgba(34,197,94,0.3);
+            transition: transform 0.1s ease;
+        }
+        .btn-download:active {
+            transform: scale(0.96);
+            background: #16a34a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📱 My Remote - Online</h1>
+        <span class="badge">FIREBASE</span>
+    </header>
+
+    <div class="container">
+        <!-- Download APK Online Card -->
+        <div class="download-card">
+            <div class="download-info">
+                <h3>📱 Get Host App</h3>
+                <p>Install on the phone you want to control.</p>
+            </div>
+            <a href="/myremote.apk" download="myremote.apk" class="btn-download">
+                📥 Download APK
+            </a>
+        </div>
+
+        <div class="room-card">
+            <input type="text" id="roomCodeInput" placeholder="ENTER ROOM CODE (e.g. 839201)" maxlength="6" />
+            <button class="btn-connect" onclick="connectRoom()">Connect</button>
+        </div>
+
+        <div id="status-msg">Enter host phone's 6-digit Room Code to connect online</div>
+
+        <div class="screen-wrapper">
+            <img id="screen" class="screen-img" style="display:none;" alt="Live Screen Stream" />
+            <div id="placeholder" class="placeholder-text">Enter Room Code above and tap Connect</div>
+        </div>
+
+        <div class="controls-grid">
+            <button class="action-btn btn-danger" onclick="sendCmd('screen_off')">⚡ Screen Off</button>
+            <button class="action-btn btn-success" onclick="sendCmd('screen_on')">💡 Screen On</button>
+            <button class="action-btn btn-warning" onclick="sendCmd('power_menu')">🔌 Power Menu</button>
+
+            <button class="action-btn" onclick="sendCmd('back')">🔙 Back</button>
+            <button class="action-btn" onclick="sendCmd('home')">🏠 Home</button>
+            <button class="action-btn" onclick="sendCmd('recents')">📱 Recents</button>
+        </div>
+    </div>
+
+    <!-- Firebase JS App, Auth & Firestore SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummyApiKeyForMyRemoteAppSetup123",
+            projectId: "myremote-app",
+            firestoreDatabaseUrl: "https://myremote-app.firebaseio.com"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Auto sign in anonymously for controllers
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                signInAnonymously(auth).catch((err) => console.log("Auth notice:", err));
+            }
+        });
+
+        let activeRoomCode = "";
+        let roomUnsubscribe = null;
+
+        const roomInput = document.getElementById("roomCodeInput");
+        const statusMsg = document.getElementById("status-msg");
+        const screenImg = document.getElementById("screen");
+        const placeholder = document.getElementById("placeholder");
+
+        window.connectRoom = function() {
+            const code = roomInput.value.trim();
+            if (code.length !== 6) {
+                statusMsg.innerText = "Please enter a valid 6-digit Room Code";
+                return;
+            }
+
+            if (roomUnsubscribe) roomUnsubscribe();
+
+            activeRoomCode = code;
+            statusMsg.innerText = `Connecting to Online Room ${code}...`;
+
+            const roomRef = doc(db, "remote_rooms", code);
+            roomUnsubscribe = onSnapshot(roomRef, (docSnap) => {
+                if (!docSnap.exists()) {
+                    statusMsg.innerText = `Room ${code} not found. Is host online?`;
+                    return;
+                }
+                const data = docSnap.data();
+                if (!data.hostOnline) {
+                    statusMsg.innerText = `Host phone (Room ${code}) is offline`;
+                    return;
+                }
+
+                if (data.screenFrameBase64) {
+                    screenImg.src = "data:image/jpeg;base64," + data.screenFrameBase64;
+                    screenImg.style.display = "block";
+                    placeholder.style.display = "none";
+                    statusMsg.innerText = `Connected Online to Room ${code}`;
+                }
+            }, (err) => {
+                statusMsg.innerText = "Connection error: " + err.message;
+            });
+        };
+
+        window.sendCmd = async function(cmd, extra = {}) {
+            if (!activeRoomCode) {
+                alert("Connect to a Room Code first");
+                return;
+            }
+            try {
+                const cmdRef = collection(db, "remote_rooms", activeRoomCode, "commands");
+                await addDoc(cmdRef, {
+                    command: cmd,
+                    x: extra.x || null,
+                    y: extra.y || null,
+                    x2: extra.x2 || null,
+                    y2: extra.y2 || null,
+                    timestamp: Date.now(),
+                    processed: false
+                });
+                statusMsg.innerText = `Sent command: ${cmd}`;
+            } catch (e) {
+                statusMsg.innerText = "Error sending command: " + e.message;
+            }
+        };
+
+        // Touch & Drag Handling on Live Screen Image
+        let startX = 0, startY = 0, startTime = 0;
+
+        screenImg.addEventListener("pointerdown", (e) => {
+            const rect = screenImg.getBoundingClientRect();
+            startX = (e.clientX - rect.left) / rect.width;
+            startY = (e.clientY - rect.top) / rect.height;
+            startTime = Date.now();
+        });
+
+        screenImg.addEventListener("pointerup", (e) => {
+            const rect = screenImg.getBoundingClientRect();
+            const endX = (e.clientX - rect.left) / rect.width;
+            const endY = (e.clientY - rect.top) / rect.height;
+            const dx = Math.abs(endX - startX);
+            const dy = Math.abs(endY - startY);
+
+            if (dx < 0.05 && dy < 0.05) {
+                sendCmd("tap", { x: startX, y: startY });
+            } else {
+                sendCmd("swipe", { x: startX, y: startY, x2: endX, y2: endY });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -13,16 +13,20 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.view.MotionEvent
 import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -42,14 +46,21 @@ class MainActivity : AppCompatActivity() {
     // Host Mode Views
     private lateinit var tvServerStatus: TextView
     private lateinit var tvServerUrl: TextView
+    private lateinit var tvFirebaseRoomCode: TextView
     private lateinit var btnToggleServer: Button
     private lateinit var btnEnableAccessibility: Button
     private lateinit var btnEnableDeviceAdmin: Button
+
+    // Host Account Views
+    private lateinit var tvHostAccountEmail: TextView
+    private lateinit var btnHostAccountAuth: Button
+    private lateinit var btnHostAccountSignOut: Button
 
     // Controller Mode Views
     private lateinit var etTargetIp: EditText
     private lateinit var btnConnect: Button
     private lateinit var webViewRemote: WebView
+    private lateinit var imageViewRemote: ImageView
     private lateinit var btnCtrlScreenOff: Button
     private lateinit var btnCtrlScreenOn: Button
     private lateinit var btnCtrlPowerMenu: Button
@@ -109,16 +120,21 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        FirebaseRemoteManager.init(this)
+
         initViews()
         setupTabs()
         setupHostListeners()
+        setupAccountListeners()
         setupControllerListeners()
         setupAdminListeners()
+        setupImageViewTouchListener()
     }
 
     override fun onResume() {
         super.onResume()
         updateHostUi()
+        updateAccountUi()
         if (layoutAdminMode.visibility == View.VISIBLE) {
             updateAdminUi()
         }
@@ -137,13 +153,19 @@ class MainActivity : AppCompatActivity() {
 
         tvServerStatus = findViewById(R.id.tvServerStatus)
         tvServerUrl = findViewById(R.id.tvServerUrl)
+        tvFirebaseRoomCode = findViewById(R.id.tvFirebaseRoomCode)
         btnToggleServer = findViewById(R.id.btnToggleServer)
         btnEnableAccessibility = findViewById(R.id.btnEnableAccessibility)
         btnEnableDeviceAdmin = findViewById(R.id.btnEnableDeviceAdmin)
 
+        tvHostAccountEmail = findViewById(R.id.tvHostAccountEmail)
+        btnHostAccountAuth = findViewById(R.id.btnHostAccountAuth)
+        btnHostAccountSignOut = findViewById(R.id.btnHostAccountSignOut)
+
         etTargetIp = findViewById(R.id.etTargetIp)
         btnConnect = findViewById(R.id.btnConnect)
         webViewRemote = findViewById(R.id.webViewRemote)
+        imageViewRemote = findViewById(R.id.imageViewRemote)
         btnCtrlScreenOff = findViewById(R.id.btnCtrlScreenOff)
         btnCtrlScreenOn = findViewById(R.id.btnCtrlScreenOn)
         btnCtrlPowerMenu = findViewById(R.id.btnCtrlPowerMenu)
@@ -234,6 +256,96 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupAccountListeners() {
+        btnHostAccountAuth.setOnClickListener {
+            showAccountAuthDialog()
+        }
+
+        btnHostAccountSignOut.setOnClickListener {
+            FirebaseRemoteManager.signOutHostAccount()
+            updateAccountUi()
+            Toast.makeText(this, "Signed out of Host Account", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun updateAccountUi() {
+        val user = FirebaseRemoteManager.getCurrentUser()
+        if (user != null) {
+            val emailText = if (user.isAnonymous) "Signed in as Guest Host" else "Host Account: ${user.email}"
+            tvHostAccountEmail.text = emailText
+            btnHostAccountAuth.visibility = View.GONE
+            btnHostAccountSignOut.visibility = View.VISIBLE
+        } else {
+            tvHostAccountEmail.text = "Status: Not signed in"
+            btnHostAccountAuth.visibility = View.VISIBLE
+            btnHostAccountSignOut.visibility = View.GONE
+        }
+    }
+
+    private fun showAccountAuthDialog() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Host Phone Account")
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(50, 30, 50, 30)
+        }
+
+        val etEmail = EditText(this).apply {
+            hint = "Email Address"
+            inputType = android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        }
+        val etPassword = EditText(this).apply {
+            hint = "Password"
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+
+        layout.addView(etEmail)
+        layout.addView(etPassword)
+        builder.setView(layout)
+
+        builder.setPositiveButton("Sign In") { _, _ ->
+            val email = etEmail.text.toString().trim()
+            val pass = etPassword.text.toString().trim()
+            if (email.isNotEmpty() && pass.isNotEmpty()) {
+                FirebaseRemoteManager.signInHostAccount(email, pass) { success, msg ->
+                    handler.post {
+                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                        updateAccountUi()
+                    }
+                }
+            } else {
+                Toast.makeText(this, "Enter email and password", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        builder.setNegativeButton("Register") { _, _ ->
+            val email = etEmail.text.toString().trim()
+            val pass = etPassword.text.toString().trim()
+            if (email.isNotEmpty() && pass.isNotEmpty()) {
+                FirebaseRemoteManager.signUpHostAccount(email, pass) { success, msg ->
+                    handler.post {
+                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                        updateAccountUi()
+                    }
+                }
+            } else {
+                Toast.makeText(this, "Enter email and password", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        builder.setNeutralButton("Guest Sign In") { _, _ ->
+            FirebaseRemoteManager.signInAnonymously { success, msg ->
+                handler.post {
+                    Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                    updateAccountUi()
+                }
+            }
+        }
+
+        builder.show()
+    }
+
     private fun setupAdminListeners() {
         btnRefreshDevices.setOnClickListener {
             updateAdminUi()
@@ -280,15 +392,74 @@ class MainActivity : AppCompatActivity() {
         return urlStr
     }
 
+    private var touchDownX = 0f
+    private var touchDownY = 0f
+    private var touchDownTime = 0L
+
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    private fun setupImageViewTouchListener() {
+        imageViewRemote.setOnTouchListener { view, event ->
+            val roomCode = etTargetIp.text.toString().trim()
+            if (roomCode.length != 6 || !roomCode.all { it.isDigit() }) return@setOnTouchListener false
+
+            val viewWidth = view.width.toFloat()
+            val viewHeight = view.height.toFloat()
+            if (viewWidth <= 0 || viewHeight <= 0) return@setOnTouchListener false
+
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    touchDownX = event.x / viewWidth
+                    touchDownY = event.y / viewHeight
+                    touchDownTime = System.currentTimeMillis()
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    val upX = event.x / viewWidth
+                    val upY = event.y / viewHeight
+                    val dx = Math.abs(upX - touchDownX)
+                    val dy = Math.abs(upY - touchDownY)
+
+                    if (dx < 0.05f && dy < 0.05f) {
+                        FirebaseRemoteManager.sendRemoteCommand(roomCode, "tap", x = touchDownX, y = touchDownY) { _, _ -> }
+                    } else {
+                        FirebaseRemoteManager.sendRemoteCommand(roomCode, "swipe", x = touchDownX, y = touchDownY, x2 = upX, y2 = upY) { _, _ -> }
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
     private fun setupControllerListeners() {
         btnConnect.setOnClickListener {
             val rawInput = etTargetIp.text.toString().trim()
             if (rawInput.isEmpty()) {
-                Toast.makeText(this, "Please enter target IP address", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Enter target IP or Room Code", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            val formattedUrl = formatUrl(rawInput)
-            webViewRemote.loadUrl(formattedUrl)
+
+            if (rawInput.length == 6 && rawInput.all { it.isDigit() }) {
+                webViewRemote.visibility = View.GONE
+                imageViewRemote.visibility = View.VISIBLE
+                Toast.makeText(this, "Connecting Online to Room $rawInput...", Toast.LENGTH_SHORT).show()
+
+                FirebaseRemoteManager.connectAsController(rawInput, { bitmap ->
+                    handler.post {
+                        imageViewRemote.setImageBitmap(bitmap)
+                    }
+                }, { success, statusMsg ->
+                    handler.post {
+                        Toast.makeText(this@MainActivity, statusMsg, Toast.LENGTH_SHORT).show()
+                    }
+                })
+            } else {
+                FirebaseRemoteManager.disconnectController()
+                imageViewRemote.visibility = View.GONE
+                webViewRemote.visibility = View.VISIBLE
+                val formattedUrl = formatUrl(rawInput)
+                webViewRemote.loadUrl(formattedUrl)
+            }
         }
 
         btnCtrlScreenOff.setOnClickListener { sendRemoteCommand("screen_off") }
@@ -317,6 +488,9 @@ class MainActivity : AppCompatActivity() {
     private fun updateHostUi() {
         val isRunning = RemoteScreenService.isServiceRunning
         val ipAddress = NetworkUtils.getIpAddress(this)
+        val roomCode = FirebaseRemoteManager.getOrCreateRoomCode(this)
+
+        tvFirebaseRoomCode.text = "Online Room Code (4G/Internet): $roomCode"
 
         if (isRunning) {
             tvServerStatus.text = getString(R.string.server_running)
@@ -356,9 +530,19 @@ class MainActivity : AppCompatActivity() {
     private fun sendRemoteCommand(cmd: String) {
         val rawInput = etTargetIp.text.toString().trim()
         if (rawInput.isEmpty()) {
-            Toast.makeText(this, "Enter target IP first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Enter target IP or Room Code first", Toast.LENGTH_SHORT).show()
             return
         }
+
+        if (rawInput.length == 6 && rawInput.all { it.isDigit() }) {
+            FirebaseRemoteManager.sendRemoteCommand(rawInput, cmd) { success, msg ->
+                handler.post {
+                    Toast.makeText(this@MainActivity, msg, Toast.LENGTH_SHORT).show()
+                }
+            }
+            return
+        }
+
         var baseUrl = formatUrl(rawInput)
         if (baseUrl.endsWith("/")) {
             baseUrl = baseUrl.substring(0, baseUrl.length - 1)
@@ -376,7 +560,6 @@ class MainActivity : AppCompatActivity() {
 
                 val responseCode = connection.responseCode
                 if (responseCode == 200) {
-                    val responseText = connection.inputStream.bufferedReader().readText()
                     handler.post {
                         Toast.makeText(this@MainActivity, "Command executed: $cmd", Toast.LENGTH_SHORT).show()
                     }
