@@ -1,6 +1,6 @@
 # 📱 My Remote
 
-An Android application that allows you to remotely control your cellphone, view its live screen layout, turn the screen on/off, open the system power menu, and manage connected devices.
+An Android application that allows you to remotely control your device, view its live screen layout, turn the screen on/off, open the system power menu, and manage connected devices.
 
 ---
 
