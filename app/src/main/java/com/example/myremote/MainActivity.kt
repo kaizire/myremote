@@ -106,9 +106,25 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private var privilegeSetupActive = false
+    private var privilegePromptShowing = false
+    private var skippedPrivilegeSetup = false
+    private var notificationRequestForSetup = false
+    private var awaitingPrivilege: String? = null
+
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
+        if (notificationRequestForSetup) {
+            notificationRequestForSetup = false
+            if (!isGranted) {
+                Toast.makeText(this, "Notification permission required for background service", Toast.LENGTH_SHORT).show()
+            }
+            if (privilegeSetupActive) {
+                continueHostPrivileges("notifications")
+            }
+            return@registerForActivityResult
+        }
         if (isGranted) {
             requestScreenCapture()
         } else {
@@ -137,6 +153,13 @@ class MainActivity : AppCompatActivity() {
         updateAccountUi()
         if (layoutAdminMode.visibility == View.VISIBLE) {
             updateAdminUi()
+        }
+        if (privilegeSetupActive && awaitingPrivilege != null) {
+            val finished = awaitingPrivilege
+            awaitingPrivilege = null
+            continueHostPrivileges(finished)
+        } else if (!privilegeSetupActive) {
+            promptHostPrivileges()
         }
     }
 
@@ -242,18 +265,105 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnEnableAccessibility.setOnClickListener {
-            val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-            startActivity(intent)
+            openAccessibilitySettings()
         }
 
         btnEnableDeviceAdmin.setOnClickListener {
-            val compName = ComponentName(this, RemoteDeviceAdminReceiver::class.java)
-            val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
-                putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, compName)
-                putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Required to turn screen off / lock device remotely.")
-            }
-            startActivity(intent)
+            openDeviceAdminSettings()
         }
+    }
+
+    private fun isDeviceAdminActive(): Boolean {
+        val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        val compName = ComponentName(this, RemoteDeviceAdminReceiver::class.java)
+        return dpm.isAdminActive(compName)
+    }
+
+    private fun needsNotificationPermission(): Boolean {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun promptHostPrivileges() {
+        if (privilegePromptShowing || skippedPrivilegeSetup || privilegeSetupActive) return
+        if (RemoteAccessibilityService.isEnabled() && isDeviceAdminActive() && !needsNotificationPermission()) return
+
+        val missing = buildString {
+            append("Android cannot turn these on by itself when the app is installed. Allow each one on this phone.\n")
+            if (!RemoteAccessibilityService.isEnabled()) {
+                append("\n• Accessibility: touch, Back, Home, power menu, and lock")
+            }
+            if (!isDeviceAdminActive()) {
+                append("\n• Device admin: screen-off lock")
+            }
+            if (needsNotificationPermission()) {
+                append("\n• Notifications: keep the remote server running")
+            }
+        }
+        privilegePromptShowing = true
+        AlertDialog.Builder(this)
+            .setTitle("Allow remote control")
+            .setMessage(missing)
+            .setPositiveButton("Continue") { _, _ ->
+                privilegePromptShowing = false
+                privilegeSetupActive = true
+                continueHostPrivileges(null)
+            }
+            .setNegativeButton("Later") { _, _ ->
+                privilegePromptShowing = false
+                skippedPrivilegeSetup = true
+            }
+            .setOnCancelListener {
+                privilegePromptShowing = false
+                skippedPrivilegeSetup = true
+            }
+            .show()
+    }
+
+    private fun continueHostPrivileges(finished: String?) {
+        if (!privilegeSetupActive) return
+        if (needsNotificationPermission() && finished != "notifications") {
+            awaitingPrivilege = "notifications"
+            notificationRequestForSetup = true
+            requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            return
+        }
+        if (!RemoteAccessibilityService.isEnabled() && finished != "accessibility") {
+            awaitingPrivilege = "accessibility"
+            openAccessibilitySettings()
+            return
+        }
+        if (!isDeviceAdminActive() && finished != "admin") {
+            awaitingPrivilege = "admin"
+            openDeviceAdminSettings()
+            return
+        }
+        privilegeSetupActive = false
+        awaitingPrivilege = null
+        if (RemoteAccessibilityService.isEnabled() && isDeviceAdminActive() && !needsNotificationPermission()) {
+            Toast.makeText(this, "Remote control permissions are on. Start Remote Server to allow screen capture.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun openAccessibilitySettings() {
+        val component = ComponentName(this, RemoteAccessibilityService::class.java).flattenToString()
+        val args = Bundle().apply {
+            putString(":settings:fragment_args_key", component)
+        }
+        val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+            putExtra(":settings:fragment_args_key", component)
+            putExtra(":settings:show_fragment_args", args)
+        }
+        startActivity(intent)
+    }
+
+    private fun openDeviceAdminSettings() {
+        val compName = ComponentName(this, RemoteDeviceAdminReceiver::class.java)
+        val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+            putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, compName)
+            putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Required to turn screen off / lock device remotely.")
+        }
+        startActivity(intent)
     }
 
     private fun setupAccountListeners() {
