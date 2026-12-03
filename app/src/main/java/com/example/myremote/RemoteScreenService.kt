@@ -43,6 +43,7 @@ class RemoteScreenService : Service() {
     private var captureThread: HandlerThread? = null
     private val encoding = AtomicBoolean(false)
     private var lastEncodeNs = 0L
+    private var lastSample = 0
     private var paddedBitmap: Bitmap? = null
     private var tightBitmap: Bitmap? = null
     private var frameCanvas: Canvas? = null
@@ -134,7 +135,7 @@ class RemoteScreenService : Service() {
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getRealMetrics(metrics)
 
-        val targetWidth = minOf(metrics.widthPixels, 720).coerceAtLeast(1)
+        val targetWidth = minOf(metrics.widthPixels, 640).coerceAtLeast(1)
         val scale = targetWidth.toFloat() / metrics.widthPixels.coerceAtLeast(1)
         val width = targetWidth
         val height = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
@@ -162,10 +163,6 @@ class RemoteScreenService : Service() {
                 return@setOnImageAvailableListener
             }
             try {
-                val now = System.nanoTime()
-                if (now - lastEncodeNs < 50_000_000L) return@setOnImageAvailableListener
-                lastEncodeNs = now
-
                 val planes = image.planes
                 val buffer: ByteBuffer = planes[0].buffer
                 val pixelStride = planes[0].pixelStride
@@ -196,6 +193,13 @@ class RemoteScreenService : Service() {
                     tight
                 }
 
+                val sample = sampleFrame(frame)
+                val now = System.nanoTime()
+                if (sample == lastSample) return@setOnImageAvailableListener
+                if (now - lastEncodeNs < 40_000_000L) return@setOnImageAvailableListener
+                lastSample = sample
+                lastEncodeNs = now
+
                 val jpegBytes = encodeFrame(frame)
                 latestJpegFrame = jpegBytes
                 frameId++
@@ -213,12 +217,31 @@ class RemoteScreenService : Service() {
         }, captureHandler)
     }
 
+    private fun sampleFrame(bitmap: Bitmap): Int {
+        val w = bitmap.width
+        val h = bitmap.height
+        if (w <= 0 || h <= 0) return 0
+        var hash = 17
+        val stepX = (w / 20).coerceAtLeast(1)
+        val stepY = (h / 28).coerceAtLeast(1)
+        var y = stepY / 2
+        while (y < h) {
+            var x = stepX / 2
+            while (x < w) {
+                hash = 31 * hash + bitmap.getPixel(x, y)
+                x += stepX
+            }
+            y += stepY
+        }
+        return hash
+    }
+
     private fun encodeFrame(bitmap: Bitmap): ByteArray {
         jpegBuffer.reset()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 68, jpegBuffer)
-        if (jpegBuffer.size() > 160_000) {
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 48, jpegBuffer)
+        if (jpegBuffer.size() > 80_000) {
             jpegBuffer.reset()
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 52, jpegBuffer)
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 34, jpegBuffer)
         }
         return jpegBuffer.toByteArray()
     }
@@ -262,7 +285,7 @@ class RemoteScreenService : Service() {
             }
             "swipe" -> {
                 if (x != null && y != null && x2 != null && y2 != null) {
-                    RemoteAccessibilityService.instance?.swipe(x, y, x2, y2, 300, metrics.widthPixels, metrics.heightPixels)
+                    RemoteAccessibilityService.instance?.swipe(x, y, x2, y2, 120, metrics.widthPixels, metrics.heightPixels)
                 }
             }
         }

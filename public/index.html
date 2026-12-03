@@ -249,6 +249,30 @@
 
         let activeRoomCode = "";
         let roomUnsubscribe = null;
+        let frameBusy = false;
+        let pendingFrame = null;
+
+        function showLatestFrame(base64) {
+            pendingFrame = base64;
+            if (frameBusy) return;
+            frameBusy = true;
+            const data = pendingFrame;
+            const img = new Image();
+            img.onload = function() {
+                if (pendingFrame === data) {
+                    screenImg.src = img.src;
+                    pendingFrame = null;
+                    frameBusy = false;
+                } else {
+                    frameBusy = false;
+                    showLatestFrame(pendingFrame);
+                }
+            };
+            img.onerror = function() {
+                frameBusy = false;
+            };
+            img.src = "data:image/jpeg;base64," + data;
+        }
 
         const roomInput = document.getElementById("roomCodeInput");
         const statusMsg = document.getElementById("status-msg");
@@ -281,7 +305,7 @@
 
                 if (data.screenFrameBase64 && String(data.lastUpdated) !== screenImg.dataset.updated) {
                     screenImg.dataset.updated = String(data.lastUpdated);
-                    screenImg.src = "data:image/jpeg;base64," + data.screenFrameBase64;
+                    showLatestFrame(data.screenFrameBase64);
                     screenImg.style.display = "block";
                     placeholder.style.display = "none";
                     statusMsg.innerText = `Connected Online to Room ${code}`;
