@@ -12,7 +12,6 @@ import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.PixelFormat
-import android.graphics.Rect
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.media.ImageReader
@@ -44,7 +43,6 @@ class RemoteScreenService : Service() {
     private var captureThread: HandlerThread? = null
     private val encoding = AtomicBoolean(false)
     private var lastEncodeNs = 0L
-    private var uploadBitmap: Bitmap? = null
     private var paddedBitmap: Bitmap? = null
     private var tightBitmap: Bitmap? = null
     private var frameCanvas: Canvas? = null
@@ -136,7 +134,7 @@ class RemoteScreenService : Service() {
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getRealMetrics(metrics)
 
-        val targetWidth = minOf(metrics.widthPixels, 540).coerceAtLeast(1)
+        val targetWidth = minOf(metrics.widthPixels, 720).coerceAtLeast(1)
         val scale = targetWidth.toFloat() / metrics.widthPixels.coerceAtLeast(1)
         val width = targetWidth
         val height = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
@@ -195,16 +193,16 @@ class RemoteScreenService : Service() {
                 }
 
                 val now = System.nanoTime()
-                if (now - lastEncodeNs < 33_000_000L) return@setOnImageAvailableListener
+                if (now - lastEncodeNs < 50_000_000L) return@setOnImageAvailableListener
                 lastEncodeNs = now
 
-                val jpegBytes = encodeJpeg(frame, 55, 70_000, 40)
+                val jpegBytes = encodeJpeg(frame, 64, 120_000, 52)
                 latestJpegFrame = jpegBytes
                 frameId++
 
                 val roomCode = FirebaseRemoteManager.currentRoomCode
                 if (roomCode.isNotEmpty()) {
-                    FirebaseRemoteManager.publishFrame(roomCode, encodeUpload(frame))
+                    FirebaseRemoteManager.publishFrame(roomCode, jpegBytes)
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error processing frame", e)
@@ -213,29 +211,6 @@ class RemoteScreenService : Service() {
                 encoding.set(false)
             }
         }, captureHandler)
-    }
-
-    private fun encodeUpload(bitmap: Bitmap): ByteArray {
-        val targetW = 320
-        val target = if (bitmap.width <= targetW) {
-            bitmap
-        } else {
-            val targetH = (bitmap.height.toFloat() * targetW / bitmap.width).toInt().coerceAtLeast(1)
-            var scaled = uploadBitmap
-            if (scaled == null || scaled.width != targetW || scaled.height != targetH) {
-                scaled?.recycle()
-                scaled = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.RGB_565)
-                uploadBitmap = scaled
-            }
-            Canvas(scaled).drawBitmap(
-                bitmap,
-                Rect(0, 0, bitmap.width, bitmap.height),
-                Rect(0, 0, targetW, targetH),
-                null
-            )
-            scaled
-        }
-        return encodeJpeg(target, 28, 18_000, 20)
     }
 
     private fun encodeJpeg(bitmap: Bitmap, quality: Int, limit: Int, fallback: Int): ByteArray {
@@ -307,8 +282,6 @@ class RemoteScreenService : Service() {
         tightBitmap?.recycle()
         paddedBitmap = null
         tightBitmap = null
-        uploadBitmap?.recycle()
-        uploadBitmap = null
         frameCanvas = null
         mediaProjection?.stop()
         Log.d(TAG, "Service destroyed")
