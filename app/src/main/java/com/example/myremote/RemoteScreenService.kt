@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
@@ -17,6 +18,8 @@ import android.media.ImageReader
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.os.Build
+import android.os.Handler
+import android.os.HandlerThread
 import android.os.IBinder
 import android.util.DisplayMetrics
 import android.util.Log
@@ -24,6 +27,7 @@ import android.view.WindowManager
 import androidx.core.app.NotificationCompat
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
+import java.util.concurrent.atomic.AtomicBoolean
 
 class RemoteScreenService : Service() {
 
@@ -36,6 +40,13 @@ class RemoteScreenService : Service() {
     private var latestJpegFrame: ByteArray? = null
     @Volatile
     private var frameId: Long = 0
+    private var captureThread: HandlerThread? = null
+    private val encoding = AtomicBoolean(false)
+    private var lastEncodeNs = 0L
+    private var paddedBitmap: Bitmap? = null
+    private var tightBitmap: Bitmap? = null
+    private var frameCanvas: Canvas? = null
+    private val jpegBuffer = ByteArrayOutputStream(96 * 1024)
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -123,13 +134,16 @@ class RemoteScreenService : Service() {
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getRealMetrics(metrics)
 
-        val targetWidth = minOf(metrics.widthPixels, 1080).coerceAtLeast(1)
+        val targetWidth = minOf(metrics.widthPixels, 720).coerceAtLeast(1)
         val scale = targetWidth.toFloat() / metrics.widthPixels.coerceAtLeast(1)
         val width = targetWidth
         val height = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
         val density = metrics.densityDpi
 
-        imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 3)
+        imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
+        val thread = HandlerThread("remote-capture").also { it.start() }
+        captureThread = thread
+        val captureHandler = Handler(thread.looper)
         virtualDisplay = mediaProjection?.createVirtualDisplay(
             "MyRemoteScreen",
             width,
@@ -138,32 +152,51 @@ class RemoteScreenService : Service() {
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             imageReader?.surface,
             null,
-            null
+            captureHandler
         )
 
         imageReader?.setOnImageAvailableListener({ reader ->
             val image = reader.acquireLatestImage() ?: return@setOnImageAvailableListener
+            if (!encoding.compareAndSet(false, true)) {
+                image.close()
+                return@setOnImageAvailableListener
+            }
             try {
+                val now = System.nanoTime()
+                if (now - lastEncodeNs < 50_000_000L) return@setOnImageAvailableListener
+                lastEncodeNs = now
+
                 val planes = image.planes
                 val buffer: ByteBuffer = planes[0].buffer
                 val pixelStride = planes[0].pixelStride
                 val rowStride = planes[0].rowStride
                 val rowPadding = rowStride - pixelStride * width
+                val paddedWidth = width + rowPadding / pixelStride
 
-                val bitmap = Bitmap.createBitmap(
-                    width + rowPadding / pixelStride,
-                    height,
-                    Bitmap.Config.ARGB_8888
-                )
-                bitmap.copyPixelsFromBuffer(buffer)
+                var padded = paddedBitmap
+                if (padded == null || padded.width != paddedWidth || padded.height != height) {
+                    padded?.recycle()
+                    padded = Bitmap.createBitmap(paddedWidth, height, Bitmap.Config.ARGB_8888)
+                    paddedBitmap = padded
+                }
+                buffer.rewind()
+                padded.copyPixelsFromBuffer(buffer)
 
-                val croppedBitmap = if (rowPadding == 0) {
-                    bitmap
+                val frame = if (rowPadding == 0) {
+                    padded
                 } else {
-                    Bitmap.createBitmap(bitmap, 0, 0, width, height)
+                    var tight = tightBitmap
+                    if (tight == null || tight.width != width || tight.height != height) {
+                        tight?.recycle()
+                        tight = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                        tightBitmap = tight
+                        frameCanvas = Canvas(tight)
+                    }
+                    frameCanvas?.drawBitmap(padded, 0f, 0f, null)
+                    tight
                 }
 
-                val jpegBytes = encodeFrame(croppedBitmap)
+                val jpegBytes = encodeFrame(frame)
                 latestJpegFrame = jpegBytes
                 frameId++
 
@@ -171,26 +204,23 @@ class RemoteScreenService : Service() {
                 if (roomCode.isNotEmpty()) {
                     FirebaseRemoteManager.publishFrame(roomCode, jpegBytes)
                 }
-
-                if (croppedBitmap != bitmap) {
-                    bitmap.recycle()
-                }
-                croppedBitmap.recycle()
             } catch (e: Exception) {
                 Log.e(TAG, "Error processing frame", e)
             } finally {
                 image.close()
+                encoding.set(false)
             }
-        }, null)
+        }, captureHandler)
     }
 
     private fun encodeFrame(bitmap: Bitmap): ByteArray {
-        val full = ByteArrayOutputStream()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 85, full)
-        if (full.size() <= 450_000) return full.toByteArray()
-        val smaller = ByteArrayOutputStream()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 70, smaller)
-        return smaller.toByteArray()
+        jpegBuffer.reset()
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 68, jpegBuffer)
+        if (jpegBuffer.size() > 160_000) {
+            jpegBuffer.reset()
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 52, jpegBuffer)
+        }
+        return jpegBuffer.toByteArray()
     }
 
     private fun startHttpServer() {
@@ -244,7 +274,15 @@ class RemoteScreenService : Service() {
         FirebaseRemoteManager.stopHostSession(FirebaseRemoteManager.currentRoomCode)
         httpServer?.stop()
         virtualDisplay?.release()
+        imageReader?.setOnImageAvailableListener(null, null)
         imageReader?.close()
+        captureThread?.quitSafely()
+        captureThread = null
+        paddedBitmap?.recycle()
+        tightBitmap?.recycle()
+        paddedBitmap = null
+        tightBitmap = null
+        frameCanvas = null
         mediaProjection?.stop()
         Log.d(TAG, "Service destroyed")
     }

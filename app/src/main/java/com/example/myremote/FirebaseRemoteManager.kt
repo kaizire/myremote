@@ -13,11 +13,14 @@ import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.SetOptions
 import java.io.ByteArrayOutputStream
 import java.util.UUID
+import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 
 object FirebaseRemoteManager {
@@ -41,10 +44,20 @@ object FirebaseRemoteManager {
 
     private val pendingFrame = AtomicReference<ByteArray?>(null)
     private val publishInFlight = AtomicBoolean(false)
+    private val frameDecoder = Executors.newSingleThreadExecutor()
+    private val frameTicket = AtomicInteger(0)
 
     fun init(context: Context): Boolean {
         return try {
-            firestore = FirebaseFirestore.getInstance()
+            val db = FirebaseFirestore.getInstance()
+            try {
+                db.firestoreSettings = FirebaseFirestoreSettings.Builder()
+                    .setPersistenceEnabled(false)
+                    .build()
+            } catch (ignored: Exception) {
+                Log.d(TAG, "Firestore cache already configured")
+            }
+            firestore = db
             auth = FirebaseAuth.getInstance()
             true
         } catch (e: Exception) {
@@ -315,18 +328,25 @@ object FirebaseRemoteManager {
 
             val base64Frame = snapshot.getString("screenFrameBase64")
             if (!base64Frame.isNull_or_empty()) {
-                try {
-                    val bytes = Base64.decode(base64Frame, Base64.DEFAULT)
-                    val options = BitmapFactory.Options().apply {
-                        inScaled = false
-                        inPreferredConfig = Bitmap.Config.ARGB_8888
-                    }
-                    val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
-                    if (bitmap != null) {
+                val ticket = frameTicket.incrementAndGet()
+                frameDecoder.execute {
+                    if (ticket != frameTicket.get()) return@execute
+                    try {
+                        val bytes = Base64.decode(base64Frame, Base64.DEFAULT)
+                        val options = BitmapFactory.Options().apply {
+                            inScaled = false
+                            inPreferredConfig = Bitmap.Config.ARGB_8888
+                        }
+                        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+                            ?: return@execute
+                        if (ticket != frameTicket.get()) {
+                            bitmap.recycle()
+                            return@execute
+                        }
                         onFrameReceived(bitmap)
+                    } catch (ex: Exception) {
+                        Log.e(TAG, "Frame decode error", ex)
                     }
-                } catch (ex: Exception) {
-                    Log.e(TAG, "Frame decode error", ex)
                 }
             }
 
@@ -335,6 +355,7 @@ object FirebaseRemoteManager {
     }
 
     fun disconnectController() {
+        frameTicket.incrementAndGet()
         controllerRoomListener?.remove()
         controllerRoomListener = null
     }

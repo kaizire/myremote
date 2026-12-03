@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
@@ -35,6 +36,8 @@ import com.google.android.material.tabs.TabLayout
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 class MainActivity : AppCompatActivity() {
 
@@ -61,6 +64,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnConnect: Button
     private lateinit var webViewRemote: WebView
     private lateinit var imageViewRemote: ImageView
+    private val pendingRemoteBitmap = AtomicReference<Bitmap?>(null)
+    private val remoteDrawPosted = AtomicBoolean(false)
     private lateinit var btnCtrlScreenOff: Button
     private lateinit var btnCtrlScreenOn: Button
     private lateinit var btnCtrlPowerMenu: Button
@@ -557,6 +562,24 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun showRemoteFrame(bitmap: Bitmap) {
+        val dropped = pendingRemoteBitmap.getAndSet(bitmap)
+        if (dropped != null && dropped != bitmap && !dropped.isRecycled) {
+            dropped.recycle()
+        }
+        if (remoteDrawPosted.compareAndSet(false, true)) {
+            imageViewRemote.post {
+                remoteDrawPosted.set(false)
+                val next = pendingRemoteBitmap.getAndSet(null) ?: return@post
+                val previous = (imageViewRemote.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                imageViewRemote.setImageBitmap(next)
+                if (previous != null && previous != next && !previous.isRecycled) {
+                    previous.recycle()
+                }
+            }
+        }
+    }
+
     private fun setupControllerListeners() {
         btnConnect.setOnClickListener {
             val rawInput = etTargetIp.text.toString().trim()
@@ -572,9 +595,7 @@ class MainActivity : AppCompatActivity() {
 
                 var announced = false
                 FirebaseRemoteManager.connectAsController(rawInput, { bitmap ->
-                    handler.post {
-                        imageViewRemote.setImageBitmap(bitmap)
-                    }
+                    showRemoteFrame(bitmap)
                 }, { success, statusMsg ->
                     handler.post {
                         if (success) {
