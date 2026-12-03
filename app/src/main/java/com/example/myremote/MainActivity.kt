@@ -29,6 +29,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.tabs.TabLayout
@@ -229,17 +232,20 @@ class MainActivity : AppCompatActivity() {
                         layoutHostMode.visibility = View.VISIBLE
                         layoutControllerMode.visibility = View.GONE
                         layoutAdminMode.visibility = View.GONE
+                        setControllerFullScreen(false)
                         updateHostUi()
                     }
                     1 -> {
                         layoutHostMode.visibility = View.GONE
                         layoutControllerMode.visibility = View.VISIBLE
                         layoutAdminMode.visibility = View.GONE
+                        setControllerFullScreen(true)
                     }
                     2 -> {
                         layoutHostMode.visibility = View.GONE
                         layoutControllerMode.visibility = View.GONE
                         layoutAdminMode.visibility = View.VISIBLE
+                        setControllerFullScreen(false)
                         updateAdminUi()
                         handler.post(refreshAdminRunnable)
                     }
@@ -249,6 +255,19 @@ class MainActivity : AppCompatActivity() {
             override fun onTabUnselected(tab: TabLayout.Tab?) {}
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
+    }
+
+    private fun setControllerFullScreen(enabled: Boolean) {
+        val toolbar = findViewById<View>(R.id.toolbar)
+        toolbar.visibility = if (enabled) View.GONE else View.VISIBLE
+        WindowCompat.setDecorFitsSystemWindows(window, !enabled)
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        if (enabled) {
+            controller.hide(WindowInsetsCompat.Type.systemBars())
+            controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        } else {
+            controller.show(WindowInsetsCompat.Type.systemBars())
+        }
     }
 
     private fun setupHostListeners() {

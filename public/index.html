@@ -8,13 +8,44 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: #0f172a;
+            background: #000;
             color: #f8fafc;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 12px;
+            padding: 0;
+        }
+        body.connected header,
+        body.connected .download-card,
+        body.connected .room-card,
+        body.connected #status-msg { display: none; }
+        body.connected .container { max-width: none; gap: 0; }
+        body.connected .screen-wrapper {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        body.connected .screen-img {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            object-fit: contain;
+            background: #000;
+        }
+        body.connected .controls-grid {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+            padding: 8px;
+            background: rgba(15, 23, 42, 0.72);
         }
         header {
             display: flex;
@@ -267,6 +298,7 @@
             if (roomUnsubscribe) roomUnsubscribe();
 
             activeRoomCode = code;
+            document.body.classList.add("connected");
             statusMsg.innerText = `Connecting to Online Room ${code}...`;
 
             const roomRef = doc(db, "remote_rooms", code);

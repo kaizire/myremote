@@ -181,16 +181,10 @@ class RemoteHttpServer(
                         flex-direction: column;
                         align-items: center;
                         min-height: 100vh;
-                        padding: 12px;
+                        padding: 0;
+                        background: #000;
                     }
-                    header {
-                        display: flex;
-                        align-items: center;
-                        justify-content: space-between;
-                        width: 100%;
-                        max-width: 480px;
-                        margin-bottom: 12px;
-                    }
+                    header { display: none; }
                     h1 { font-size: 1.3rem; color: #38bdf8; }
                     .badge {
                         background: #22c55e;
@@ -204,30 +198,40 @@ class RemoteHttpServer(
                         display: flex;
                         flex-direction: column;
                         align-items: center;
-                        max-width: 480px;
+                        max-width: none;
                         width: 100%;
-                        gap: 12px;
+                        gap: 0;
                     }
                     .screen-wrapper {
-                        position: relative;
-                        border: 3px solid #334155;
-                        border-radius: 16px;
+                        position: fixed;
+                        inset: 0;
+                        border: 0;
+                        border-radius: 0;
                         overflow: hidden;
                         background: #000;
-                        box-shadow: 0 12px 30px rgba(0,0,0,0.6);
-                        width: 100%;
+                        width: 100vw;
+                        height: 100vh;
                         touch-action: none;
                     }
                     .screen-img {
                         width: 100%;
-                        height: auto;
+                        height: 100%;
+                        object-fit: contain;
+                        background: #000;
                         display: block;
                         cursor: pointer;
                         user-select: none;
                         -webkit-user-drag: none;
                     }
                     .controls-grid {
+                        position: fixed;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        z-index: 2;
                         width: 100%;
+                        padding: 8px;
+                        background: rgba(15, 23, 42, 0.72);
                         display: grid;
                         grid-template-columns: repeat(3, 1fr);
                         gap: 8px;
@@ -402,7 +406,6 @@ class RemoteHttpServer(
 
         val boundary = "\r\n--jpgframe\r\n"
         var lastFrameId = -1L
-        var lastSentAt = 0L
 
         while (isRunning) {
             val device = devicesMap[clientIp]
@@ -415,8 +418,7 @@ class RemoteHttpServer(
 
             val frameId = frameIdProvider()
             val frameBytes = frameProvider()
-            val now = System.currentTimeMillis()
-            if (frameBytes != null && frameBytes.isNotEmpty() && frameId != lastFrameId && now - lastSentAt >= 20L) {
+            if (frameBytes != null && frameBytes.isNotEmpty() && frameId != lastFrameId) {
                 val frameHeader = "Content-Type: image/jpeg\r\n" +
                         "Content-Length: ${frameBytes.size}\r\n\r\n"
                 try {
@@ -425,13 +427,12 @@ class RemoteHttpServer(
                     bufferedOut.write(frameBytes)
                     bufferedOut.flush()
                     lastFrameId = frameId
-                    lastSentAt = now
                 } catch (e: Exception) {
                     break // Client disconnected
                 }
             } else {
                 try {
-                    Thread.sleep(8)
+                    Thread.sleep(4)
                 } catch (e: InterruptedException) {
                     break
                 }
