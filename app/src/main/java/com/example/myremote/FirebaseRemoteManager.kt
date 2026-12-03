@@ -17,6 +17,8 @@ import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.SetOptions
 import java.io.ByteArrayOutputStream
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 object FirebaseRemoteManager {
     private const val TAG = "FirebaseRemoteManager"
@@ -37,8 +39,8 @@ object FirebaseRemoteManager {
     var isHostActive: Boolean = false
         private set
 
-    private var lastFrameTime = 0L
-    private const val FRAME_INTERVAL_MS = 250L
+    private val pendingFrame = AtomicReference<ByteArray?>(null)
+    private val publishInFlight = AtomicBoolean(false)
 
     fun init(context: Context): Boolean {
         return try {
@@ -230,26 +232,47 @@ object FirebaseRemoteManager {
     fun publishFrame(roomCode: String, jpegBytes: ByteArray) {
         val db = firestore ?: return
         if (!isHostActive || roomCode.isEmpty()) return
+        pendingFrame.set(jpegBytes)
+        if (publishInFlight.compareAndSet(false, true)) {
+            sendLatestFrame(db, roomCode)
+        }
+    }
 
-        val now = System.currentTimeMillis()
-        if (now - lastFrameTime < FRAME_INTERVAL_MS) return
-        lastFrameTime = now
-
+    private fun sendLatestFrame(db: FirebaseFirestore, roomCode: String) {
+        val bytes = pendingFrame.getAndSet(null)
+        if (bytes == null || !isHostActive || roomCode.isEmpty()) {
+            publishInFlight.set(false)
+            if (pendingFrame.get() != null && isHostActive && publishInFlight.compareAndSet(false, true)) {
+                sendLatestFrame(db, roomCode)
+            }
+            return
+        }
         try {
-            val base64Frame = Base64.encodeToString(jpegBytes, Base64.NO_WRAP)
-            val roomRef = db.collection(COLLECTION_ROOMS).document(roomCode)
-            val update = mapOf(
-                "screenFrameBase64" to base64Frame,
-                "lastUpdated" to now
-            )
-            roomRef.set(update, SetOptions.merge())
+            val base64Frame = Base64.encodeToString(bytes, Base64.NO_WRAP)
+            db.collection(COLLECTION_ROOMS).document(roomCode)
+                .set(
+                    mapOf(
+                        "screenFrameBase64" to base64Frame,
+                        "hostOnline" to true,
+                        "lastUpdated" to System.currentTimeMillis()
+                    ),
+                    SetOptions.merge()
+                )
+                .addOnCompleteListener {
+                    publishInFlight.set(false)
+                    if (pendingFrame.get() != null && isHostActive && publishInFlight.compareAndSet(false, true)) {
+                        sendLatestFrame(db, roomCode)
+                    }
+                }
         } catch (e: Exception) {
             Log.e(TAG, "Publish frame error", e)
+            publishInFlight.set(false)
         }
     }
 
     fun stopHostSession(roomCode: String) {
         isHostActive = false
+        pendingFrame.set(null)
         hostCommandListener?.remove()
         hostCommandListener = null
 

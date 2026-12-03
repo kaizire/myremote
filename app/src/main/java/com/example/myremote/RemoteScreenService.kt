@@ -34,6 +34,8 @@ class RemoteScreenService : Service() {
 
     @Volatile
     private var latestJpegFrame: ByteArray? = null
+    @Volatile
+    private var frameId: Long = 0
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -125,7 +127,7 @@ class RemoteScreenService : Service() {
         val height = metrics.heightPixels / 2
         val density = metrics.densityDpi
 
-        imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
+        imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 3)
         virtualDisplay = mediaProjection?.createVirtualDisplay(
             "MyRemoteScreen",
             width,
@@ -160,9 +162,10 @@ class RemoteScreenService : Service() {
                 }
 
                 val os = ByteArrayOutputStream()
-                croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 60, os)
+                croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 45, os)
                 val jpegBytes = os.toByteArray()
                 latestJpegFrame = jpegBytes
+                frameId++
 
                 val roomCode = FirebaseRemoteManager.currentRoomCode
                 if (roomCode.isNotEmpty()) {
@@ -182,7 +185,7 @@ class RemoteScreenService : Service() {
     }
 
     private fun startHttpServer() {
-        httpServer = RemoteHttpServer(this, 8080) { latestJpegFrame }
+        httpServer = RemoteHttpServer(this, 8080, { latestJpegFrame }, { frameId })
         httpServer?.start()
     }
 

@@ -19,7 +19,8 @@ import java.util.concurrent.Executors
 class RemoteHttpServer(
     private val context: Context,
     private val port: Int = 8080,
-    private val frameProvider: () -> ByteArray?
+    private val frameProvider: () -> ByteArray?,
+    private val frameIdProvider: () -> Long = { 0L }
 ) {
     private var serverSocket: ServerSocket? = null
     @Volatile
@@ -400,6 +401,7 @@ class RemoteHttpServer(
         bufferedOut.flush()
 
         val boundary = "\r\n--jpgframe\r\n"
+        var lastFrameId = -1L
 
         while (isRunning) {
             val device = devicesMap[clientIp]
@@ -410,8 +412,9 @@ class RemoteHttpServer(
                 device.lastActiveTime = System.currentTimeMillis()
             }
 
+            val frameId = frameIdProvider()
             val frameBytes = frameProvider()
-            if (frameBytes != null && frameBytes.isNotEmpty()) {
+            if (frameBytes != null && frameBytes.isNotEmpty() && frameId != lastFrameId) {
                 val frameHeader = "Content-Type: image/jpeg\r\n" +
                         "Content-Length: ${frameBytes.size}\r\n\r\n"
                 try {
@@ -419,14 +422,16 @@ class RemoteHttpServer(
                     bufferedOut.write(frameHeader.toByteArray())
                     bufferedOut.write(frameBytes)
                     bufferedOut.flush()
+                    lastFrameId = frameId
                 } catch (e: Exception) {
                     break // Client disconnected
                 }
-            }
-            try {
-                Thread.sleep(100) // ~10 FPS live screen stream
-            } catch (e: InterruptedException) {
-                break
+            } else {
+                try {
+                    Thread.sleep(8)
+                } catch (e: InterruptedException) {
+                    break
+                }
             }
         }
     }
