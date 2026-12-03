@@ -9,6 +9,7 @@ import android.os.Looper
 import android.util.Base64
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
@@ -68,7 +69,7 @@ object FirebaseRemoteManager {
                 onResult(true, "Host account created: ${user?.email}")
             }
             .addOnFailureListener { e ->
-                onResult(false, "Sign Up Failed: ${e.message}")
+                onResult(false, authFailureMessage("Sign up", e))
             }
     }
 
@@ -86,7 +87,7 @@ object FirebaseRemoteManager {
                 onResult(true, "Logged in as: ${user?.email}")
             }
             .addOnFailureListener { e ->
-                onResult(false, "Sign In Failed: ${e.message}")
+                onResult(false, authFailureMessage("Sign in", e))
             }
     }
 
@@ -104,8 +105,56 @@ object FirebaseRemoteManager {
                 onResult(true, "Signed in as Guest Host")
             }
             .addOnFailureListener { e ->
-                onResult(false, "Guest sign-in failed: ${e.message}")
+                onResult(false, authFailureMessage("Guest sign-in", e))
             }
+    }
+
+    private fun authFailureMessage(action: String, error: Exception): String {
+        val raw = buildString {
+            append(error.message ?: "")
+            val cause = error.cause?.message
+            if (!cause.isNullOrBlank() && !contains(cause)) {
+                append(' ')
+                append(cause)
+            }
+            if (error is FirebaseAuthException && !contains(error.errorCode)) {
+                append(' ')
+                append(error.errorCode)
+            }
+        }
+        val reason = Regex("\\[([^\\]]+)]").find(raw)?.groupValues?.get(1)?.trim().orEmpty()
+        val text = "$raw $reason"
+        return when {
+            text.contains("CONFIGURATION_NOT_FOUND", ignoreCase = true) ->
+                "$action failed because Firebase Authentication is not turned on for this project."
+            text.contains("EMAIL_EXISTS", ignoreCase = true) ||
+                text.contains("already in use", ignoreCase = true) ->
+                "$action failed: an account with this email already exists. Use Sign In."
+            text.contains("EMAIL_NOT_FOUND", ignoreCase = true) ||
+                text.contains("no user record", ignoreCase = true) ->
+                "$action failed: no account found for that email. Use Register."
+            text.contains("INVALID_PASSWORD", ignoreCase = true) ||
+                text.contains("INVALID_LOGIN_CREDENTIALS", ignoreCase = true) ||
+                text.contains("password is invalid", ignoreCase = true) ->
+                "$action failed: email or password is incorrect."
+            text.contains("WEAK_PASSWORD", ignoreCase = true) ||
+                text.contains("least 6", ignoreCase = true) ->
+                "$action failed: password must be at least 6 characters."
+            text.contains("INVALID_EMAIL", ignoreCase = true) ||
+                text.contains("badly formatted", ignoreCase = true) ->
+                "$action failed: that email address is not valid."
+            text.contains("OPERATION_NOT_ALLOWED", ignoreCase = true) ||
+                text.contains("operation is not allowed", ignoreCase = true) ->
+                "$action failed: this sign-in method is disabled in Firebase Authentication."
+            text.contains("API_KEY_INVALID", ignoreCase = true) ||
+                text.contains("API key not valid", ignoreCase = true) ->
+                "$action failed: the Firebase API key was rejected."
+            text.contains("blocked", ignoreCase = true) ->
+                "$action failed: Firebase blocked this app. Register its package name and SHA certificate."
+            text.contains("network", ignoreCase = true) ->
+                "$action failed: no network connection."
+            else -> "$action failed: ${error.message ?: "unknown error"}"
+        }
     }
 
     fun signOutHostAccount() {

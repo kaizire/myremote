@@ -268,6 +268,19 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun showAccountResult(success: Boolean, message: String) {
+        updateAccountUi()
+        if (success) {
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Account")
+            .setMessage(message)
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
     private fun updateAccountUi() {
         val user = FirebaseRemoteManager.getCurrentUser()
         if (user != null) {
@@ -307,39 +320,30 @@ class MainActivity : AppCompatActivity() {
         builder.setPositiveButton("Sign In") { _, _ ->
             val email = etEmail.text.toString().trim()
             val pass = etPassword.text.toString().trim()
-            if (email.isNotEmpty() && pass.isNotEmpty()) {
+            if (email.isNotEmpty() && pass.length >= 6) {
                 FirebaseRemoteManager.signInHostAccount(email, pass) { success, msg ->
-                    handler.post {
-                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
-                        updateAccountUi()
-                    }
+                    handler.post { showAccountResult(success, msg) }
                 }
             } else {
-                Toast.makeText(this, "Enter email and password", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Enter an email and a password of at least 6 characters", Toast.LENGTH_SHORT).show()
             }
         }
 
         builder.setNegativeButton("Register") { _, _ ->
             val email = etEmail.text.toString().trim()
             val pass = etPassword.text.toString().trim()
-            if (email.isNotEmpty() && pass.isNotEmpty()) {
+            if (email.isNotEmpty() && pass.length >= 6) {
                 FirebaseRemoteManager.signUpHostAccount(email, pass) { success, msg ->
-                    handler.post {
-                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
-                        updateAccountUi()
-                    }
+                    handler.post { showAccountResult(success, msg) }
                 }
             } else {
-                Toast.makeText(this, "Enter email and password", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Enter an email and a password of at least 6 characters", Toast.LENGTH_SHORT).show()
             }
         }
 
         builder.setNeutralButton("Guest Sign In") { _, _ ->
             FirebaseRemoteManager.signInAnonymously { success, msg ->
-                handler.post {
-                    Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
-                    updateAccountUi()
-                }
+                handler.post { showAccountResult(success, msg) }
             }
         }
 
