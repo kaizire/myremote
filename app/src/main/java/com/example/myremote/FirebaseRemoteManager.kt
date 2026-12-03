@@ -350,6 +350,9 @@ object FirebaseRemoteManager {
                         val options = BitmapFactory.Options().apply {
                             inScaled = false
                             inPreferredConfig = Bitmap.Config.ARGB_8888
+                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                                inPreferQualityOverSpeed = true
+                            }
                         }
                         val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
                             ?: return@execute

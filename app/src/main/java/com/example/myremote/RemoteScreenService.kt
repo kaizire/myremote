@@ -134,10 +134,8 @@ class RemoteScreenService : Service() {
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getRealMetrics(metrics)
 
-        val targetWidth = minOf(metrics.widthPixels, 720).coerceAtLeast(1)
-        val scale = targetWidth.toFloat() / metrics.widthPixels.coerceAtLeast(1)
-        val width = targetWidth
-        val height = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
+        val width = metrics.widthPixels.coerceAtLeast(1)
+        val height = metrics.heightPixels.coerceAtLeast(1)
         val density = metrics.densityDpi
 
         imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
@@ -196,7 +194,7 @@ class RemoteScreenService : Service() {
                 if (now - lastEncodeNs < 50_000_000L) return@setOnImageAvailableListener
                 lastEncodeNs = now
 
-                val jpegBytes = encodeJpeg(frame, 64, 120_000, 52)
+                val jpegBytes = encodeJpeg(frame)
                 latestJpegFrame = jpegBytes
                 frameId++
 
@@ -213,13 +211,12 @@ class RemoteScreenService : Service() {
         }, captureHandler)
     }
 
-    private fun encodeJpeg(bitmap: Bitmap, quality: Int, limit: Int, fallback: Int): ByteArray {
+    private fun encodeJpeg(bitmap: Bitmap): ByteArray {
         jpegBuffer.reset()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, quality, jpegBuffer)
-        if (jpegBuffer.size() > limit) {
-            jpegBuffer.reset()
-            bitmap.compress(Bitmap.CompressFormat.JPEG, fallback, jpegBuffer)
-        }
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, jpegBuffer)
+        if (jpegBuffer.size() <= 650_000) return jpegBuffer.toByteArray()
+        jpegBuffer.reset()
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 92, jpegBuffer)
         return jpegBuffer.toByteArray()
     }
 
