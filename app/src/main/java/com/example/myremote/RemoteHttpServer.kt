@@ -181,8 +181,7 @@ class RemoteHttpServer(
                         flex-direction: column;
                         align-items: center;
                         min-height: 100vh;
-                        padding: 0;
-                        background: #000;
+                        padding: 8px;
                     }
                     header { display: none; }
                     h1 { font-size: 1.3rem; color: #38bdf8; }
@@ -203,14 +202,13 @@ class RemoteHttpServer(
                         gap: 0;
                     }
                     .screen-wrapper {
-                        position: fixed;
-                        inset: 0;
-                        border: 0;
-                        border-radius: 0;
+                        position: relative;
+                        border: 3px solid #334155;
+                        border-radius: 28px;
                         overflow: hidden;
                         background: #000;
-                        width: 100vw;
-                        height: 100vh;
+                        width: min(100%, calc((100vh - 180px) * 9 / 19.5));
+                        aspect-ratio: 9 / 19.5;
                         touch-action: none;
                     }
                     .screen-img {
@@ -224,14 +222,7 @@ class RemoteHttpServer(
                         -webkit-user-drag: none;
                     }
                     .controls-grid {
-                        position: fixed;
-                        left: 0;
-                        right: 0;
-                        bottom: 0;
-                        z-index: 2;
                         width: 100%;
-                        padding: 8px;
-                        background: rgba(15, 23, 42, 0.72);
                         display: grid;
                         grid-template-columns: repeat(3, 1fr);
                         gap: 8px;
