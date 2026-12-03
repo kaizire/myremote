@@ -317,7 +317,11 @@ object FirebaseRemoteManager {
             if (!base64Frame.isNull_or_empty()) {
                 try {
                     val bytes = Base64.decode(base64Frame, Base64.DEFAULT)
-                    val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                    val options = BitmapFactory.Options().apply {
+                        inScaled = false
+                        inPreferredConfig = Bitmap.Config.ARGB_8888
+                    }
+                    val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
                     if (bitmap != null) {
                         onFrameReceived(bitmap)
                     }

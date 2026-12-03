@@ -123,8 +123,10 @@ class RemoteScreenService : Service() {
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getRealMetrics(metrics)
 
-        val width = metrics.widthPixels.coerceAtLeast(1)
-        val height = metrics.heightPixels.coerceAtLeast(1)
+        val targetWidth = minOf(metrics.widthPixels, 1080).coerceAtLeast(1)
+        val scale = targetWidth.toFloat() / metrics.widthPixels.coerceAtLeast(1)
+        val width = targetWidth
+        val height = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
         val density = metrics.densityDpi
 
         imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 3)
@@ -161,9 +163,7 @@ class RemoteScreenService : Service() {
                     Bitmap.createBitmap(bitmap, 0, 0, width, height)
                 }
 
-                val os = ByteArrayOutputStream()
-                croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 90, os)
-                val jpegBytes = os.toByteArray()
+                val jpegBytes = encodeFrame(croppedBitmap)
                 latestJpegFrame = jpegBytes
                 frameId++
 
@@ -182,6 +182,15 @@ class RemoteScreenService : Service() {
                 image.close()
             }
         }, null)
+    }
+
+    private fun encodeFrame(bitmap: Bitmap): ByteArray {
+        val full = ByteArrayOutputStream()
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 85, full)
+        if (full.size() <= 450_000) return full.toByteArray()
+        val smaller = ByteArrayOutputStream()
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 70, smaller)
+        return smaller.toByteArray()
     }
 
     private fun startHttpServer() {

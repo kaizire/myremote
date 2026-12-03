@@ -416,7 +416,7 @@ class RemoteHttpServer(
             val frameId = frameIdProvider()
             val frameBytes = frameProvider()
             val now = System.currentTimeMillis()
-            if (frameBytes != null && frameBytes.isNotEmpty() && frameId != lastFrameId && now - lastSentAt >= 16L) {
+            if (frameBytes != null && frameBytes.isNotEmpty() && frameId != lastFrameId && now - lastSentAt >= 20L) {
                 val frameHeader = "Content-Type: image/jpeg\r\n" +
                         "Content-Length: ${frameBytes.size}\r\n\r\n"
                 try {

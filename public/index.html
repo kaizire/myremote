@@ -88,8 +88,11 @@
             justify-content: center;
         }
         .screen-img {
-            width: 100%;
+            max-width: 100%;
+            max-height: 78vh;
+            width: auto;
             height: auto;
+            object-fit: contain;
             display: block;
             cursor: pointer;
             user-select: none;
@@ -278,7 +281,8 @@
                     return;
                 }
 
-                if (data.screenFrameBase64) {
+                if (data.screenFrameBase64 && String(data.lastUpdated) !== screenImg.dataset.updated) {
+                    screenImg.dataset.updated = String(data.lastUpdated);
                     screenImg.src = "data:image/jpeg;base64," + data.screenFrameBase64;
                     screenImg.style.display = "block";
                     placeholder.style.display = "none";

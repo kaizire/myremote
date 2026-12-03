@@ -570,13 +570,22 @@ class MainActivity : AppCompatActivity() {
                 imageViewRemote.visibility = View.VISIBLE
                 Toast.makeText(this, "Connecting Online to Room $rawInput...", Toast.LENGTH_SHORT).show()
 
+                var announced = false
                 FirebaseRemoteManager.connectAsController(rawInput, { bitmap ->
                     handler.post {
                         imageViewRemote.setImageBitmap(bitmap)
                     }
                 }, { success, statusMsg ->
                     handler.post {
-                        Toast.makeText(this@MainActivity, statusMsg, Toast.LENGTH_SHORT).show()
+                        if (success) {
+                            if (!announced) {
+                                announced = true
+                                Toast.makeText(this@MainActivity, statusMsg, Toast.LENGTH_SHORT).show()
+                            }
+                        } else {
+                            announced = false
+                            Toast.makeText(this@MainActivity, statusMsg, Toast.LENGTH_SHORT).show()
+                        }
                     }
                 })
             } else {
