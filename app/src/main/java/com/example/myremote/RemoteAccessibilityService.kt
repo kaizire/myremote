@@ -1,10 +1,14 @@
 package com.example.myremote
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.accessibilityservice.GestureDescription
+import android.content.ComponentName
+import android.content.Context
 import android.graphics.Path
 import android.os.Build
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
 
 class RemoteAccessibilityService : AccessibilityService() {
 
@@ -59,9 +63,10 @@ class RemoteAccessibilityService : AccessibilityService() {
 
         val path = Path().apply {
             moveTo(x, y)
+            lineTo(x + 1f, y + 1f)
         }
         val gesture = GestureDescription.Builder()
-            .addStroke(GestureDescription.StrokeDescription(path, 0, 50))
+            .addStroke(GestureDescription.StrokeDescription(path, 0, 100))
             .build()
         return dispatchGesture(gesture, null, null)
     }
@@ -87,8 +92,14 @@ class RemoteAccessibilityService : AccessibilityService() {
         var instance: RemoteAccessibilityService? = null
             private set
 
-        fun isEnabled(): Boolean {
-            return instance != null
+        fun isEnabled(context: Context): Boolean {
+            val expected = ComponentName(context, RemoteAccessibilityService::class.java)
+            val manager = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
+            return manager.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
+                .any { info ->
+                    val serviceInfo = info.resolveInfo.serviceInfo
+                    serviceInfo.packageName == expected.packageName && serviceInfo.name == expected.className
+                }
         }
     }
 }

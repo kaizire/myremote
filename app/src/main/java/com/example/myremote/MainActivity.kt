@@ -286,11 +286,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun promptHostPrivileges() {
         if (privilegePromptShowing || skippedPrivilegeSetup || privilegeSetupActive) return
-        if (RemoteAccessibilityService.isEnabled() && isDeviceAdminActive() && !needsNotificationPermission()) return
+        if (RemoteAccessibilityService.isEnabled(this) && isDeviceAdminActive() && !needsNotificationPermission()) return
 
         val missing = buildString {
             append("Android cannot turn these on by itself when the app is installed. Allow each one on this phone.\n")
-            if (!RemoteAccessibilityService.isEnabled()) {
+            if (!RemoteAccessibilityService.isEnabled(this@MainActivity)) {
                 append("\n• Accessibility: touch, Back, Home, power menu, and lock")
             }
             if (!isDeviceAdminActive()) {
@@ -328,7 +328,7 @@ class MainActivity : AppCompatActivity() {
             requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             return
         }
-        if (!RemoteAccessibilityService.isEnabled() && finished != "accessibility") {
+        if (!RemoteAccessibilityService.isEnabled(this) && finished != "accessibility") {
             awaitingPrivilege = "accessibility"
             openAccessibilitySettings()
             return
@@ -340,7 +340,7 @@ class MainActivity : AppCompatActivity() {
         }
         privilegeSetupActive = false
         awaitingPrivilege = null
-        if (RemoteAccessibilityService.isEnabled() && isDeviceAdminActive() && !needsNotificationPermission()) {
+        if (RemoteAccessibilityService.isEnabled(this) && isDeviceAdminActive() && !needsNotificationPermission()) {
             Toast.makeText(this, "Remote control permissions are on. Start Remote Server to allow screen capture.", Toast.LENGTH_LONG).show()
         }
     }
@@ -621,7 +621,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Accessibility Status
-        if (RemoteAccessibilityService.isEnabled()) {
+        if (RemoteAccessibilityService.isEnabled(this)) {
             btnEnableAccessibility.text = getString(R.string.permission_granted)
             btnEnableAccessibility.isEnabled = false
         } else {

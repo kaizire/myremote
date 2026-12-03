@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">My Remote</string>
-    <string name="accessibility_service_description">Required to perform remote screen off/lock, power menu actions, and touch control from another device.</string>
+    <string name="accessibility_service_label">My Remote</string>
+    <string name="accessibility_service_description">Lets My Remote lock the screen, open the power menu, and perform Home, Back, Recents, taps, and swipes from a connected controller.</string>
 
     <!-- Navigation Tabs -->
     <string name="tab_host">This Device (Host)</string>

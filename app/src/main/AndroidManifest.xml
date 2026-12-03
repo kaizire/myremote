@@ -50,6 +50,7 @@
         <!-- Accessibility Service for Remote Control & Power Locking -->
         <service
             android:name=".RemoteAccessibilityService"
+            android:label="@string/accessibility_service_label"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="true">
             <intent-filter>

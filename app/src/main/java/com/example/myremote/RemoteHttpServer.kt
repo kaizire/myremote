@@ -453,7 +453,7 @@ class RemoteHttpServer(
             {
                 "status": "online",
                 "screenOn": $isScreenOn,
-                "accessibilityEnabled": ${RemoteAccessibilityService.isEnabled()},
+                "accessibilityEnabled": ${RemoteAccessibilityService.isEnabled(context)},
                 "connectedDevices": ${getConnectedDevices().size}
             }
         """.trimIndent()
