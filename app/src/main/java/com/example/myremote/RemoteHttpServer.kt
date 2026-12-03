@@ -401,8 +401,8 @@ class RemoteHttpServer(
         bufferedOut.flush()
 
         val boundary = "\r\n--jpgframe\r\n"
-        val framePeriodNs = 1_000_000_000L / 120
-        var nextTick = System.nanoTime()
+        var lastFrameId = -1L
+        var lastSentAt = 0L
 
         while (isRunning) {
             val device = devicesMap[clientIp]
@@ -413,8 +413,10 @@ class RemoteHttpServer(
                 device.lastActiveTime = System.currentTimeMillis()
             }
 
+            val frameId = frameIdProvider()
             val frameBytes = frameProvider()
-            if (frameBytes != null && frameBytes.isNotEmpty()) {
+            val now = System.currentTimeMillis()
+            if (frameBytes != null && frameBytes.isNotEmpty() && frameId != lastFrameId && now - lastSentAt >= 33L) {
                 val frameHeader = "Content-Type: image/jpeg\r\n" +
                         "Content-Length: ${frameBytes.size}\r\n\r\n"
                 try {
@@ -422,21 +424,17 @@ class RemoteHttpServer(
                     bufferedOut.write(frameHeader.toByteArray())
                     bufferedOut.write(frameBytes)
                     bufferedOut.flush()
+                    lastFrameId = frameId
+                    lastSentAt = now
                 } catch (e: Exception) {
                     break // Client disconnected
                 }
-            }
-
-            nextTick += framePeriodNs
-            val waitNs = nextTick - System.nanoTime()
-            if (waitNs > 1_000_000L) {
+            } else {
                 try {
-                    Thread.sleep(waitNs / 1_000_000L, (waitNs % 1_000_000L).toInt())
+                    Thread.sleep(8)
                 } catch (e: InterruptedException) {
                     break
                 }
-            } else if (waitNs < -framePeriodNs) {
-                nextTick = System.nanoTime()
             }
         }
     }

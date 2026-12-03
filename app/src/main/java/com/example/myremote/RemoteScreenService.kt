@@ -123,7 +123,7 @@ class RemoteScreenService : Service() {
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getRealMetrics(metrics)
 
-        val maxEdge = 480
+        val maxEdge = 1080
         val longest = maxOf(metrics.widthPixels, metrics.heightPixels).coerceAtLeast(1)
         val scale = minOf(1f, maxEdge.toFloat() / longest)
         val width = (metrics.widthPixels * scale).toInt().coerceAtLeast(1)
@@ -165,7 +165,7 @@ class RemoteScreenService : Service() {
                 }
 
                 val os = ByteArrayOutputStream()
-                croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 30, os)
+                croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 75, os)
                 val jpegBytes = os.toByteArray()
                 latestJpegFrame = jpegBytes
                 frameId++
