@@ -346,15 +346,46 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openAccessibilitySettings() {
-        val component = ComponentName(this, RemoteAccessibilityService::class.java).flattenToString()
-        val args = Bundle().apply {
-            putString(":settings:fragment_args_key", component)
+        AlertDialog.Builder(this)
+            .setTitle("My Remote is hidden")
+            .setMessage(
+                "Downloaded apps do not appear in Accessibility until restricted settings are allowed.\n\n" +
+                    "1. Tap App settings.\n" +
+                    "2. Tap the three-dot menu in the top corner.\n" +
+                    "3. Tap Allow restricted settings.\n" +
+                    "4. Come back and tap Open Accessibility. My Remote is under Installed apps."
+            )
+            .setPositiveButton("App settings") { _, _ ->
+                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                    data = android.net.Uri.fromParts("package", packageName, null)
+                }
+                startActivity(intent)
+            }
+            .setNeutralButton("Open Accessibility") { _, _ ->
+                openAccessibilityServicePage()
+            }
+            .setNegativeButton("Close", null)
+            .show()
+    }
+
+    private fun openAccessibilityServicePage() {
+        val component = ComponentName(this, RemoteAccessibilityService::class.java)
+        val details = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS").apply {
+            putExtra(Intent.EXTRA_COMPONENT_NAME, component.flattenToString())
+            putExtra(":settings:fragment_args_key", component.flattenToString())
         }
-        val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
-            putExtra(":settings:fragment_args_key", component)
+        val fallback = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+            val args = Bundle().apply {
+                putString(":settings:fragment_args_key", component.flattenToString())
+            }
+            putExtra(":settings:fragment_args_key", component.flattenToString())
             putExtra(":settings:show_fragment_args", args)
         }
-        startActivity(intent)
+        try {
+            startActivity(details)
+        } catch (_: Exception) {
+            startActivity(fallback)
+        }
     }
 
     private fun openDeviceAdminSettings() {
