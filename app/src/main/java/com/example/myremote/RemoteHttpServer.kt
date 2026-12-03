@@ -181,7 +181,7 @@ class RemoteHttpServer(
                         flex-direction: column;
                         align-items: center;
                         min-height: 100vh;
-                        padding: 8px;
+                        padding: 4px;
                     }
                     header { display: none; }
                     h1 { font-size: 1.3rem; color: #38bdf8; }
@@ -197,9 +197,9 @@ class RemoteHttpServer(
                         display: flex;
                         flex-direction: column;
                         align-items: center;
-                        max-width: none;
+                        max-width: 440px;
                         width: 100%;
-                        gap: 0;
+                        gap: 6px;
                     }
                     .screen-wrapper {
                         position: relative;
@@ -207,7 +207,7 @@ class RemoteHttpServer(
                         border-radius: 28px;
                         overflow: hidden;
                         background: #000;
-                        width: min(100%, calc((100vh - 180px) * 9 / 19.5));
+                        width: 100%;
                         aspect-ratio: 9 / 19.5;
                         touch-action: none;
                     }

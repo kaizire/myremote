@@ -340,7 +340,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:padding="8dp"
+            android:padding="2dp"
             android:visibility="gone">
 
             <!-- Target IP Input row -->
@@ -349,7 +349,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="8dp">
+                android:layout_marginBottom="4dp">
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="0dp"
@@ -379,6 +379,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
                 android:background="#000000">
 
                 <WebView
@@ -400,7 +402,7 @@
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="4dp"
                 android:columnCount="3"
                 android:rowCount="2">
 
@@ -409,7 +411,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="2dp"
+                    android:layout_margin="1dp"
+                    android:minHeight="36dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="12sp"
                     android:text="@string/btn_screen_off"
                     android:backgroundTint="#7F1D1D"
                     android:textColor="#FECACA"
@@ -420,7 +426,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="2dp"
+                    android:layout_margin="1dp"
+                    android:minHeight="36dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="12sp"
                     android:text="@string/btn_screen_on"
                     android:backgroundTint="#14532D"
                     android:textColor="#BBF7D0"
@@ -431,7 +441,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="2dp"
+                    android:layout_margin="1dp"
+                    android:minHeight="36dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="12sp"
                     android:text="@string/btn_power_menu"
                     android:backgroundTint="#854D0E"
                     android:textColor="#FEF08A"
@@ -442,7 +456,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="2dp"
+                    android:layout_margin="1dp"
+                    android:minHeight="36dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="12sp"
                     android:text="@string/btn_back"
                     style="@style/Widget.Material3.Button.TonalButton" />
 
@@ -451,7 +469,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="2dp"
+                    android:layout_margin="1dp"
+                    android:minHeight="36dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="12sp"
                     android:text="@string/btn_home"
                     style="@style/Widget.Material3.Button.TonalButton" />
 
@@ -460,7 +482,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="2dp"
+                    android:layout_margin="1dp"
+                    android:minHeight="36dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="12sp"
                     android:text="@string/btn_recents"
                     style="@style/Widget.Material3.Button.TonalButton" />
             </GridLayout>
