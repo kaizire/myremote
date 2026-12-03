@@ -135,7 +135,7 @@ class RemoteScreenService : Service() {
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getRealMetrics(metrics)
 
-        val targetWidth = minOf(metrics.widthPixels, 640).coerceAtLeast(1)
+        val targetWidth = minOf(metrics.widthPixels, 600).coerceAtLeast(1)
         val scale = targetWidth.toFloat() / metrics.widthPixels.coerceAtLeast(1)
         val width = targetWidth
         val height = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
@@ -196,7 +196,7 @@ class RemoteScreenService : Service() {
                 val sample = sampleFrame(frame)
                 val now = System.nanoTime()
                 if (sample == lastSample) return@setOnImageAvailableListener
-                if (now - lastEncodeNs < 40_000_000L) return@setOnImageAvailableListener
+                if (now - lastEncodeNs < 20_000_000L) return@setOnImageAvailableListener
                 lastSample = sample
                 lastEncodeNs = now
 
@@ -222,8 +222,8 @@ class RemoteScreenService : Service() {
         val h = bitmap.height
         if (w <= 0 || h <= 0) return 0
         var hash = 17
-        val stepX = (w / 20).coerceAtLeast(1)
-        val stepY = (h / 28).coerceAtLeast(1)
+        val stepX = (w / 48).coerceAtLeast(1)
+        val stepY = (h / 64).coerceAtLeast(1)
         var y = stepY / 2
         while (y < h) {
             var x = stepX / 2
@@ -238,10 +238,10 @@ class RemoteScreenService : Service() {
 
     private fun encodeFrame(bitmap: Bitmap): ByteArray {
         jpegBuffer.reset()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 48, jpegBuffer)
-        if (jpegBuffer.size() > 80_000) {
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 42, jpegBuffer)
+        if (jpegBuffer.size() > 48_000) {
             jpegBuffer.reset()
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 34, jpegBuffer)
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 30, jpegBuffer)
         }
         return jpegBuffer.toByteArray()
     }

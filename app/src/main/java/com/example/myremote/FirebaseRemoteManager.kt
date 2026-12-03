@@ -299,7 +299,8 @@ object FirebaseRemoteManager {
     fun connectAsController(
         roomCode: String,
         onFrameReceived: (Bitmap) -> Unit,
-        onStatusChanged: (Boolean, String) -> Unit
+        onStatusChanged: (Boolean, String) -> Unit,
+        onHostIp: (String) -> Unit = {}
     ) {
         val db = firestore ?: run {
             onStatusChanged(false, "Firebase not initialized. Check google-services.json.")
@@ -307,6 +308,7 @@ object FirebaseRemoteManager {
         }
 
         controllerRoomListener?.remove()
+        var reportedHostIp = false
 
         val roomRef = db.collection(COLLECTION_ROOMS).document(roomCode)
         controllerRoomListener = roomRef.addSnapshotListener { snapshot, e ->
@@ -318,6 +320,12 @@ object FirebaseRemoteManager {
             if (snapshot == null || !snapshot.exists()) {
                 onStatusChanged(false, "Room $roomCode not found")
                 return@addSnapshotListener
+            }
+
+            val hostIp = snapshot.getString("ipAddress").orEmpty()
+            if (!reportedHostIp && hostIp.isNotEmpty()) {
+                reportedHostIp = true
+                onHostIp(hostIp)
             }
 
             val isOnline = snapshot.getBoolean("hostOnline") ?: false

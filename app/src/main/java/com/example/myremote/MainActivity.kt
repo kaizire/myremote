@@ -35,6 +35,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.tabs.TabLayout
 import java.net.HttpURLConnection
 import java.net.URL
+import kotlin.concurrent.thread
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
@@ -508,6 +509,22 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun hostIsReachable(hostIp: String): Boolean {
+        return try {
+            val connection = (URL("http://$hostIp:8080/api/status").openConnection() as HttpURLConnection).apply {
+                connectTimeout = 700
+                readTimeout = 700
+                requestMethod = "GET"
+                useCaches = false
+            }
+            val code = connection.responseCode
+            connection.disconnect()
+            code == 200
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     private fun formatUrl(input: String): String {
         var urlStr = input.trim()
         if (urlStr.isEmpty()) return ""
@@ -594,10 +611,12 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Connecting Online to Room $rawInput...", Toast.LENGTH_SHORT).show()
 
                 var announced = false
+                var switchedToDirect = false
                 FirebaseRemoteManager.connectAsController(rawInput, { bitmap ->
-                    showRemoteFrame(bitmap)
+                    if (!switchedToDirect) showRemoteFrame(bitmap)
                 }, { success, statusMsg ->
                     handler.post {
+                        if (switchedToDirect) return@post
                         if (success) {
                             if (!announced) {
                                 announced = true
@@ -606,6 +625,19 @@ class MainActivity : AppCompatActivity() {
                         } else {
                             announced = false
                             Toast.makeText(this@MainActivity, statusMsg, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }, { hostIp ->
+                    thread(name = "direct-probe") {
+                        if (!hostIsReachable(hostIp) || switchedToDirect) return@thread
+                        handler.post {
+                            if (switchedToDirect) return@post
+                            switchedToDirect = true
+                            FirebaseRemoteManager.disconnectController()
+                            imageViewRemote.visibility = View.GONE
+                            webViewRemote.visibility = View.VISIBLE
+                            webViewRemote.loadUrl("http://$hostIp:8080/")
+                            Toast.makeText(this@MainActivity, "Direct connection", Toast.LENGTH_SHORT).show()
                         }
                     }
                 })

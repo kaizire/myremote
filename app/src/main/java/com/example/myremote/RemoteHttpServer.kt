@@ -152,6 +152,7 @@ class RemoteHttpServer(
                     path == "/" -> serveWebPage(output)
                     path == "/stream" -> serveMjpegStream(output, clientIp)
                     path == "/frame.jpg" -> serveSingleFrame(output)
+                    path == "/latest.jpg" -> serveLatestFrame(output)
                     path == "/api/status" -> serveStatus(output)
                     path == "/api/devices" -> serveDevicesList(output)
                     path.startsWith("/api/command") -> handleCommand(uri, output)
@@ -281,7 +282,7 @@ class RemoteHttpServer(
 
                 <div class="container">
                     <div class="screen-wrapper">
-                        <img id="screen" class="screen-img" src="/stream" alt="Target Screen Stream" />
+                        <img id="screen" class="screen-img" alt="Target Screen Stream" />
                     </div>
 
                     <div id="status-msg">Touch or drag on live screen above to interact</div>
@@ -309,6 +310,24 @@ class RemoteHttpServer(
                 <script>
                     const img = document.getElementById('screen');
                     const statusMsg = document.getElementById('status-msg');
+
+                    async function watchScreen() {
+                        let shown = null;
+                        while (true) {
+                            try {
+                                const res = await fetch('/latest.jpg', { cache: 'no-store' });
+                                if (!res.ok) throw new Error('no frame');
+                                const blob = await res.blob();
+                                const next = URL.createObjectURL(blob);
+                                img.src = next;
+                                if (shown) URL.revokeObjectURL(shown);
+                                shown = next;
+                            } catch (err) {
+                                await new Promise(function(resolve) { setTimeout(resolve, 80); });
+                            }
+                        }
+                    }
+                    watchScreen();
 
                     function sendCmd(cmd) {
                         statusMsg.textContent = 'Sending ' + cmd + '...';
@@ -429,6 +448,35 @@ class RemoteHttpServer(
                 }
             }
         }
+    }
+
+    private fun serveLatestFrame(output: OutputStream) {
+        val seen = frameIdProvider()
+        var frame = frameProvider()
+        val deadline = System.currentTimeMillis() + if (frame == null || frame.isEmpty()) 2000 else 300
+        while (isRunning && System.currentTimeMillis() < deadline) {
+            if (frameIdProvider() != seen) {
+                frame = frameProvider()
+                break
+            }
+            try {
+                Thread.sleep(6)
+            } catch (e: InterruptedException) {
+                break
+            }
+        }
+        if (frame == null || frame.isEmpty()) {
+            serve404(output)
+            return
+        }
+        val header = "HTTP/1.1 200 OK\r\n" +
+                "Content-Type: image/jpeg\r\n" +
+                "Content-Length: ${frame.size}\r\n" +
+                "Cache-Control: no-store\r\n" +
+                "Connection: close\r\n\r\n"
+        output.write(header.toByteArray())
+        output.write(frame)
+        output.flush()
     }
 
     private fun serveSingleFrame(output: OutputStream) {
