@@ -42,6 +42,11 @@ class ControllerActivity : AppCompatActivity() {
     private lateinit var btnCtrlBack: Button
     private lateinit var btnCtrlHome: Button
     private lateinit var btnCtrlRecents: Button
+    private lateinit var btnCtrlFlashlightOn: Button
+    private lateinit var btnCtrlFlashlightOff: Button
+    private lateinit var btnCtrlVibrate: Button
+    private lateinit var btnCtrlVolUp: Button
+    private lateinit var btnCtrlVolDown: Button
 
     private lateinit var tvAdminDeviceCount: TextView
     private lateinit var btnRefreshDevices: Button
@@ -95,6 +100,11 @@ class ControllerActivity : AppCompatActivity() {
         btnCtrlBack = findViewById(R.id.btnCtrlBack)
         btnCtrlHome = findViewById(R.id.btnCtrlHome)
         btnCtrlRecents = findViewById(R.id.btnCtrlRecents)
+        btnCtrlFlashlightOn = findViewById(R.id.btnCtrlFlashlightOn)
+        btnCtrlFlashlightOff = findViewById(R.id.btnCtrlFlashlightOff)
+        btnCtrlVibrate = findViewById(R.id.btnCtrlVibrate)
+        btnCtrlVolUp = findViewById(R.id.btnCtrlVolUp)
+        btnCtrlVolDown = findViewById(R.id.btnCtrlVolDown)
 
         tvAdminDeviceCount = findViewById(R.id.tvAdminDeviceCount)
         btnRefreshDevices = findViewById(R.id.btnRefreshDevices)
@@ -331,6 +341,11 @@ class ControllerActivity : AppCompatActivity() {
         btnCtrlBack.setOnClickListener { sendRemoteCommand("back") }
         btnCtrlHome.setOnClickListener { sendRemoteCommand("home") }
         btnCtrlRecents.setOnClickListener { sendRemoteCommand("recents") }
+        btnCtrlFlashlightOn.setOnClickListener { sendRemoteCommand("flashlight_on") }
+        btnCtrlFlashlightOff.setOnClickListener { sendRemoteCommand("flashlight_off") }
+        btnCtrlVibrate.setOnClickListener { sendRemoteCommand("vibrate") }
+        btnCtrlVolUp.setOnClickListener { sendRemoteCommand("volume_up") }
+        btnCtrlVolDown.setOnClickListener { sendRemoteCommand("volume_down") }
     }
 
     private fun sendRemoteCommand(cmd: String) {

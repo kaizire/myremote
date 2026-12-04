@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.PowerManager
 import android.util.Log
 import com.example.myremote.core.ConnectedDevice
@@ -369,6 +370,74 @@ class RemoteHttpServer(
                     msg = "Recents pressed"
                 } else {
                     msg = "Enable Accessibility Service"
+                }
+            }
+
+            "flashlight_on" -> {
+                try {
+                    val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as android.hardware.camera2.CameraManager
+                    val cameraId = cameraManager.cameraIdList[0]
+                    cameraManager.setTorchMode(cameraId, true)
+                    success = true
+                    msg = "Flashlight turned ON"
+                } catch (e: Exception) {
+                    msg = "Flashlight error: ${e.message}"
+                }
+            }
+
+            "flashlight_off" -> {
+                try {
+                    val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as android.hardware.camera2.CameraManager
+                    val cameraId = cameraManager.cameraIdList[0]
+                    cameraManager.setTorchMode(cameraId, false)
+                    success = true
+                    msg = "Flashlight turned OFF"
+                } catch (e: Exception) {
+                    msg = "Flashlight error: ${e.message}"
+                }
+            }
+
+            "vibrate" -> {
+                try {
+                    val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        val vm = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as android.os.VibratorManager
+                        vm.defaultVibrator
+                    } else {
+                        @Suppress("DEPRECATION")
+                        context.getSystemService(Context.VIBRATOR_SERVICE) as android.os.Vibrator
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        vibrator.vibrate(android.os.VibrationEffect.createOneShot(2000, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
+                    } else {
+                        @Suppress("DEPRECATION")
+                        vibrator.vibrate(2000)
+                    }
+                    success = true
+                    msg = "Phone vibrating..."
+                } catch (e: Exception) {
+                    msg = "Vibrate error: ${e.message}"
+                }
+            }
+
+            "volume_up" -> {
+                try {
+                    val am = context.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+                    am.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_RAISE, android.media.AudioManager.FLAG_SHOW_UI)
+                    success = true
+                    msg = "Volume increased"
+                } catch (e: Exception) {
+                    msg = "Volume error: ${e.message}"
+                }
+            }
+
+            "volume_down" -> {
+                try {
+                    val am = context.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+                    am.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_LOWER, android.media.AudioManager.FLAG_SHOW_UI)
+                    success = true
+                    msg = "Volume decreased"
+                } catch (e: Exception) {
+                    msg = "Volume error: ${e.message}"
                 }
             }
 

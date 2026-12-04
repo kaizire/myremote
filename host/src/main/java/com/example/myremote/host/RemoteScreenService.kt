@@ -286,6 +286,46 @@ class RemoteScreenService : Service() {
                 "back" -> accessibility?.pressBack()
                 "home" -> accessibility?.pressHome()
                 "recents" -> accessibility?.pressRecents()
+                "flashlight_on" -> {
+                    try {
+                        val cameraManager = getSystemService(Context.CAMERA_SERVICE) as android.hardware.camera2.CameraManager
+                        cameraManager.setTorchMode(cameraManager.cameraIdList[0], true)
+                    } catch (_: Exception) {}
+                }
+                "flashlight_off" -> {
+                    try {
+                        val cameraManager = getSystemService(Context.CAMERA_SERVICE) as android.hardware.camera2.CameraManager
+                        cameraManager.setTorchMode(cameraManager.cameraIdList[0], false)
+                    } catch (_: Exception) {}
+                }
+                "vibrate" -> {
+                    try {
+                        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as android.os.VibratorManager).defaultVibrator
+                        } else {
+                            @Suppress("DEPRECATION")
+                            getSystemService(Context.VIBRATOR_SERVICE) as android.os.Vibrator
+                        }
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            vibrator.vibrate(android.os.VibrationEffect.createOneShot(2000, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
+                        } else {
+                            @Suppress("DEPRECATION")
+                            vibrator.vibrate(2000)
+                        }
+                    } catch (_: Exception) {}
+                }
+                "volume_up" -> {
+                    try {
+                        val am = getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+                        am.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_RAISE, android.media.AudioManager.FLAG_SHOW_UI)
+                    } catch (_: Exception) {}
+                }
+                "volume_down" -> {
+                    try {
+                        val am = getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+                        am.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_LOWER, android.media.AudioManager.FLAG_SHOW_UI)
+                    } catch (_: Exception) {}
+                }
                 "tap" -> {
                     if (x != null && y != null) accessibility?.performTap(x, y)
                 }

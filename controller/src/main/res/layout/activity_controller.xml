@@ -122,7 +122,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:columnCount="3"
-                android:rowCount="2">
+                android:rowCount="4">
 
                 <Button
                     android:id="@+id/btnCtrlScreenOff"
@@ -194,6 +194,67 @@
                     android:minHeight="44dp"
                     android:textSize="12sp"
                     android:text="@string/btn_recents"
+                    style="@style/Widget.Material3.Button.TonalButton" />
+
+                <Button
+                    android:id="@+id/btnCtrlFlashlightOn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="2dp"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:text="🔦 Torch On"
+                    android:backgroundTint="#1E3A8A"
+                    android:textColor="#BFDBFE"
+                    style="@style/Widget.Material3.Button" />
+
+                <Button
+                    android:id="@+id/btnCtrlFlashlightOff"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="2dp"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:text="🔦 Torch Off"
+                    android:backgroundTint="#312E81"
+                    android:textColor="#E0E7FF"
+                    style="@style/Widget.Material3.Button" />
+
+                <Button
+                    android:id="@+id/btnCtrlVibrate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="2dp"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:text="📳 Vibrate"
+                    android:backgroundTint="#581C87"
+                    android:textColor="#F3E8FF"
+                    style="@style/Widget.Material3.Button" />
+
+                <Button
+                    android:id="@+id/btnCtrlVolUp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="2dp"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:text="🔊 Vol Up"
+                    style="@style/Widget.Material3.Button.TonalButton" />
+
+                <Button
+                    android:id="@+id/btnCtrlVolDown"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="2dp"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:text="🔉 Vol Down"
                     style="@style/Widget.Material3.Button.TonalButton" />
             </GridLayout>
 

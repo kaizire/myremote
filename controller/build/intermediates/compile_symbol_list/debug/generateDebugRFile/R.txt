@@ -19,11 +19,16 @@ int drawable ic_launcher_foreground 0x0
 int id btnBlockToggle 0x0
 int id btnConnect 0x0
 int id btnCtrlBack 0x0
+int id btnCtrlFlashlightOff 0x0
+int id btnCtrlFlashlightOn 0x0
 int id btnCtrlHome 0x0
 int id btnCtrlPowerMenu 0x0
 int id btnCtrlRecents 0x0
 int id btnCtrlScreenOff 0x0
 int id btnCtrlScreenOn 0x0
+int id btnCtrlVibrate 0x0
+int id btnCtrlVolDown 0x0
+int id btnCtrlVolUp 0x0
 int id btnRefreshDevices 0x0
 int id etTargetIp 0x0
 int id imageViewRemote 0x0

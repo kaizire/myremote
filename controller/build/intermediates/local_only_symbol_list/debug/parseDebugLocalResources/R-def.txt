@@ -21,11 +21,16 @@ drawable ic_launcher_foreground
 id btnBlockToggle
 id btnConnect
 id btnCtrlBack
+id btnCtrlFlashlightOff
+id btnCtrlFlashlightOn
 id btnCtrlHome
 id btnCtrlPowerMenu
 id btnCtrlRecents
 id btnCtrlScreenOff
 id btnCtrlScreenOn
+id btnCtrlVibrate
+id btnCtrlVolDown
+id btnCtrlVolUp
 id btnRefreshDevices
 id etTargetIp
 id imageViewRemote
