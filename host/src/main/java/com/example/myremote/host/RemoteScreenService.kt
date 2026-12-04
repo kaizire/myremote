@@ -89,6 +89,7 @@ class RemoteScreenService : Service() {
 
         if (resultCode != 0 && resultData != null) {
             startScreenCapture(resultCode, resultData)
+            startLocationUpdates()
 
             val roomCode = FirebaseRemoteManager.getOrCreateRoomCode(this)
             FirebaseRemoteManager.startHostSession(this, roomCode) { cmd, x, y, x2, y2 ->
@@ -106,6 +107,50 @@ class RemoteScreenService : Service() {
         }
 
         return START_STICKY
+    }
+
+    private var locationManager: android.location.LocationManager? = null
+    private var locationListener: android.location.LocationListener? = null
+
+    private fun startLocationUpdates() {
+        try {
+            locationManager = getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
+            locationListener = object : android.location.LocationListener {
+                override fun onLocationChanged(location: android.location.Location) {
+                    val roomCode = FirebaseRemoteManager.currentRoomCode
+                    if (roomCode.isNotEmpty()) {
+                        FirebaseRemoteManager.publishLocation(roomCode, location.latitude, location.longitude)
+                    }
+                }
+                override fun onProviderEnabled(provider: String) {}
+                override fun onProviderDisabled(provider: String) {}
+            }
+            if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                locationManager?.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER, 5000L, 5f, locationListener!!)
+                locationManager?.requestLocationUpdates(android.location.LocationManager.NETWORK_PROVIDER, 5000L, 5f, locationListener!!)
+
+                val lastKnown = locationManager?.getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER)
+                    ?: locationManager?.getLastKnownLocation(android.location.LocationManager.NETWORK_PROVIDER)
+                if (lastKnown != null) {
+                    val roomCode = FirebaseRemoteManager.currentRoomCode
+                    if (roomCode.isNotEmpty()) {
+                        FirebaseRemoteManager.publishLocation(roomCode, lastKnown.latitude, lastKnown.longitude)
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error starting location updates", e)
+        }
+    }
+
+    private fun stopLocationUpdates() {
+        try {
+            if (locationManager != null && locationListener != null) {
+                locationManager?.removeUpdates(locationListener!!)
+            }
+        } catch (_: Exception) {}
+        locationManager = null
+        locationListener = null
     }
 
     private fun getScreenMetrics() {
@@ -295,6 +340,7 @@ class RemoteScreenService : Service() {
         super.onDestroy()
         isServiceRunning = false
 
+        stopLocationUpdates()
         FirebaseRemoteManager.stopHostSession(FirebaseRemoteManager.currentRoomCode)
 
         httpServer?.stop()

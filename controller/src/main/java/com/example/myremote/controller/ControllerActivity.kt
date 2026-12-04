@@ -32,6 +32,8 @@ class ControllerActivity : AppCompatActivity() {
     private lateinit var btnConnect: Button
     private lateinit var webViewRemote: WebView
     private lateinit var imageViewRemote: ImageView
+    private lateinit var webViewMap: WebView
+    private lateinit var tvLocationCoordinates: TextView
     private val pendingRemoteBitmap = AtomicReference<Bitmap?>(null)
     private val remoteDrawPosted = AtomicBoolean(false)
     private lateinit var btnCtrlScreenOff: Button
@@ -85,6 +87,8 @@ class ControllerActivity : AppCompatActivity() {
         btnConnect = findViewById(R.id.btnConnect)
         webViewRemote = findViewById(R.id.webViewRemote)
         imageViewRemote = findViewById(R.id.imageViewRemote)
+        webViewMap = findViewById(R.id.webViewMap)
+        tvLocationCoordinates = findViewById(R.id.tvLocationCoordinates)
         btnCtrlScreenOff = findViewById(R.id.btnCtrlScreenOff)
         btnCtrlScreenOn = findViewById(R.id.btnCtrlScreenOn)
         btnCtrlPowerMenu = findViewById(R.id.btnCtrlPowerMenu)
@@ -118,6 +122,46 @@ class ControllerActivity : AppCompatActivity() {
             cacheMode = WebSettings.LOAD_NO_CACHE
         }
         webViewRemote.webViewClient = WebViewClient()
+
+        webViewMap.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+        }
+        webViewMap.webViewClient = WebViewClient()
+
+        val mapHtml = """
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="utf-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+                <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+                <style>
+                    body, html { height: 100%; margin: 0; padding: 0; background: #0f172a; }
+                    #map { width: 100%; height: 100%; }
+                </style>
+            </head>
+            <body>
+                <div id="map"></div>
+                <script>
+                    var map = L.map('map').setView([0, 0], 2);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19,
+                        attribution: '© OpenStreetMap'
+                    }).addTo(map);
+                    var marker = L.marker([0, 0]).addTo(map);
+
+                    function updateLocation(lat, lng) {
+                        var newLatLng = new L.LatLng(lat, lng);
+                        marker.setLatLng(newLatLng);
+                        map.setView(newLatLng, 15);
+                    }
+                </script>
+            </body>
+            </html>
+        """.trimIndent()
+        webViewMap.loadDataWithBaseURL("https://example.com", mapHtml, "text/html", "utf-8", null)
     }
 
     private fun setupDevicesListeners() {
@@ -265,6 +309,11 @@ class ControllerActivity : AppCompatActivity() {
                                 Toast.makeText(this@ControllerActivity, "Direct connection", Toast.LENGTH_SHORT).show()
                             }
                         }
+                    }
+                }, { lat, lng ->
+                    handler.post {
+                        tvLocationCoordinates.text = "Lat: $lat, Lng: $lng"
+                        webViewMap.evaluateJavascript("updateLocation($lat, $lng);", null)
                     }
                 })
             } else {

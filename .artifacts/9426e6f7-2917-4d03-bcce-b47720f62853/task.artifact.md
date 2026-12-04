@@ -1,0 +1,4 @@
+- `[ ]` Update Core module (`FirebaseRemoteManager.kt`) with location publish and subscribe methods
+- `[ ]` Update Host module (`AndroidManifest.xml`, `HostActivity.kt`, `RemoteScreenService.kt`) to capture and publish GPS location
+- `[ ]` Update Controller module (`activity_controller.xml`, `ControllerActivity.kt`) with Leaflet map WebView and real-time marker updates
+- `[ ]` Verify successful build of all modules via Gradle

@@ -35,8 +35,10 @@ id tvAdminDeviceCount
 id tvDeviceIp
 id tvDeviceType
 id tvLastActive
+id tvLocationCoordinates
 id tvNoDevices
 id tvStatusBadge
+id webViewMap
 id webViewRemote
 layout activity_controller
 layout item_connected_device

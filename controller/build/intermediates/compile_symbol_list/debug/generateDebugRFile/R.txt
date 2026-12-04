@@ -34,8 +34,10 @@ int id tvAdminDeviceCount 0x0
 int id tvDeviceIp 0x0
 int id tvDeviceType 0x0
 int id tvLastActive 0x0
+int id tvLocationCoordinates 0x0
 int id tvNoDevices 0x0
 int id tvStatusBadge 0x0
+int id webViewMap 0x0
 int id webViewRemote 0x0
 int layout activity_controller 0x0
 int layout item_connected_device 0x0

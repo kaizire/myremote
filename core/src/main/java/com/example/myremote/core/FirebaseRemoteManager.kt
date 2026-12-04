@@ -289,11 +289,26 @@ object FirebaseRemoteManager {
         }
     }
 
+    fun publishLocation(roomCode: String, lat: Double, lng: Double) {
+        val db = firestore ?: return
+        if (roomCode.isEmpty()) return
+        db.collection(COLLECTION_ROOMS).document(roomCode)
+            .set(
+                mapOf(
+                    "latitude" to lat,
+                    "longitude" to lng,
+                    "locationTime" to System.currentTimeMillis()
+                ),
+                SetOptions.merge()
+            )
+    }
+
     fun connectAsController(
         roomCode: String,
         onFrameReceived: (Bitmap) -> Unit,
         onStatusChanged: (Boolean, String) -> Unit,
-        onHostIps: (List<String>) -> Unit = {}
+        onHostIps: (List<String>) -> Unit = {},
+        onLocationReceived: (Double, Double) -> Unit = { _, _ -> }
     ) {
         val db = firestore ?: run {
             onStatusChanged(false, "Firebase not initialized. Check google-services.json.")
@@ -313,6 +328,12 @@ object FirebaseRemoteManager {
             if (snapshot == null || !snapshot.exists()) {
                 onStatusChanged(false, "Room $roomCode not found")
                 return@addSnapshotListener
+            }
+
+            val lat = snapshot.getDouble("latitude")
+            val lng = snapshot.getDouble("longitude")
+            if (lat != null && lng != null) {
+                onLocationReceived(lat, lng)
             }
 
             val listed = (snapshot.get("ipAddresses") as? List<*>)?.mapNotNull { it as? String }.orEmpty()
