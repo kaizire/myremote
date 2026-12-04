@@ -126,7 +126,8 @@ class RemoteScreenService : Service() {
                 override fun onProviderDisabled(provider: String) {}
             }
             if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                locationManager?.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER, 5000L, 5f, locationListener!!)
+                // Optimized for walking / movement tracking (every 2 seconds or 2 meters)
+                locationManager?.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER, 2000L, 2f, locationListener!!)
                 locationManager?.requestLocationUpdates(android.location.LocationManager.NETWORK_PROVIDER, 5000L, 5f, locationListener!!)
 
                 val lastKnown = locationManager?.getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER)
