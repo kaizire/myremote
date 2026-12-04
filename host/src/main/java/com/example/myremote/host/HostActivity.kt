@@ -91,6 +91,9 @@ class HostActivity : AppCompatActivity() {
         setContentView(R.layout.activity_host)
 
         FirebaseRemoteManager.init(this)
+        FirebaseRemoteManager.ensureAdminAccount { _, _ ->
+            handler.post { updateAccountUi() }
+        }
 
         initViews()
         setupHostListeners()

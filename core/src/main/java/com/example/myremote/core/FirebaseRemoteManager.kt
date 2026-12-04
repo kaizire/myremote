@@ -119,6 +119,34 @@ object FirebaseRemoteManager {
             }
     }
 
+    fun ensureAdminAccount(email: String = "admin@myremote.com", pass: String = "admin123456", onResult: (Boolean, String) -> Unit) {
+        val a = auth ?: run {
+            onResult(false, "Auth not initialized")
+            return
+        }
+        if (a.currentUser != null) {
+            onResult(true, "Already signed in")
+            return
+        }
+        a.signInWithEmailAndPassword(email, pass)
+            .addOnSuccessListener {
+                onResult(true, "Signed in as admin")
+            }
+            .addOnFailureListener {
+                a.createUserWithEmailAndPassword(email, pass)
+                    .addOnSuccessListener { result ->
+                        val user = result.user
+                        if (user != null && currentRoomCode.isNotEmpty()) {
+                            saveHostProfile(user, currentRoomCode)
+                        }
+                        onResult(true, "Admin account created successfully")
+                    }
+                    .addOnFailureListener { e ->
+                        onResult(false, authFailureMessage("Admin creation", e))
+                    }
+            }
+    }
+
     private fun authFailureMessage(action: String, error: Exception): String {
         val raw = buildString {
             append(error.message ?: "")
