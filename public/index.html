@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>My Remote - Online Firebase Controller</title>
+    <title>My Remote - Web Control & GPS Tracker</title>
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: #0f172a;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 60%, #0b0f19 100%);
             color: #f8fafc;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 8px;
+            padding: 12px;
         }
         header {
             display: flex;
@@ -22,16 +24,19 @@
             justify-content: space-between;
             width: 100%;
             max-width: 440px;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            padding: 0 4px;
         }
-        h1 { font-size: 1.3rem; color: #38bdf8; }
+        h1 { font-size: 1.4rem; color: #38bdf8; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
         .badge {
-            background: #3b82f6;
+            background: linear-gradient(135deg, #0284c7, #3b82f6);
             color: #ffffff;
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            box-shadow: 0 2px 10px rgba(59,130,246,0.4);
+            letter-spacing: 0.5px;
         }
         .container {
             display: flex;
@@ -39,47 +44,89 @@
             align-items: center;
             max-width: 440px;
             width: 100%;
-            gap: 8px;
+            gap: 12px;
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 16px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         }
         .room-card {
-            background: #1e293b;
-            border-radius: 12px;
-            padding: 12px;
-            width: 100%;
             display: flex;
             gap: 8px;
-            border: 1px solid #334155;
+            align-items: center;
         }
         input[type="text"] {
             flex: 1;
-            background: #0f172a;
-            border: 1px solid #475569;
-            color: #f8fafc;
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 1rem;
+            background: #0b0f19;
+            border: 1px solid #334155;
+            color: #38bdf8;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 1.1rem;
             text-align: center;
-            letter-spacing: 2px;
-            font-weight: bold;
+            letter-spacing: 3px;
+            font-weight: 800;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input[type="text"]:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
         }
         .btn-connect {
-            background: #0284c7;
+            background: linear-gradient(135deg, #0284c7, #0284c7);
             color: white;
             border: none;
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 800;
             cursor: pointer;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+            transition: transform 0.1s, opacity 0.2s;
         }
-        .btn-connect:active { background: #0369a1; }
+        .btn-connect:active { transform: scale(0.96); opacity: 0.9; }
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding: 4px 8px;
+            width: 100%;
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #64748b;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        .pulse-dot.active {
+            background-color: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); boxShadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); boxShadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); boxShadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
 
         .screen-wrapper {
             position: relative;
-            border: 3px solid #334155;
-            border-radius: 28px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
             overflow: hidden;
             background: #000;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.7);
             width: 100%;
             aspect-ratio: 9 / 19.5;
             touch-action: none;
@@ -98,133 +145,158 @@
         }
         .placeholder-text {
             color: #64748b;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             padding: 40px;
             text-align: center;
+            font-weight: 500;
         }
+
+        .map-wrapper {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+            border: 1px solid #334155;
+        }
+        #map { width: 100%; height: 100%; }
+
         .controls-grid {
             width: 100%;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            gap: 10px;
         }
         button.action-btn {
-            background: #1e293b;
-            color: #e2e8f0;
-            border: 1px solid #475569;
-            padding: 10px 6px;
-            border-radius: 10px;
-            font-weight: 600;
+            background: rgba(30, 41, 59, 0.9);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 8px;
+            border-radius: 12px;
+            font-weight: 700;
             font-size: 0.85rem;
             cursor: pointer;
             transition: all 0.15s ease-in-out;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 4px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
+        button.action-btn span { font-size: 1.1rem; }
         button.action-btn:active {
-            transform: scale(0.95);
+            transform: scale(0.94);
             background: #334155;
         }
-        .btn-danger { background: #7f1d1d; border-color: #991b1b; color: #fecaca; }
-        .btn-success { background: #14532d; border-color: #166534; color: #bbf7d0; }
-        .btn-warning { background: #854d0e; border-color: #a16207; color: #fef08a; }
-
-        #status-msg {
-            font-size: 0.8rem;
-            color: #38bdf8;
-            text-align: center;
-            min-height: 1.2em;
-        }
+        .btn-danger { background: rgba(127, 29, 29, 0.8); border-color: #991b1b; color: #fecaca; }
+        .btn-success { background: rgba(20, 83, 45, 0.8); border-color: #166534; color: #bbf7d0; }
+        .btn-warning { background: rgba(133, 77, 14, 0.8); border-color: #a16207; color: #fef08a; }
 
         .download-card {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            border-radius: 12px;
-            padding: 14px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            border-radius: 16px;
+            padding: 16px;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border: 1px solid #38bdf8;
-            box-shadow: 0 4px 15px rgba(56,189,248,0.15);
-            margin-top: 4px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 8px 24px rgba(56,189,248,0.1);
         }
         .download-info h3 {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: #38bdf8;
             margin-bottom: 2px;
+            font-weight: 700;
         }
         .download-info p {
             font-size: 0.75rem;
             color: #94a3b8;
         }
         .btn-download {
-            background: #22c55e;
-            color: #052e16;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #ffffff;
             text-decoration: none;
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-weight: bold;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 800;
             font-size: 0.85rem;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            box-shadow: 0 2px 8px rgba(34,197,94,0.3);
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(34,197,94,0.35);
             transition: transform 0.1s ease;
         }
         .btn-download:active {
-            transform: scale(0.96);
-            background: #16a34a;
+            transform: scale(0.95);
         }
     </style>
 </head>
 <body>
     <header>
-        <h1>📱 My Remote - Online</h1>
-        <span class="badge">FIREBASE</span>
+        <h1>⚡ My Remote</h1>
+        <span class="badge">AI CLOUD LIVE</span>
     </header>
 
     <div class="container">
-        <!-- Download APK Online Card -->
-        <div class="download-card">
-            <div class="download-info">
-                <h3>📱 Get Host App</h3>
-                <p>Install on the phone you want to control.</p>
-            </div>
-            <a href="https://media.githubusercontent.com/media/kaizire/myremote/main/public/app/myremote.apk" download="myremote.apk" class="btn-download">
-                📥 Download APK
-            </a>
-        </div>
-
-        <div class="room-card">
-            <input type="text" id="roomCodeInput" placeholder="ENTER ROOM CODE (e.g. 839201)" maxlength="6" />
+        <!-- Room Connection Card -->
+        <div class="card room-card">
+            <input type="text" id="roomCodeInput" placeholder="ROOM CODE" maxlength="6" />
             <button class="btn-connect" onclick="connectRoom()">Connect</button>
         </div>
 
-        <div id="status-msg">Enter host phone's 6-digit Room Code to connect online</div>
-
-        <div class="screen-wrapper">
-            <img id="screen" class="screen-img" style="display:none;" alt="Live Screen Stream" />
-            <div id="placeholder" class="placeholder-text">Enter Room Code above and tap Connect</div>
+        <div class="status-bar">
+            <span id="pulseDot" class="pulse-dot"></span>
+            <span id="statusText">Enter host phone's 6-digit Room Code</span>
         </div>
 
-        <div class="controls-grid">
-            <button class="action-btn btn-danger" onclick="sendCmd('screen_off')">⚡ Screen Off</button>
-            <button class="action-btn btn-success" onclick="sendCmd('screen_on')">💡 Screen On</button>
-            <button class="action-btn btn-warning" onclick="sendCmd('power_menu')">🔌 Power Menu</button>
+        <!-- Live Remote Screen -->
+        <div class="screen-wrapper card" style="padding:0;">
+            <img id="screen" class="screen-img" style="display:none;" alt="Live Screen Stream" />
+            <div id="placeholder" class="placeholder-text">📱 Screen stream will appear here upon connection</div>
+        </div>
 
-            <button class="action-btn" onclick="sendCmd('back')">🔙 Back</button>
-            <button class="action-btn" onclick="sendCmd('home')">🏠 Home</button>
-            <button class="action-btn" onclick="sendCmd('recents')">📱 Recents</button>
+        <!-- Host GPS Location Map Card -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3 style="font-size:0.95rem; color:#38bdf8; font-weight:700;">📍 Host GPS Location</h3>
+                <span id="locationCoords" style="font-size:0.75rem; color:#94a3b8; font-family:monospace;">Waiting for GPS...</span>
+            </div>
+            <div class="map-wrapper">
+                <div id="map"></div>
+            </div>
+        </div>
+
+        <!-- Control Action Grid -->
+        <div class="controls-grid">
+            <button class="action-btn btn-danger" onclick="sendCmd('screen_off')"><span>⚡</span>Screen Off</button>
+            <button class="action-btn btn-success" onclick="sendCmd('screen_on')"><span>💡</span>Screen On</button>
+            <button class="action-btn btn-warning" onclick="sendCmd('power_menu')"><span>🔌</span>Power Menu</button>
+
+            <button class="action-btn" onclick="sendCmd('back')"><span>◀</span>Back</button>
+            <button class="action-btn" onclick="sendCmd('home')"><span>●</span>Home</button>
+            <button class="action-btn" onclick="sendCmd('recents')"><span>■</span>Recents</button>
+        </div>
+
+        <!-- Download APK Card -->
+        <div class="download-card">
+            <div class="download-info">
+                <h3>📱 Install Host App</h3>
+                <p>Run on the phone to be controlled</p>
+            </div>
+            <a href="https://media.githubusercontent.com/media/kaizire/myremote/main/public/app/myremote.apk" download="myremote.apk" class="btn-download">
+                📥 APK
+            </a>
         </div>
     </div>
 
-    <!-- Firebase JS App, Auth & Firestore SDK -->
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -240,12 +312,19 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Auto sign in anonymously for controllers
         onAuthStateChanged(auth, (user) => {
             if (!user) {
                 signInAnonymously(auth).catch((err) => console.log("Auth notice:", err));
             }
         });
+
+        // Initialize Leaflet Map
+        const map = L.map('map', { zoomControl: false }).setView([0, 0], 2);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: ''
+        }).addTo(map);
+        const marker = L.marker([0, 0]).addTo(map);
 
         let activeRoomCode = "";
         let roomUnsubscribe = null;
@@ -275,47 +354,67 @@
         }
 
         const roomInput = document.getElementById("roomCodeInput");
-        const statusMsg = document.getElementById("status-msg");
+        const statusText = document.getElementById("statusText");
+        const pulseDot = document.getElementById("pulseDot");
         const screenImg = document.getElementById("screen");
         const placeholder = document.getElementById("placeholder");
+        const locationCoords = document.getElementById("locationCoords");
 
         window.connectRoom = function() {
             const code = roomInput.value.trim();
             if (code.length !== 6) {
-                statusMsg.innerText = "Please enter a valid 6-digit Room Code";
+                statusText.innerText = "Please enter a valid 6-digit Room Code";
+                pulseDot.classList.remove("active");
                 return;
             }
 
             if (roomUnsubscribe) roomUnsubscribe();
 
             activeRoomCode = code;
-            statusMsg.innerText = `Connecting to Online Room ${code}...`;
+            statusText.innerText = `Connecting to Online Room ${code}...`;
 
             const roomRef = doc(db, "remote_rooms", code);
             roomUnsubscribe = onSnapshot(roomRef, (docSnap) => {
                 if (!docSnap.exists()) {
-                    statusMsg.innerText = `Room ${code} not found. Is host online?`;
+                    statusText.innerText = `Room ${code} not found. Is host online?`;
+                    pulseDot.classList.remove("active");
                     return;
                 }
                 const data = docSnap.data();
                 if (!data.hostOnline) {
-                    statusMsg.innerText = `Host phone (Room ${code}) is offline`;
+                    statusText.innerText = `Host phone (Room ${code}) is offline`;
+                    pulseDot.classList.remove("active");
                     return;
                 }
 
+                pulseDot.classList.add("active");
+                statusText.innerText = `Live Connected to Room ${code}`;
+
+                // Handle screen frame
                 if (data.screenFrameBase64 && String(data.lastUpdated) !== screenImg.dataset.updated) {
                     screenImg.dataset.updated = String(data.lastUpdated);
                     showLatestFrame(data.screenFrameBase64);
                     screenImg.style.display = "block";
                     placeholder.style.display = "none";
-                    statusMsg.innerText = `Connected Online to Room ${code}`;
+                }
+
+                // Handle GPS location
+                if (data.latitude && data.longitude) {
+                    const lat = data.latitude;
+                    const lng = data.longitude;
+                    locationCoords.innerText = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+                    const newLatLng = new L.LatLng(lat, lng);
+                    marker.setLatLng(newLatLng);
+                    map.setView(newLatLng, 15);
+                    setTimeout(() => map.invalidateSize(), 100);
                 }
             }, (err) => {
-                statusMsg.innerText = "Connection error: " + err.message;
+                statusText.innerText = "Connection error: " + err.message;
+                pulseDot.classList.remove("active");
             });
         };
 
-        window.sendCmd = async function(cmd, extra = {}) {
+        window.sendCmd = async function(cmd) {
             if (!activeRoomCode) {
                 alert("Connect to a Room Code first");
                 return;
@@ -324,40 +423,46 @@
                 const cmdRef = collection(db, "remote_rooms", activeRoomCode, "commands");
                 await addDoc(cmdRef, {
                     command: cmd,
-                    x: extra.x || null,
-                    y: extra.y || null,
-                    x2: extra.x2 || null,
-                    y2: extra.y2 || null,
                     timestamp: Date.now(),
                     processed: false
                 });
-                statusMsg.innerText = `Sent command: ${cmd}`;
+                statusText.innerText = `Command sent: ${cmd}`;
             } catch (e) {
-                statusMsg.innerText = "Error sending command: " + e.message;
+                statusText.innerText = "Error: " + e.message;
             }
         };
 
         // Touch & Drag Handling on Live Screen Image
-        let startX = 0, startY = 0, startTime = 0;
+        let startX = 0, startY = 0;
 
         screenImg.addEventListener("pointerdown", (e) => {
             const rect = screenImg.getBoundingClientRect();
             startX = (e.clientX - rect.left) / rect.width;
             startY = (e.clientY - rect.top) / rect.height;
-            startTime = Date.now();
         });
 
-        screenImg.addEventListener("pointerup", (e) => {
+        screenImg.addEventListener("pointerup", async (e) => {
+            if (!activeRoomCode) return;
             const rect = screenImg.getBoundingClientRect();
             const endX = (e.clientX - rect.left) / rect.width;
             const endY = (e.clientY - rect.top) / rect.height;
             const dx = Math.abs(endX - startX);
             const dy = Math.abs(endY - startY);
 
-            if (dx < 0.05 && dy < 0.05) {
-                sendCmd("tap", { x: startX, y: startY });
-            } else {
-                sendCmd("swipe", { x: startX, y: startY, x2: endX, y2: endY });
+            const cmd = (dx < 0.05 && dy < 0.05) ? "tap" : "swipe";
+            const payload = {
+                command: cmd,
+                x: startX,
+                y: startY,
+                x2: endX,
+                y2: endY,
+                timestamp: Date.now(),
+                processed: false
+            };
+            try {
+                await addDoc(collection(db, "remote_rooms", activeRoomCode, "commands"), payload);
+            } catch (err) {
+                console.log("Touch error:", err);
             }
         });
     </script>
