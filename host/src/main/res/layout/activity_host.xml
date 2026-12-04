@@ -33,8 +33,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/md_theme_surfaceVariant">
 
@@ -42,12 +42,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Host Phone Account"
+                        android:text="👤 Host Account"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:textColor="@color/md_theme_onSurface" />
@@ -56,7 +56,7 @@
                         android:id="@+id/tvHostAccountEmail"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:text="Status: Not signed in"
                         android:textSize="13sp"
                         android:textColor="@color/md_theme_secondary" />
@@ -64,7 +64,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="14dp"
                         android:orientation="horizontal">
 
                         <Button
@@ -73,7 +73,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginEnd="4dp"
+                            android:layout_marginEnd="6dp"
                             android:text="Sign In / Register" />
 
                         <Button
@@ -81,7 +81,7 @@
                             style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="4dp"
+                            android:layout_marginStart="6dp"
                             android:text="Sign Out"
                             android:visibility="gone" />
                     </LinearLayout>
@@ -93,8 +93,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/md_theme_surfaceVariant">
 
@@ -102,12 +102,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/host_title"
+                        android:text="⚡ Remote Screen &amp; Control Server"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:textColor="@color/md_theme_onSurface" />
@@ -116,7 +116,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="@string/host_subtitle"
+                        android:text="Share screen &amp; receive commands from controller"
                         android:textSize="13sp"
                         android:textColor="@color/md_theme_secondary" />
 
@@ -148,12 +148,12 @@
                         android:id="@+id/tvServerUrl"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="10dp"
                         android:background="#E2E8F0"
-                        android:padding="12dp"
+                        android:padding="14dp"
                         android:text="http://127.0.0.1:8080"
                         android:textColor="#0F172A"
-                        android:textSize="15sp"
+                        android:textSize="14sp"
                         android:textStyle="bold"
                         android:fontFamily="monospace" />
 
@@ -161,12 +161,12 @@
                         android:id="@+id/tvFirebaseRoomCode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="8dp"
                         android:background="#DBEAFE"
-                        android:padding="12dp"
-                        android:text="Online Room Code (4G/Internet): ------"
+                        android:padding="14dp"
+                        android:text="Online Room Code: ------"
                         android:textColor="#1E40AF"
-                        android:textSize="15sp"
+                        android:textSize="14sp"
                         android:textStyle="bold"
                         android:fontFamily="monospace" />
 
@@ -174,10 +174,11 @@
                         android:id="@+id/btnToggleServer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="18dp"
                         android:text="@string/start_server"
                         android:backgroundTint="@color/md_theme_primary"
-                        android:textColor="@color/white" />
+                        android:textColor="@color/white"
+                        style="@style/Widget.Material3.Button" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -186,8 +187,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/md_theme_surfaceVariant">
 
@@ -195,12 +196,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/permissions_title"
+                        android:text="🛡️ Required Permissions &amp; Services"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:textColor="@color/md_theme_onSurface" />
@@ -209,7 +210,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="14dp"
                         android:orientation="vertical">
 
                         <TextView
@@ -222,6 +223,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
                             android:text="@string/accessibility_perm_desc"
                             android:textSize="12sp"
                             android:textColor="@color/md_theme_secondary" />
@@ -231,7 +233,7 @@
                             style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="8dp"
                             android:text="@string/grant_permission" />
                     </LinearLayout>
 
@@ -239,7 +241,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="14dp"
                         android:orientation="vertical">
 
                         <TextView
@@ -252,6 +254,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
                             android:text="@string/device_admin_perm_desc"
                             android:textSize="12sp"
                             android:textColor="@color/md_theme_secondary" />
@@ -261,7 +264,7 @@
                             style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="8dp"
                             android:text="@string/grant_permission" />
                     </LinearLayout>
                 </LinearLayout>
@@ -271,7 +274,8 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="16dp"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="20dp"
                 app:cardElevation="1dp"
                 app:cardBackgroundColor="#F1F5F9">
 
@@ -279,23 +283,23 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/power_note_title"
+                        android:text="ℹ️ Important Note on Power Off/On:"
                         android:textStyle="bold"
                         android:textColor="#334155" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:text="@string/power_note_body"
                         android:textSize="12sp"
                         android:textColor="#475569"
-                        android:lineSpacingExtra="2dp" />
+                        android:lineSpacingExtra="3dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

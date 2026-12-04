@@ -24,12 +24,12 @@
         "source": "com.example.myremote.controller-main-46:/layout/activity_controller.xml"
     },
     {
-        "merged": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-debug-44:\\xml_backup_rules.xml.flat",
-        "source": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-main-46:\\xml\\backup_rules.xml"
-    },
-    {
         "merged": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-debug-44:\\layout_activity_controller.xml.flat",
         "source": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-main-46:\\layout\\activity_controller.xml"
+    },
+    {
+        "merged": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-debug-44:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-main-46:\\xml\\backup_rules.xml"
     },
     {
         "merged": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-debug-44:\\xml_data_extraction_rules.xml.flat",
