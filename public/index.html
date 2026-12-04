@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>My Remote - Web Control & GPS Tracker</title>
+    <title>My Remote - Admin Portal</title>
     <!-- Leaflet CSS for Map -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
@@ -61,25 +61,23 @@
             gap: 8px;
             align-items: center;
         }
-        input[type="text"] {
+        input[type="text"], input[type="password"], input[type="email"] {
             flex: 1;
             background: #0b0f19;
             border: 1px solid #334155;
             color: #38bdf8;
             padding: 12px 14px;
             border-radius: 12px;
-            font-size: 1.1rem;
-            text-align: center;
-            letter-spacing: 3px;
-            font-weight: 800;
+            font-size: 1rem;
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
-        input[type="text"]:focus {
+        input[type="text"] { text-align: center; letter-spacing: 3px; font-weight: 800; font-size: 1.1rem; }
+        input:focus {
             border-color: #38bdf8;
             box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
         }
-        .btn-connect {
+        .btn-primary {
             background: linear-gradient(135deg, #0284c7, #0284c7);
             color: white;
             border: none;
@@ -89,8 +87,39 @@
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
             transition: transform 0.1s, opacity 0.2s;
+            width: 100%;
         }
-        .btn-connect:active { transform: scale(0.96); opacity: 0.9; }
+        .btn-primary:active { transform: scale(0.96); opacity: 0.9; }
+
+        /* Login Overlay */
+        #loginOverlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .login-box {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 24px;
+            padding: 24px;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            text-align: center;
+        }
+        .login-box h2 { color: #38bdf8; font-size: 1.5rem; margin-bottom: 4px; }
+        .login-box p { color: #94a3b8; font-size: 0.85rem; margin-bottom: 8px; }
+        .auth-inputs { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+        #loginError { color: #f87171; font-size: 0.8rem; min-height: 1.2em; }
 
         .status-bar {
             display: flex;
@@ -204,16 +233,8 @@
             border: 1px solid rgba(56, 189, 248, 0.3);
             box-shadow: 0 8px 24px rgba(56,189,248,0.1);
         }
-        .download-info h3 {
-            font-size: 1rem;
-            color: #38bdf8;
-            margin-bottom: 2px;
-            font-weight: 700;
-        }
-        .download-info p {
-            font-size: 0.75rem;
-            color: #94a3b8;
-        }
+        .download-info h3 { font-size: 1rem; color: #38bdf8; margin-bottom: 2px; font-weight: 700; }
+        .download-info p { font-size: 0.75rem; color: #94a3b8; }
         .btn-download {
             background: linear-gradient(135deg, #22c55e, #16a34a);
             color: #ffffff;
@@ -226,24 +247,48 @@
             align-items: center;
             gap: 6px;
             box-shadow: 0 4px 15px rgba(34,197,94,0.35);
-            transition: transform 0.1s ease;
         }
-        .btn-download:active {
-            transform: scale(0.95);
+        .btn-signout {
+            background: transparent;
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
         }
+        .btn-signout:hover { background: rgba(239, 68, 68, 0.1); }
     </style>
 </head>
 <body>
+    <!-- Admin Login Overlay -->
+    <div id="loginOverlay">
+        <div class="login-box">
+            <h2>🔒 Admin Login</h2>
+            <p>Sign in with your Host / Admin account to access remote control.</p>
+            <div class="auth-inputs">
+                <input type="email" id="adminEmail" placeholder="Admin Email" />
+                <input type="password" id="adminPassword" placeholder="Password" />
+            </div>
+            <div id="loginError"></div>
+            <button class="btn-primary" onclick="adminLogin()">Sign In as Admin</button>
+        </div>
+    </div>
+
     <header>
         <h1>⚡ My Remote</h1>
-        <span class="badge">AI CLOUD LIVE</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <span class="badge" id="adminBadge">ADMIN</span>
+            <button class="btn-signout" onclick="adminLogout()">Sign Out</button>
+        </div>
     </header>
 
     <div class="container">
         <!-- Room Connection Card -->
         <div class="card room-card">
             <input type="text" id="roomCodeInput" placeholder="ROOM CODE" maxlength="6" />
-            <button class="btn-connect" onclick="connectRoom()">Connect</button>
+            <button class="btn-primary" style="width:auto;" onclick="connectRoom()">Connect</button>
         </div>
 
         <div class="status-bar">
@@ -277,6 +322,14 @@
             <button class="action-btn" onclick="sendCmd('back')"><span>◀</span>Back</button>
             <button class="action-btn" onclick="sendCmd('home')"><span>●</span>Home</button>
             <button class="action-btn" onclick="sendCmd('recents')"><span>■</span>Recents</button>
+
+            <button class="action-btn" style="background:#1e3a8a; border-color:#3b82f6; color:#bfdbfe;" onclick="sendCmd('flashlight_on')"><span>🔦</span>Torch On</button>
+            <button class="action-btn" style="background:#312e81; border-color:#6366f1; color:#e0e7ff;" onclick="sendCmd('flashlight_off')"><span>🔦</span>Torch Off</button>
+            <button class="action-btn" style="background:#581c87; border-color:#a855f7; color:#f3e8ff;" onclick="sendCmd('vibrate')"><span>📳</span>Vibrate</button>
+
+            <button class="action-btn" style="background:#14532d; border-color:#22c55e; color:#bbf7d0;" onclick="sendCmd('volume_up')"><span>🔊</span>Vol Up</button>
+            <button class="action-btn" style="background:#78350f; border-color:#f59e0b; color:#fef3c7;" onclick="sendCmd('volume_down')"><span>🔉</span>Vol Down</button>
+            <button class="action-btn" style="background:#334155; border-color:#64748b; color:#f8fafc;" onclick="location.reload()"><span>🔄</span>Reset</button>
         </div>
 
         <!-- Download APK Card -->
@@ -296,7 +349,7 @@
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -312,11 +365,43 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        const loginOverlay = document.getElementById("loginOverlay");
+        const loginError = document.getElementById("loginError");
+        const adminBadge = document.getElementById("adminBadge");
+
         onAuthStateChanged(auth, (user) => {
-            if (!user) {
-                signInAnonymously(auth).catch((err) => console.log("Auth notice:", err));
+            if (user) {
+                loginOverlay.style.display = "none";
+                adminBadge.innerText = user.isAnonymous ? "GUEST" : (user.email || "ADMIN");
+            } else {
+                loginOverlay.style.display = "flex";
             }
         });
+
+        window.adminLogin = async function() {
+            const email = document.getElementById("adminEmail").value.trim();
+            const password = document.getElementById("adminPassword").value.trim();
+            if (!email || !password) {
+                loginError.innerText = "Please enter email and password";
+                return;
+            }
+            loginError.innerText = "Signing in...";
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                loginOverlay.style.display = "none";
+            } catch (err) {
+                loginError.innerText = err.message;
+            }
+        };
+
+        window.adminLogout = async function() {
+            try {
+                await signOut(auth);
+                loginOverlay.style.display = "flex";
+            } catch (err) {
+                console.log("Sign out error", err);
+            }
+        };
 
         // Initialize Leaflet Map
         const map = L.map('map', { zoomControl: false }).setView([0, 0], 2);
@@ -390,7 +475,6 @@
                 pulseDot.classList.add("active");
                 statusText.innerText = `Live Connected to Room ${code}`;
 
-                // Handle screen frame
                 if (data.screenFrameBase64 && String(data.lastUpdated) !== screenImg.dataset.updated) {
                     screenImg.dataset.updated = String(data.lastUpdated);
                     showLatestFrame(data.screenFrameBase64);
@@ -398,7 +482,6 @@
                     placeholder.style.display = "none";
                 }
 
-                // Handle GPS location
                 if (data.latitude && data.longitude) {
                     const lat = data.latitude;
                     const lng = data.longitude;
@@ -432,7 +515,6 @@
             }
         };
 
-        // Touch & Drag Handling on Live Screen Image
         let startX = 0, startY = 0;
 
         screenImg.addEventListener("pointerdown", (e) => {
