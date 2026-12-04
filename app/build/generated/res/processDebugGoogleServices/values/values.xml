@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">669953520259</string>
+    <string name="google_api_key" translatable="false">AIzaSyD2GC7Poq3wWy6hHxiNRzuMmqcFf7bgK-g</string>
+    <string name="google_app_id" translatable="false">1:669953520259:android:9678dcd6265869faa3e1b6</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyD2GC7Poq3wWy6hHxiNRzuMmqcFf7bgK-g</string>
+    <string name="google_storage_bucket" translatable="false">myremote-3b004.firebasestorage.app</string>
+    <string name="project_id" translatable="false">myremote-3b004</string>
+</resources>

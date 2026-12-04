@@ -23,5 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "my remote"
-include(":app")
- 
+include(":core", ":host", ":controller")

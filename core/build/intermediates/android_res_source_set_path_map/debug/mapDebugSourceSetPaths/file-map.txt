@@ -1,0 +1,9 @@
+com.example.myremote.core-pngs-0 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\build\generated\res\pngs\debug
+com.example.myremote.core-updated_navigation_xml-1 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\build\generated\updated_navigation_xml\debug
+com.example.myremote.core-mergeDebugResources-2 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
+com.example.myremote.core-mergeDebugResources-3 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
+com.example.myremote.core-debug-4 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.myremote.core-debug-5 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\build\intermediates\packaged_res\debug\packageDebugResources
+com.example.myremote.core-debug-6 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\src\debug\res
+com.example.myremote.core-main-7 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\src\main\res
+gradleHome-0 C:\Users\Edu Gajeto\.gradle

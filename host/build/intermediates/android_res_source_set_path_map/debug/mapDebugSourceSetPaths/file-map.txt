@@ -1,0 +1,9 @@
+com.example.myremote.host-pngs-0 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\build\generated\res\pngs\debug
+com.example.myremote.host-res-1 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\build\generated\res\processDebugGoogleServices
+com.example.myremote.host-updated_navigation_xml-2 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\build\generated\updated_navigation_xml\debug
+com.example.myremote.host-packageDebugResources-3 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.example.myremote.host-packageDebugResources-4 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.example.myremote.host-debug-5 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.myremote.host-debug-6 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\debug\res
+com.example.myremote.host-main-7 C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\res
+gradleHome-0 C:\Users\Edu Gajeto\.gradle

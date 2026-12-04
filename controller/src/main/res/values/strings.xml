@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">My Remote Controller</string>
+
+    <!-- Controller Mode -->
+    <string name="controller_title">Remote Device Controller</string>
+    <string name="controller_subtitle">View and control another phone on local network or online.</string>
+    <string name="target_ip_hint">Target IP (192.168...) or Room Code (839201)</string>
+    <string name="online_room_code">Online Room Code (4G/5G/Internet):</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+
+    <!-- Admin & Connected Devices -->
+    <string name="admin_title">Connected Devices</string>
+    <string name="admin_subtitle">Monitor and manage devices connected to this server.</string>
+    <string name="no_devices">No devices currently connected.</string>
+    <string name="block_device">Block</string>
+    <string name="unblock_device">Unblock</string>
+    <string name="refresh_devices">Refresh List</string>
+
+    <!-- Controls -->
+    <string name="btn_screen_off">Screen Off</string>
+    <string name="btn_screen_on">Screen On</string>
+    <string name="btn_power_menu">Power Menu</string>
+    <string name="btn_home">Home</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_recents">Recents</string>
+</resources>

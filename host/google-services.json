@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "669953520259",
+    "project_id": "myremote-3b004",
+    "storage_bucket": "myremote-3b004.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:669953520259:android:9678dcd6265869faa3e1b6",
+        "android_client_info": {
+          "package_name": "com.example.myremote.host"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2GC7Poq3wWy6hHxiNRzuMmqcFf7bgK-g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:669953520259:android:9678dcd6265869faa3e1b6",
+        "android_client_info": {
+          "package_name": "com.example.myremote"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2GC7Poq3wWy6hHxiNRzuMmqcFf7bgK-g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

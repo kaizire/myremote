@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <color name="black">#FF000000</color>
+    <color name="md_theme_background">#F8FAFC</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_onSurface">#0F172A</color>
+    <color name="md_theme_primary">#0284C7</color>
+    <color name="md_theme_secondary">#475569</color>
+    <color name="md_theme_surface">#FFFFFF</color>
+    <color name="md_theme_surfaceVariant">#E2E8F0</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="status_running">#16A34A</color>
+    <color name="status_stopped">#DC2626</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="admin_subtitle">Monitor and manage devices connected to this server.</string>
+    <string name="admin_title">Connected Devices</string>
+    <string name="app_name">My Remote Controller</string>
+    <string name="block_device">Block</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_home">Home</string>
+    <string name="btn_power_menu">Power Menu</string>
+    <string name="btn_recents">Recents</string>
+    <string name="btn_screen_off">Screen Off</string>
+    <string name="btn_screen_on">Screen On</string>
+    <string name="connect">Connect</string>
+    <string name="controller_subtitle">View and control another phone on local network or online.</string>
+    <string name="controller_title">Remote Device Controller</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="gcm_defaultSenderId" translatable="false">669953520259</string>
+    <string name="google_api_key" translatable="false">AIzaSyD2GC7Poq3wWy6hHxiNRzuMmqcFf7bgK-g</string>
+    <string name="google_app_id" translatable="false">1:669953520259:android:9678dcd6265869faa3e1b6</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyD2GC7Poq3wWy6hHxiNRzuMmqcFf7bgK-g</string>
+    <string name="google_storage_bucket" translatable="false">myremote-3b004.firebasestorage.app</string>
+    <string name="no_devices">No devices currently connected.</string>
+    <string name="online_room_code">Online Room Code (4G/5G/Internet):</string>
+    <string name="project_id" translatable="false">myremote-3b004</string>
+    <string name="refresh_devices">Refresh List</string>
+    <string name="target_ip_hint">Target IP (192.168...) or Room Code (839201)</string>
+    <string name="unblock_device">Unblock</string>
+    <style name="Base.Theme.MyRemote" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_theme_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
+        <item name="colorSecondary">@color/md_theme_secondary</item>
+        <item name="android:colorBackground">@color/md_theme_background</item>
+    </style>
+    <style name="Theme.MyRemote" parent="Base.Theme.MyRemote"/>
+</resources>
