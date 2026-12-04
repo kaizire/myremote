@@ -10,7 +10,8 @@ import androidx.recyclerview.widget.RecyclerView
 
 class DevicesAdapter(
     private var devices: List<ConnectedDevice>,
-    private val onBlockToggle: (ConnectedDevice) -> Unit
+    private val onBlockToggle: (ConnectedDevice) -> Unit,
+    private val onDeviceClick: ((ConnectedDevice) -> Unit)? = null
 ) : RecyclerView.Adapter<DevicesAdapter.DeviceViewHolder>() {
 
     fun updateDevices(newDevices: List<ConnectedDevice>) {
@@ -57,6 +58,10 @@ class DevicesAdapter(
 
             btnBlockToggle.setOnClickListener {
                 onBlockToggle(device)
+            }
+
+            itemView.setOnClickListener {
+                onDeviceClick?.invoke(device)
             }
         }
     }

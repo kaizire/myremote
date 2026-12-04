@@ -45,7 +45,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tabLayout: TabLayout
     private lateinit var layoutHostMode: ScrollView
     private lateinit var layoutControllerMode: View
-    private lateinit var layoutAdminMode: View
 
     // Host Mode Views
     private lateinit var tvServerStatus: TextView
@@ -74,7 +73,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnCtrlHome: Button
     private lateinit var btnCtrlRecents: Button
 
-    // Admin Mode Views
+    // Connected Devices Views (in Controller Mode)
     private lateinit var tvAdminDeviceCount: TextView
     private lateinit var btnRefreshDevices: Button
     private lateinit var rvConnectedDevices: RecyclerView
@@ -84,9 +83,9 @@ class MainActivity : AppCompatActivity() {
     private val threadPool = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
 
-    private val refreshAdminRunnable = object : Runnable {
+    private val refreshConnectedDevicesRunnable = object : Runnable {
         override fun run() {
-            if (layoutAdminMode.visibility == View.VISIBLE) {
+            if (layoutControllerMode.visibility == View.VISIBLE) {
                 updateAdminUi()
                 handler.postDelayed(this, 2000)
             }
@@ -157,8 +156,9 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         updateHostUi()
         updateAccountUi()
-        if (layoutAdminMode.visibility == View.VISIBLE) {
+        if (layoutControllerMode.visibility == View.VISIBLE) {
             updateAdminUi()
+            handler.post(refreshConnectedDevicesRunnable)
         }
         if (privilegeSetupActive && awaitingPrivilege != null) {
             val finished = awaitingPrivilege
@@ -171,14 +171,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        handler.removeCallbacks(refreshAdminRunnable)
+        handler.removeCallbacks(refreshConnectedDevicesRunnable)
     }
 
     private fun initViews() {
         tabLayout = findViewById(R.id.tabLayout)
         layoutHostMode = findViewById(R.id.layoutHostMode)
         layoutControllerMode = findViewById(R.id.layoutControllerMode)
-        layoutAdminMode = findViewById(R.id.layoutAdminMode)
 
         tvServerStatus = findViewById(R.id.tvServerStatus)
         tvServerUrl = findViewById(R.id.tvServerUrl)
@@ -207,11 +206,18 @@ class MainActivity : AppCompatActivity() {
         rvConnectedDevices = findViewById(R.id.rvConnectedDevices)
         tvNoDevices = findViewById(R.id.tvNoDevices)
 
-        // Setup Admin RecyclerView
-        devicesAdapter = DevicesAdapter(emptyList()) { device ->
-            RemoteHttpServer.instance?.setDeviceBlocked(device.ipAddress, !device.isBlocked)
-            updateAdminUi()
-        }
+        // Setup Connected Devices RecyclerView in Controller Mode
+        devicesAdapter = DevicesAdapter(
+            devices = emptyList(),
+            onBlockToggle = { device ->
+                RemoteHttpServer.instance?.setDeviceBlocked(device.ipAddress, !device.isBlocked)
+                updateAdminUi()
+            },
+            onDeviceClick = { device ->
+                etTargetIp.setText(device.ipAddress)
+                Toast.makeText(this, "Target IP set to ${device.ipAddress}", Toast.LENGTH_SHORT).show()
+            }
+        )
         rvConnectedDevices.layoutManager = LinearLayoutManager(this)
         rvConnectedDevices.adapter = devicesAdapter
 
@@ -229,25 +235,18 @@ class MainActivity : AppCompatActivity() {
     private fun setupTabs() {
         tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
-                handler.removeCallbacks(refreshAdminRunnable)
+                handler.removeCallbacks(refreshConnectedDevicesRunnable)
                 when (tab?.position) {
                     0 -> {
                         layoutHostMode.visibility = View.VISIBLE
                         layoutControllerMode.visibility = View.GONE
-                        layoutAdminMode.visibility = View.GONE
                         updateHostUi()
                     }
                     1 -> {
                         layoutHostMode.visibility = View.GONE
                         layoutControllerMode.visibility = View.VISIBLE
-                        layoutAdminMode.visibility = View.GONE
-                    }
-                    2 -> {
-                        layoutHostMode.visibility = View.GONE
-                        layoutControllerMode.visibility = View.GONE
-                        layoutAdminMode.visibility = View.VISIBLE
                         updateAdminUi()
-                        handler.post(refreshAdminRunnable)
+                        handler.post(refreshConnectedDevicesRunnable)
                     }
                 }
             }
