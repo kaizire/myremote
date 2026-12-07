@@ -180,9 +180,17 @@
             font-weight: 500;
         }
 
+        .gps-card {
+            width: min(1280px, calc(100vw - 12px));
+            max-width: none;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
         .map-wrapper {
             width: 100%;
-            height: 180px;
+            height: min(72vh, 760px);
+            min-height: 520px;
             border-radius: 12px;
             overflow: hidden;
             margin-top: 8px;
@@ -266,10 +274,10 @@
     <div id="loginOverlay">
         <div class="login-box">
             <h2>🔒 Admin Login Portal</h2>
-            <p>Please sign in with your Admin account to access remote control.<br><small style="color:#38bdf8;">Default: admin@myremote.com / admin123456</small></p>
+            <p>Please sign in with your Admin account to access remote control.<br><small style="color:#38bdf8;">Default: Admin / @dmin123</small></p>
             <div class="auth-inputs">
-                <input type="email" id="adminEmail" placeholder="Admin Email" value="admin@myremote.com" />
-                <input type="password" id="adminPassword" placeholder="Password" value="admin123456" />
+                <input type="text" id="adminEmail" placeholder="Admin" value="Admin" autocomplete="username" />
+                <input type="password" id="adminPassword" placeholder="Password" value="@dmin123" />
             </div>
             <div id="loginError"></div>
             <button class="btn-primary" onclick="adminLogin()">Sign In as Admin</button>
@@ -303,7 +311,7 @@
         </div>
 
         <!-- Host GPS Location Map Card -->
-        <div class="card">
+        <div class="card gps-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <h3 style="font-size:0.95rem; color:#38bdf8; font-weight:700;">📍 Host GPS Location</h3>
                 <span id="locationCoords" style="font-size:0.75rem; color:#94a3b8; font-family:monospace;">Waiting for GPS...</span>
@@ -349,7 +357,7 @@
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -378,23 +386,71 @@
             }
         });
 
+        const DEFAULT_ADMIN_EMAIL = "admin@myremote.com";
+
+        function authErrorText(err) {
+            const code = err && err.code ? err.code : "";
+            const message = err && err.message ? err.message : "";
+            if (code === "auth/operation-not-allowed" || message.includes("OPERATION_NOT_ALLOWED")) {
+                return "Email/Password sign-in is turned off. In Firebase Console open Authentication, then Sign-in method, and enable Email/Password.";
+            }
+            if (code === "auth/configuration-not-found" || message.includes("CONFIGURATION_NOT_FOUND")) {
+                return "Firebase Authentication is not set up for this project. Open Authentication in the Firebase Console and click Get started, then enable Email/Password.";
+            }
+            if (code === "auth/invalid-email") {
+                return "That email address is not valid.";
+            }
+            if (code === "auth/weak-password") {
+                return "Password must be at least 6 characters.";
+            }
+            if (code === "auth/too-many-requests") {
+                return "Too many attempts. Wait a moment and try again.";
+            }
+            if (code === "auth/network-request-failed") {
+                return "No network connection.";
+            }
+            if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found" || code === "auth/invalid-login-credentials") {
+                return "Email or password is incorrect.";
+            }
+            return message || "Sign in failed.";
+        }
+
         window.adminLogin = async function() {
-            const email = document.getElementById("adminEmail").value.trim();
+            const typedEmail = document.getElementById("adminEmail").value.trim();
             const password = document.getElementById("adminPassword").value.trim();
-            if (!email || !password) {
+            if (!typedEmail || !password) {
                 loginError.innerText = "Please enter email and password";
                 return;
             }
+            // "Admin" is the login name. Firebase still needs a real email address.
+            const email = typedEmail.toLowerCase() === "admin" ? DEFAULT_ADMIN_EMAIL : typedEmail;
             loginError.innerText = "Signing in...";
             try {
                 await signInWithEmailAndPassword(auth, email, password);
+                loginError.innerText = "";
                 loginOverlay.style.display = "none";
             } catch (err) {
-                if (err.code === 'auth/invalid-credential' || err.message.includes('invalid-credential')) {
-                    loginError.innerText = "Invalid credentials. Please enable Email/Password authentication in Firebase Console -> Authentication -> Sign-in method.";
-                } else {
-                    loginError.innerText = err.message;
+                const missingAccount = err.code === "auth/invalid-credential"
+                    || err.code === "auth/user-not-found"
+                    || err.code === "auth/invalid-login-credentials";
+                // Same first-run path as the Android app: create the default admin if it does not exist yet.
+                if (missingAccount && email.toLowerCase() === DEFAULT_ADMIN_EMAIL) {
+                    try {
+                        loginError.innerText = "Creating admin account...";
+                        await createUserWithEmailAndPassword(auth, email, password);
+                        loginError.innerText = "";
+                        loginOverlay.style.display = "none";
+                        return;
+                    } catch (createErr) {
+                        if (createErr.code === "auth/email-already-in-use") {
+                            loginError.innerText = "Email or password is incorrect.";
+                            return;
+                        }
+                        loginError.innerText = authErrorText(createErr);
+                        return;
+                    }
                 }
+                loginError.innerText = authErrorText(err);
             }
         };
 
@@ -414,6 +470,8 @@
             attribution: ''
         }).addTo(map);
         const marker = L.marker([0, 0]).addTo(map);
+        setTimeout(() => map.invalidateSize(), 0);
+        window.addEventListener("resize", () => map.invalidateSize());
 
         let activeRoomCode = "";
         let roomUnsubscribe = null;
