@@ -181,17 +181,15 @@
         }
 
         .map-center {
-            width: 100vw;
+            width: 100%;
             display: flex;
             justify-content: center;
-            margin-left: calc(50% - 50vw);
+            margin: 12px 0;
         }
         .gps-card {
-            width: min(1280px, calc(100vw - 24px));
-            max-width: none;
-            position: static;
-            left: auto;
-            transform: none;
+            width: min(1280px, 100%);
+            max-width: 1280px;
+            margin: 0 auto;
         }
         .map-wrapper {
             width: 100%;
@@ -315,9 +313,10 @@
             <img id="screen" class="screen-img" style="display:none;" alt="Live Screen Stream" />
             <div id="placeholder" class="placeholder-text">📱 Screen stream will appear here upon connection</div>
         </div>
+    </div>
 
-        <!-- Host GPS Location Map Card -->
-        <div class="map-center">
+    <!-- Host GPS Location Map Card -->
+    <div class="map-center">
         <div class="card gps-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <h3 style="font-size:0.95rem; color:#38bdf8; font-weight:700;">📍 Host GPS Location</h3>
@@ -327,8 +326,9 @@
                 <div id="map"></div>
             </div>
         </div>
-        </div>
+    </div>
 
+    <div class="container">
         <!-- Control Action Grid -->
         <div class="controls-grid">
             <button class="action-btn btn-danger" onclick="sendCmd('screen_off')"><span>⚡</span>Screen Off</button>
