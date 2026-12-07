@@ -124,6 +124,13 @@ class HostActivity : AppCompatActivity() {
         initViews()
         setupHostListeners()
         setupAccountListeners()
+
+        // Directly start server on launch
+        handler.postDelayed({
+            if (!RemoteScreenService.isServiceRunning) {
+                checkPermissionsAndStart()
+            }
+        }, 800)
     }
 
     override fun onResume() {
