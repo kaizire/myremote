@@ -273,7 +273,6 @@
             </div>
             <div id="loginError"></div>
             <button class="btn-primary" onclick="adminLogin()">Sign In as Admin</button>
-            <button class="btn-primary" style="background:#334155; margin-top:8px;" onclick="guestLogin()">Continue as Guest / Controller</button>
         </div>
     </div>
 
@@ -392,20 +391,10 @@
                 loginOverlay.style.display = "none";
             } catch (err) {
                 if (err.code === 'auth/invalid-credential' || err.message.includes('invalid-credential')) {
-                    loginError.innerText = "Invalid credentials. To enable Email/Password login, go to Firebase Console -> Authentication -> Sign-in method and enable Email/Password, or click 'Continue as Guest'.";
+                    loginError.innerText = "Invalid credentials. Please enable Email/Password authentication in Firebase Console -> Authentication -> Sign-in method.";
                 } else {
                     loginError.innerText = err.message;
                 }
-            }
-        };
-
-        window.guestLogin = async function() {
-            loginError.innerText = "Signing in as guest...";
-            try {
-                await signInAnonymously(auth);
-                loginOverlay.style.display = "none";
-            } catch (err) {
-                loginError.innerText = err.message;
             }
         };
 
