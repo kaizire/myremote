@@ -50,11 +50,18 @@ class ControllerActivity : AppCompatActivity() {
     private lateinit var btnCtrlVolUp: Button
     private lateinit var btnCtrlVolDown: Button
 
+    private lateinit var tvTotalHosts: TextView
+    private lateinit var tvOnlineHosts: TextView
+    private lateinit var tvOfflineHosts: TextView
+    private lateinit var tvActiveConnections: TextView
+    private lateinit var etSearchHost: EditText
+
     private lateinit var tvAdminDeviceCount: TextView
     private lateinit var btnRefreshDevices: Button
     private lateinit var rvConnectedDevices: RecyclerView
     private lateinit var tvNoDevices: TextView
     private lateinit var devicesAdapter: DevicesAdapter
+    private var allRegisteredHosts: List<ConnectedDevice> = emptyList()
 
     private val threadPool = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
@@ -76,6 +83,10 @@ class ControllerActivity : AppCompatActivity() {
         setupControllerListeners()
         setupDevicesListeners()
         setupImageViewTouchListener()
+
+        FirebaseRemoteManager.listenToRegisteredHosts { hosts ->
+            handler.post { updateDashboardAndDevices(hosts) }
+        }
     }
 
     override fun onResume() {
@@ -109,6 +120,12 @@ class ControllerActivity : AppCompatActivity() {
         btnCtrlVolUp = findViewById(R.id.btnCtrlVolUp)
         btnCtrlVolDown = findViewById(R.id.btnCtrlVolDown)
 
+        tvTotalHosts = findViewById(R.id.tvTotalHosts)
+        tvOnlineHosts = findViewById(R.id.tvOnlineHosts)
+        tvOfflineHosts = findViewById(R.id.tvOfflineHosts)
+        tvActiveConnections = findViewById(R.id.tvActiveConnections)
+        etSearchHost = findViewById(R.id.etSearchHost)
+
         tvAdminDeviceCount = findViewById(R.id.tvAdminDeviceCount)
         btnRefreshDevices = findViewById(R.id.btnRefreshDevices)
         rvConnectedDevices = findViewById(R.id.rvConnectedDevices)
@@ -120,12 +137,23 @@ class ControllerActivity : AppCompatActivity() {
                 updateConnectedDevicesUi()
             },
             onDeviceClick = { device ->
-                etTargetIp.setText(device.ipAddress)
-                Toast.makeText(this, "Target IP set to ${device.ipAddress}", Toast.LENGTH_SHORT).show()
+                val targetCode = if (device.roomCode.isNotEmpty()) device.roomCode else device.ipAddress
+                etTargetIp.setText(targetCode)
+                Toast.makeText(this, "Connecting to ${device.deviceName} ($targetCode)...", Toast.LENGTH_SHORT).show()
+                FirebaseRemoteManager.sendConnectionRequest(device.deviceId, "Controller") { _, _ -> }
+                btnConnect.performClick()
             }
         )
         rvConnectedDevices.layoutManager = LinearLayoutManager(this)
         rvConnectedDevices.adapter = devicesAdapter
+
+        etSearchHost.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                updateDashboardAndDevices(allRegisteredHosts)
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
 
         webViewRemote.settings.apply {
             javaScriptEnabled = true
@@ -210,6 +238,43 @@ class ControllerActivity : AppCompatActivity() {
             code == 200
         } catch (e: Exception) {
             false
+        }
+    }
+
+    private fun updateDashboardAndDevices(hosts: List<ConnectedDevice>) {
+        allRegisteredHosts = hosts
+
+        val total = hosts.size
+        val online = hosts.count { it.status == "Online" }
+        val offline = hosts.count { it.status == "Offline" }
+        val active = hosts.count { it.status == "Connected" }
+
+        tvTotalHosts.text = total.toString()
+        tvOnlineHosts.text = online.toString()
+        tvOfflineHosts.text = offline.toString()
+        tvActiveConnections.text = active.toString()
+
+        val query = etSearchHost.text.toString().trim().lowercase()
+        val filtered = if (query.isEmpty()) {
+            hosts
+        } else {
+            hosts.filter {
+                it.deviceName.lowercase().contains(query) ||
+                it.deviceId.lowercase().contains(query) ||
+                it.ipAddress.lowercase().contains(query) ||
+                it.status.lowercase().contains(query)
+            }
+        }
+
+        tvAdminDeviceCount.text = "${filtered.size} Registered Hosts"
+        if (filtered.isEmpty()) {
+            rvConnectedDevices.visibility = View.GONE
+            tvNoDevices.visibility = View.VISIBLE
+            tvNoDevices.text = if (query.isEmpty()) "No registered hosts available" else "No hosts match search criteria"
+        } else {
+            rvConnectedDevices.visibility = View.VISIBLE
+            tvNoDevices.visibility = View.GONE
+            devicesAdapter.updateDevices(filtered)
         }
     }
 

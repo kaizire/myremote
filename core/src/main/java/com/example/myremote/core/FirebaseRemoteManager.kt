@@ -198,6 +198,136 @@ object FirebaseRemoteManager {
         auth?.signOut()
     }
 
+    fun getOrCreateDeviceId(context: Context): String {
+        val prefs = context.getSharedPreferences("my_remote_prefs", Context.MODE_PRIVATE)
+        var id = prefs.getString("device_id", null)
+        if (id.isNullOrEmpty()) {
+            id = "HOST-" + UUID.randomUUID().toString().substring(0, 8).uppercase()
+            prefs.edit().putString("device_id", id).apply()
+        }
+        return id
+    }
+
+    fun registerHostDevice(context: Context, status: String = "Online", roomCode: String = "") {
+        val db = firestore ?: return
+        val deviceId = getOrCreateDeviceId(context)
+        val ips = NetworkUtils.getIpAddresses(context)
+        val primaryIp = ips.firstOrNull() ?: NetworkUtils.getIpAddress(context)
+        val deviceName = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
+        val androidVersion = "Android ${android.os.Build.VERSION.RELEASE}"
+
+        val prefs = context.getSharedPreferences("my_remote_prefs", Context.MODE_PRIVATE)
+        var installDate = prefs.getLong("install_date", 0L)
+        if (installDate == 0L) {
+            installDate = System.currentTimeMillis()
+            prefs.edit().putLong("install_date", installDate).apply()
+        }
+
+        val hostData = mapOf(
+            "deviceId" to deviceId,
+            "deviceName" to deviceName,
+            "androidVersion" to androidVersion,
+            "hostVersion" to "1.0",
+            "installationDate" to installDate,
+            "status" to status,
+            "ipAddress" to primaryIp,
+            "ipAddresses" to ips,
+            "roomCode" to roomCode,
+            "lastActive" to System.currentTimeMillis()
+        )
+        db.collection(COLLECTION_HOSTS).document(deviceId).set(hostData, SetOptions.merge())
+    }
+
+    private var registeredHostsListener: ListenerRegistration? = null
+
+    fun listenToRegisteredHosts(onHostsReceived: (List<ConnectedDevice>) -> Unit) {
+        val db = firestore ?: return
+        registeredHostsListener?.remove()
+        registeredHostsListener = db.collection(COLLECTION_HOSTS)
+            .addSnapshotListener { snapshot, e ->
+                if (e != null) {
+                    Log.e(TAG, "Error listening to registered hosts", e)
+                    return@addSnapshotListener
+                }
+                if (snapshot == null) return@addSnapshotListener
+
+                val now = System.currentTimeMillis()
+                val devices = snapshot.documents.mapNotNull { doc ->
+                    val id = doc.getString("deviceId") ?: doc.id
+                    val name = doc.getString("deviceName") ?: "Unknown Host"
+                    val androidVer = doc.getString("androidVersion") ?: ""
+                    val hostVer = doc.getString("hostVersion") ?: "1.0"
+                    val installDate = doc.getLong("installationDate") ?: now
+                    val lastActive = doc.getLong("lastActive") ?: now
+                    val ip = doc.getString("ipAddress") ?: ""
+                    val code = doc.getString("roomCode") ?: ""
+                    val rawStatus = doc.getString("status") ?: "Offline"
+
+                    val computedStatus = if ((now - lastActive) < 120_000 && rawStatus != "Offline") {
+                        rawStatus
+                    } else if (rawStatus == "Connected") {
+                        "Connected"
+                    } else {
+                        "Offline"
+                    }
+
+                    ConnectedDevice(
+                        deviceId = id,
+                        deviceName = name,
+                        androidVersion = androidVer,
+                        hostVersion = hostVer,
+                        installationDate = installDate,
+                        status = computedStatus,
+                        ipAddress = ip,
+                        roomCode = code,
+                        lastActiveTime = lastActive
+                    )
+                }
+                onHostsReceived(devices)
+            }
+    }
+
+    fun sendConnectionRequest(targetDeviceId: String, controllerId: String, onResult: (Boolean, String) -> Unit) {
+        val db = firestore ?: run {
+            onResult(false, "Firebase not initialized")
+            return
+        }
+        val requestData = mapOf(
+            "controllerId" to controllerId,
+            "timestamp" to System.currentTimeMillis(),
+            "status" to "pending"
+        )
+        db.collection(COLLECTION_HOSTS).document(targetDeviceId)
+            .collection("connection_requests")
+            .add(requestData)
+            .addOnSuccessListener {
+                db.collection(COLLECTION_HOSTS).document(targetDeviceId).update("status", "Pending")
+                onResult(true, "Connection request sent to $targetDeviceId")
+            }
+            .addOnFailureListener { e ->
+                onResult(false, "Failed to send request: ${e.message}")
+            }
+    }
+
+    private var connectionRequestListener: ListenerRegistration? = null
+
+    fun listenForConnectionRequests(context: Context, onRequestReceived: (String, String) -> Unit) {
+        val db = firestore ?: return
+        val deviceId = getOrCreateDeviceId(context)
+        connectionRequestListener?.remove()
+        connectionRequestListener = db.collection(COLLECTION_HOSTS).document(deviceId)
+            .collection("connection_requests")
+            .whereEqualTo("status", "pending")
+            .addSnapshotListener { snapshot, e ->
+                if (e != null || snapshot == null || snapshot.isEmpty) return@addSnapshotListener
+                for (doc in snapshot.documents) {
+                    val controllerId = doc.getString("controllerId") ?: "Controller"
+                    doc.reference.update("status", "approved")
+                    onRequestReceived(doc.id, controllerId)
+                }
+            }
+    }
+
     private fun saveHostProfile(user: FirebaseUser, roomCode: String) {
         val db = firestore ?: return
         val hostData = mapOf(

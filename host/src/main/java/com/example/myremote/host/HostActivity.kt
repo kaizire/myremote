@@ -111,6 +111,22 @@ class HostActivity : AppCompatActivity() {
             handler.post { updateAccountUi() }
         }
 
+        val roomCode = FirebaseRemoteManager.getOrCreateRoomCode(this)
+        FirebaseRemoteManager.registerHostDevice(this, if (RemoteScreenService.isServiceRunning) "Connected" else "Online", roomCode)
+
+        FirebaseRemoteManager.listenForConnectionRequests(this) { requestId, controllerId ->
+            handler.post {
+                AlertDialog.Builder(this)
+                    .setTitle("Incoming Connection Request")
+                    .setMessage("Controller $controllerId is requesting to connect and view screen. Allow access?")
+                    .setPositiveButton("Approve & Start") { _, _ ->
+                        checkPermissionsAndStart()
+                    }
+                    .setNegativeButton("Deny", null)
+                    .show()
+            }
+        }
+
         initViews()
         setupHostListeners()
         setupAccountListeners()
@@ -429,20 +445,23 @@ class HostActivity : AppCompatActivity() {
         val isRunning = RemoteScreenService.isServiceRunning
         val ipAddress = NetworkUtils.getIpAddress(this)
         val roomCode = FirebaseRemoteManager.getOrCreateRoomCode(this)
+        val deviceId = FirebaseRemoteManager.getOrCreateDeviceId(this)
 
-        tvFirebaseRoomCode.text = "Online Room Code (4G/Internet): $roomCode"
+        FirebaseRemoteManager.registerHostDevice(this, if (isRunning) "Connected" else "Online", roomCode)
+
+        tvFirebaseRoomCode.text = "Device ID: $deviceId\nRoom Code: $roomCode"
 
         if (isRunning) {
-            tvServerStatus.text = getString(R.string.server_running)
+            tvServerStatus.text = "CONNECTED / RUNNING"
             tvServerStatus.setTextColor(ContextCompat.getColor(this, R.color.status_running))
             tvServerUrl.text = "http://$ipAddress:8080"
-            btnToggleServer.text = getString(R.string.stop_server)
+            btnToggleServer.text = "Stop Connection"
             btnToggleServer.setBackgroundColor(ContextCompat.getColor(this, R.color.status_stopped))
         } else {
-            tvServerStatus.text = getString(R.string.server_stopped)
-            tvServerStatus.setTextColor(ContextCompat.getColor(this, R.color.status_stopped))
-            tvServerUrl.text = "http://$ipAddress:8080 (Stopped)"
-            btnToggleServer.text = getString(R.string.start_server)
+            tvServerStatus.text = "REGISTERED (Awaiting Controller)"
+            tvServerStatus.setTextColor(ContextCompat.getColor(this, R.color.md_theme_primary))
+            tvServerUrl.text = "http://$ipAddress:8080 (Standby)"
+            btnToggleServer.text = "Start Server"
             btnToggleServer.setBackgroundColor(ContextCompat.getColor(this, R.color.md_theme_primary))
         }
 
