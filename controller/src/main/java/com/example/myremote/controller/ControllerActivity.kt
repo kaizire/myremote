@@ -393,7 +393,7 @@ class ControllerActivity : AppCompatActivity() {
     private fun setupImageViewTouchListener() {
         imageViewRemote.setOnTouchListener { view, event ->
             val roomCode = etTargetIp.text.toString().trim()
-            if (roomCode.length != 6 || !roomCode.all { it.isDigit() }) return@setOnTouchListener false
+            if (roomCode.isEmpty()) return@setOnTouchListener false
 
             val viewWidth = view.width.toFloat()
             val viewHeight = view.height.toFloat()
