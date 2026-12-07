@@ -278,10 +278,10 @@
     <div id="loginOverlay">
         <div class="login-box">
             <h2>🔒 Admin Login Portal</h2>
-            <p>Please sign in with your Admin account to access remote control.<br><small style="color:#38bdf8;">Default: Admin / @dmin123</small></p>
+            <p>Please sign in with your Admin account to access remote control.</p>
             <div class="auth-inputs">
-                <input type="text" id="adminEmail" placeholder="Admin" value="Admin" autocomplete="username" />
-                <input type="password" id="adminPassword" placeholder="Password" value="@dmin123" />
+                <input type="email" id="adminEmail" placeholder="Email" autocomplete="username" />
+                <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" />
             </div>
             <div id="loginError"></div>
             <button class="btn-primary" onclick="adminLogin()">Sign In as Admin</button>
@@ -365,7 +365,7 @@
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -393,8 +393,6 @@
                 loginOverlay.style.display = "flex";
             }
         });
-
-        const DEFAULT_ADMIN_EMAIL = "admin@myremote.com";
 
         function authErrorText(err) {
             const code = err && err.code ? err.code : "";
