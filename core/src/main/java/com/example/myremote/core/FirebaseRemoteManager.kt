@@ -147,6 +147,20 @@ object FirebaseRemoteManager {
             }
     }
 
+    fun sendPasswordResetEmail(email: String, onResult: (Boolean, String) -> Unit) {
+        val a = auth ?: run {
+            onResult(false, "Auth not initialized")
+            return
+        }
+        a.sendPasswordResetEmail(email)
+            .addOnSuccessListener {
+                onResult(true, "Password reset email sent successfully")
+            }
+            .addOnFailureListener { e ->
+                onResult(false, authFailureMessage("Password reset", e))
+            }
+    }
+
     private fun authFailureMessage(action: String, error: Exception): String {
         val raw = buildString {
             append(error.message ?: "")

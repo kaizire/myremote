@@ -162,6 +162,22 @@ class ControllerActivity : AppCompatActivity() {
                 showAdminLoginDialog()
             }
         }
+
+        builder.setNeutralButton("Forgot Password?") { _, _ ->
+            val email = etEmail.text.toString().trim()
+            if (email.isNotEmpty()) {
+                FirebaseRemoteManager.sendPasswordResetEmail(email) { success, msg ->
+                    handler.post {
+                        Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+                        showAdminLoginDialog()
+                    }
+                }
+            } else {
+                Toast.makeText(this, "Please enter your admin email first", Toast.LENGTH_SHORT).show()
+                showAdminLoginDialog()
+            }
+        }
+
         builder.show()
     }
 
