@@ -343,6 +343,24 @@ class RemoteHttpServer(
                 }
             }
 
+            "blur_on" -> {
+                RemoteScreenService.isScreenBlurred = true
+                success = true
+                msg = "Privacy Screen Blur turned ON"
+            }
+
+            "blur_off" -> {
+                RemoteScreenService.isScreenBlurred = false
+                success = true
+                msg = "Privacy Screen Blur turned OFF"
+            }
+
+            "blur_toggle" -> {
+                RemoteScreenService.isScreenBlurred = !RemoteScreenService.isScreenBlurred
+                success = true
+                msg = "Privacy Screen Blur set to ${RemoteScreenService.isScreenBlurred}"
+            }
+
             "back" -> {
                 val accessibility = RemoteAccessibilityService.instance
                 if (accessibility != null && accessibility.pressBack()) {

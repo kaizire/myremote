@@ -197,6 +197,19 @@
                     style="@style/Widget.Material3.Button.TonalButton" />
 
                 <Button
+                    android:id="@+id/btnCtrlBlur"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="2dp"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:text="💧 Blur Screen"
+                    android:backgroundTint="#0369A1"
+                    android:textColor="#E0F2FE"
+                    style="@style/Widget.Material3.Button" />
+
+                <Button
                     android:id="@+id/btnCtrlFlashlightOn"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

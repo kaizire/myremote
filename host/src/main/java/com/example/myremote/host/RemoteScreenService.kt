@@ -42,6 +42,9 @@ class RemoteScreenService : Service() {
         @Volatile
         var isServiceRunning = false
             private set
+
+        @Volatile
+        var isScreenBlurred = false
     }
 
     private var mediaProjection: MediaProjection? = null
@@ -241,8 +244,14 @@ class RemoteScreenService : Service() {
                 bitmap
             }
 
+            val finalBitmap = if (isScreenBlurred) {
+                blurBitmap(croppedBitmap)
+            } else {
+                croppedBitmap
+            }
+
             val baos = ByteArrayOutputStream()
-            croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 35, baos)
+            finalBitmap.compress(Bitmap.CompressFormat.JPEG, 35, baos)
             val jpegBytes = baos.toByteArray()
 
             latestFrameJpeg = jpegBytes
@@ -253,6 +262,7 @@ class RemoteScreenService : Service() {
                 FirebaseRemoteManager.publishFrame(roomCode, jpegBytes)
             }
 
+            if (finalBitmap != croppedBitmap) finalBitmap.recycle()
             if (croppedBitmap != bitmap) croppedBitmap.recycle()
             bitmap.recycle()
         } catch (e: Exception) {
@@ -263,10 +273,22 @@ class RemoteScreenService : Service() {
         }
     }
 
+    private fun blurBitmap(original: Bitmap): Bitmap {
+        val width = (original.width * 0.12f).toInt().coerceAtLeast(1)
+        val height = (original.height * 0.12f).toInt().coerceAtLeast(1)
+        val small = Bitmap.createScaledBitmap(original, width, height, true)
+        val blurred = Bitmap.createScaledBitmap(small, original.width, original.height, true)
+        small.recycle()
+        return blurred
+    }
+
     private fun handleFirebaseCommand(cmd: String, x: Float?, y: Float?, x2: Float?, y2: Float?) {
         handler.post {
             val accessibility = RemoteAccessibilityService.instance
             when (cmd) {
+                "blur_on" -> isScreenBlurred = true
+                "blur_off" -> isScreenBlurred = false
+                "blur_toggle" -> isScreenBlurred = !isScreenBlurred
                 "screen_off" -> {
                     if (accessibility == null || !accessibility.lockScreen()) {
                         val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as android.app.admin.DevicePolicyManager

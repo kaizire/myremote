@@ -42,6 +42,7 @@ class ControllerActivity : AppCompatActivity() {
     private lateinit var btnCtrlBack: Button
     private lateinit var btnCtrlHome: Button
     private lateinit var btnCtrlRecents: Button
+    private lateinit var btnCtrlBlur: Button
     private lateinit var btnCtrlFlashlightOn: Button
     private lateinit var btnCtrlFlashlightOff: Button
     private lateinit var btnCtrlVibrate: Button
@@ -100,6 +101,7 @@ class ControllerActivity : AppCompatActivity() {
         btnCtrlBack = findViewById(R.id.btnCtrlBack)
         btnCtrlHome = findViewById(R.id.btnCtrlHome)
         btnCtrlRecents = findViewById(R.id.btnCtrlRecents)
+        btnCtrlBlur = findViewById(R.id.btnCtrlBlur)
         btnCtrlFlashlightOn = findViewById(R.id.btnCtrlFlashlightOn)
         btnCtrlFlashlightOff = findViewById(R.id.btnCtrlFlashlightOff)
         btnCtrlVibrate = findViewById(R.id.btnCtrlVibrate)
@@ -348,6 +350,7 @@ class ControllerActivity : AppCompatActivity() {
         btnCtrlBack.setOnClickListener { sendRemoteCommand("back") }
         btnCtrlHome.setOnClickListener { sendRemoteCommand("home") }
         btnCtrlRecents.setOnClickListener { sendRemoteCommand("recents") }
+        btnCtrlBlur.setOnClickListener { sendRemoteCommand("blur_toggle") }
         btnCtrlFlashlightOn.setOnClickListener { sendRemoteCommand("flashlight_on") }
         btnCtrlFlashlightOff.setOnClickListener { sendRemoteCommand("flashlight_off") }
         btnCtrlVibrate.setOnClickListener { sendRemoteCommand("vibrate") }

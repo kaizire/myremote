@@ -21,6 +21,7 @@ drawable ic_launcher_foreground
 id btnBlockToggle
 id btnConnect
 id btnCtrlBack
+id btnCtrlBlur
 id btnCtrlFlashlightOff
 id btnCtrlFlashlightOn
 id btnCtrlHome

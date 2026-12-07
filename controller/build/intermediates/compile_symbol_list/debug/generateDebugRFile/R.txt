@@ -19,6 +19,7 @@ int drawable ic_launcher_foreground 0x0
 int id btnBlockToggle 0x0
 int id btnConnect 0x0
 int id btnCtrlBack 0x0
+int id btnCtrlBlur 0x0
 int id btnCtrlFlashlightOff 0x0
 int id btnCtrlFlashlightOn 0x0
 int id btnCtrlHome 0x0
