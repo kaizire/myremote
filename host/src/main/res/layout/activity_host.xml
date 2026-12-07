@@ -168,7 +168,8 @@
                         android:textColor="#1E40AF"
                         android:textSize="14sp"
                         android:textStyle="bold"
-                        android:fontFamily="monospace" />
+                        android:fontFamily="monospace"
+                        android:visibility="gone" />
 
                     <Button
                         android:id="@+id/btnToggleServer"
@@ -178,7 +179,7 @@
                         android:text="@string/start_server"
                         android:backgroundTint="@color/md_theme_primary"
                         android:textColor="@color/white"
-                        style="@style/Widget.Material3.Button" />
+                        android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
