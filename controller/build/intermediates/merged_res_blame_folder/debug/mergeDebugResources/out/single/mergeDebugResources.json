@@ -16,6 +16,10 @@
         "source": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-main-46:\\drawable\\ic_launcher_foreground.xml"
     },
     {
+        "merged": "com.example.myremote.controller-debug-44:/menu_menu_controller.xml.flat",
+        "source": "com.example.myremote.controller-main-46:/menu/menu_controller.xml"
+    },
+    {
         "merged": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-debug-44:\\drawable_ic_launcher_background.xml.flat",
         "source": "C:\\Users\\Edu Gajeto\\.gradle\\daemon\\9.9.3\\com.example.myremote.controller-main-46:\\drawable\\ic_launcher_background.xml"
     },

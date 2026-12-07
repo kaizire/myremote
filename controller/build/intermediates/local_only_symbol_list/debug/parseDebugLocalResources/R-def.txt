@@ -18,6 +18,7 @@ color teal_700
 color white
 drawable ic_launcher_background
 drawable ic_launcher_foreground
+id action_sign_out
 id btnBlockToggle
 id btnConnect
 id btnCtrlBack
@@ -54,6 +55,7 @@ id webViewMap
 id webViewRemote
 layout activity_controller
 layout item_connected_device
+menu menu_controller
 mipmap ic_launcher
 mipmap ic_launcher_round
 string admin_subtitle

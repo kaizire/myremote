@@ -15,7 +15,8 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/md_theme_primary"
         app:title="@string/app_name"
-        app:titleTextColor="@color/md_theme_onPrimary" />
+        app:titleTextColor="@color/md_theme_onPrimary"
+        app:menu="@menu/menu_controller" />
 
     <ScrollView
         android:id="@+id/layoutControllerMode"

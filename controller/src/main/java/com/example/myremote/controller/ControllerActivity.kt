@@ -12,8 +12,10 @@ import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -78,6 +80,11 @@ class ControllerActivity : AppCompatActivity() {
         setContentView(R.layout.activity_controller)
 
         FirebaseRemoteManager.init(this)
+        setSupportActionBar(findViewById(R.id.toolbar))
+
+        if (FirebaseRemoteManager.getCurrentUser() == null) {
+            showAdminLoginDialog()
+        }
 
         initViews()
         setupControllerListeners()
@@ -87,6 +94,75 @@ class ControllerActivity : AppCompatActivity() {
         FirebaseRemoteManager.listenToRegisteredHosts { hosts ->
             handler.post { updateDashboardAndDevices(hosts) }
         }
+    }
+
+    override fun onCreateOptionsMenu(menu: android.view.Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu_controller, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        if (item.itemId == R.id.action_sign_out) {
+            FirebaseRemoteManager.signOutHostAccount()
+            showAdminLoginDialog()
+            return true
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    private fun showAdminLoginDialog() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("🔒 Admin Login Required")
+        builder.setCancelable(false)
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(50, 30, 50, 30)
+        }
+
+        val etEmail = EditText(this).apply {
+            hint = "Admin Email"
+            setText("admin@myremote.com")
+            inputType = android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        }
+        val etPassword = EditText(this).apply {
+            hint = "Password"
+            setText("admin123456")
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+
+        layout.addView(etEmail)
+        layout.addView(etPassword)
+        builder.setView(layout)
+
+        builder.setPositiveButton("Sign In") { _, _ ->
+            val email = etEmail.text.toString().trim()
+            val pass = etPassword.text.toString().trim()
+            if (email.isNotEmpty() && pass.isNotEmpty()) {
+                FirebaseRemoteManager.signInHostAccount(email, pass) { success, msg ->
+                    handler.post {
+                        if (success) {
+                            Toast.makeText(this, "Signed in as Admin", Toast.LENGTH_SHORT).show()
+                        } else {
+                            FirebaseRemoteManager.signUpHostAccount(email, pass) { createSuccess, _ ->
+                                handler.post {
+                                    if (createSuccess) {
+                                        Toast.makeText(this, "Admin account created and signed in", Toast.LENGTH_SHORT).show()
+                                    } else {
+                                        Toast.makeText(this, "Login failed: $msg", Toast.LENGTH_LONG).show()
+                                        showAdminLoginDialog()
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
+                showAdminLoginDialog()
+            }
+        }
+        builder.show()
     }
 
     override fun onResume() {
