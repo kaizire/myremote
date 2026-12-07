@@ -164,7 +164,7 @@ class RemoteScreenService : Service() {
         val rawWidth = metrics.widthPixels
         val rawHeight = metrics.heightPixels
 
-        val maxDimension = 720
+        val maxDimension = 480
         if (rawWidth > rawHeight) {
             screenWidth = maxDimension
             screenHeight = (maxDimension * (rawHeight.toFloat() / rawWidth)).toInt()
@@ -242,7 +242,7 @@ class RemoteScreenService : Service() {
             }
 
             val baos = ByteArrayOutputStream()
-            croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 60, baos)
+            croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 35, baos)
             val jpegBytes = baos.toByteArray()
 
             latestFrameJpeg = jpegBytes
