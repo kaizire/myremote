@@ -548,8 +548,7 @@
                 pulseDot.classList.add("active");
                 statusText.innerText = `Live Connected to Room ${code}`;
 
-                if (data.screenFrameBase64 && String(data.lastUpdated) !== screenImg.dataset.updated) {
-                    screenImg.dataset.updated = String(data.lastUpdated);
+                if (data.screenFrameBase64) {
                     showLatestFrame(data.screenFrameBase64);
                     screenImg.style.display = "block";
                     placeholder.style.display = "none";
