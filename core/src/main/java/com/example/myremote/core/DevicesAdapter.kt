@@ -1,4 +1,4 @@
-package com.example.myremote.controller
+package com.example.myremote.core
 
 import android.graphics.Color
 import android.view.LayoutInflater
@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.myremote.core.ConnectedDevice
+import com.example.myremote.core.R
 
 class DevicesAdapter(
     private var devices: List<ConnectedDevice>,

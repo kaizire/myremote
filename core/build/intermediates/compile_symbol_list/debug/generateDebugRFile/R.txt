@@ -1,0 +1,6 @@
+int id btnBlockToggle 0x0
+int id tvDeviceIp 0x0
+int id tvDeviceType 0x0
+int id tvLastActive 0x0
+int id tvStatusBadge 0x0
+int layout item_connected_device 0x0

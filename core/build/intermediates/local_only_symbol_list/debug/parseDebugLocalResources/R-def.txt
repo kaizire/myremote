@@ -1,2 +1,8 @@
 R_DEF: Internal format may change without notice
 local
+id btnBlockToggle
+id tvDeviceIp
+id tvDeviceType
+id tvLastActive
+id tvStatusBadge
+layout item_connected_device

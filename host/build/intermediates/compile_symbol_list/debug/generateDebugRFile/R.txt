@@ -20,11 +20,15 @@ int id btnEnableAccessibility 0x0
 int id btnEnableDeviceAdmin 0x0
 int id btnHostAccountAuth 0x0
 int id btnHostAccountSignOut 0x0
+int id btnRefreshHostDevices 0x0
 int id btnToggleServer 0x0
 int id layoutHostMode 0x0
+int id rvHostConnectedDevices 0x0
 int id toolbar 0x0
 int id tvFirebaseRoomCode 0x0
 int id tvHostAccountEmail 0x0
+int id tvHostDeviceCount 0x0
+int id tvNoConnectedDevices 0x0
 int id tvServerStatus 0x0
 int id tvServerUrl 0x0
 int layout activity_host 0x0

@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.myremote.core.ConnectedDevice
+import com.example.myremote.core.DevicesAdapter
 import com.example.myremote.core.FirebaseRemoteManager
 import java.net.HttpURLConnection
 import java.net.URL

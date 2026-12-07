@@ -21,11 +21,15 @@ id btnEnableAccessibility
 id btnEnableDeviceAdmin
 id btnHostAccountAuth
 id btnHostAccountSignOut
+id btnRefreshHostDevices
 id btnToggleServer
 id layoutHostMode
+id rvHostConnectedDevices
 id toolbar
 id tvFirebaseRoomCode
 id tvHostAccountEmail
+id tvHostDeviceCount
+id tvNoConnectedDevices
 id tvServerStatus
 id tvServerUrl
 layout activity_host

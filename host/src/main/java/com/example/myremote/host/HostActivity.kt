@@ -23,6 +23,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.myremote.core.DevicesAdapter
 import com.example.myremote.core.FirebaseRemoteManager
 import com.example.myremote.core.NetworkUtils
 
@@ -39,7 +42,20 @@ class HostActivity : AppCompatActivity() {
     private lateinit var btnHostAccountAuth: Button
     private lateinit var btnHostAccountSignOut: Button
 
+    private lateinit var tvHostDeviceCount: TextView
+    private lateinit var btnRefreshHostDevices: Button
+    private lateinit var rvHostConnectedDevices: RecyclerView
+    private lateinit var tvNoConnectedDevices: TextView
+    private lateinit var hostDevicesAdapter: DevicesAdapter
+
     private val handler = Handler(Looper.getMainLooper())
+
+    private val refreshHostDevicesRunnable = object : Runnable {
+        override fun run() {
+            updateHostDevicesUi()
+            handler.postDelayed(this, 2000)
+        }
+    }
 
     private val mediaProjectionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -104,6 +120,8 @@ class HostActivity : AppCompatActivity() {
         super.onResume()
         updateHostUi()
         updateAccountUi()
+        updateHostDevicesUi()
+        handler.post(refreshHostDevicesRunnable)
         if (privilegeSetupActive && awaitingPrivilege != null) {
             val finished = awaitingPrivilege
             awaitingPrivilege = null
@@ -111,6 +129,11 @@ class HostActivity : AppCompatActivity() {
         } else if (!privilegeSetupActive) {
             promptHostPrivileges()
         }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(refreshHostDevicesRunnable)
     }
 
     private fun initViews() {
@@ -124,6 +147,50 @@ class HostActivity : AppCompatActivity() {
         tvHostAccountEmail = findViewById(R.id.tvHostAccountEmail)
         btnHostAccountAuth = findViewById(R.id.btnHostAccountAuth)
         btnHostAccountSignOut = findViewById(R.id.btnHostAccountSignOut)
+
+        tvHostDeviceCount = findViewById(R.id.tvHostDeviceCount)
+        btnRefreshHostDevices = findViewById(R.id.btnRefreshHostDevices)
+        rvHostConnectedDevices = findViewById(R.id.rvHostConnectedDevices)
+        tvNoConnectedDevices = findViewById(R.id.tvNoConnectedDevices)
+
+        hostDevicesAdapter = DevicesAdapter(
+            devices = emptyList(),
+            onBlockToggle = { device ->
+                RemoteHttpServer.instance?.setDeviceBlocked(device.ipAddress, !device.isBlocked)
+                updateHostDevicesUi()
+            }
+        )
+        rvHostConnectedDevices.layoutManager = LinearLayoutManager(this)
+        rvHostConnectedDevices.adapter = hostDevicesAdapter
+
+        btnRefreshHostDevices.setOnClickListener {
+            updateHostDevicesUi()
+        }
+    }
+
+    private fun updateHostDevicesUi() {
+        val server = RemoteHttpServer.instance
+        if (server == null || !RemoteScreenService.isServiceRunning) {
+            tvHostDeviceCount.text = "Server is offline"
+            hostDevicesAdapter.updateDevices(emptyList())
+            rvHostConnectedDevices.visibility = View.GONE
+            tvNoConnectedDevices.visibility = View.VISIBLE
+            tvNoConnectedDevices.text = "Start Remote Server to view connected controllers"
+            return
+        }
+
+        val devices = server.getConnectedDevices()
+        tvHostDeviceCount.text = "${devices.size} Active Controllers Connected"
+
+        if (devices.isEmpty()) {
+            rvHostConnectedDevices.visibility = View.GONE
+            tvNoConnectedDevices.visibility = View.VISIBLE
+            tvNoConnectedDevices.text = "No controllers currently connected"
+        } else {
+            rvHostConnectedDevices.visibility = View.VISIBLE
+            tvNoConnectedDevices.visibility = View.GONE
+            hostDevicesAdapter.updateDevices(devices)
+        }
     }
 
     private fun setupHostListeners() {
