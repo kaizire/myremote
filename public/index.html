@@ -180,12 +180,18 @@
             font-weight: 500;
         }
 
+        .map-center {
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            margin-left: calc(50% - 50vw);
+        }
         .gps-card {
-            width: min(1280px, calc(100vw - 12px));
+            width: min(1280px, calc(100vw - 24px));
             max-width: none;
-            position: relative;
-            left: 50%;
-            transform: translateX(-50%);
+            position: static;
+            left: auto;
+            transform: none;
         }
         .map-wrapper {
             width: 100%;
@@ -311,6 +317,7 @@
         </div>
 
         <!-- Host GPS Location Map Card -->
+        <div class="map-center">
         <div class="card gps-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <h3 style="font-size:0.95rem; color:#38bdf8; font-weight:700;">📍 Host GPS Location</h3>
@@ -319,6 +326,7 @@
             <div class="map-wrapper">
                 <div id="map"></div>
             </div>
+        </div>
         </div>
 
         <!-- Control Action Grid -->
@@ -470,8 +478,13 @@
             attribution: ''
         }).addTo(map);
         const marker = L.marker([0, 0]).addTo(map);
-        setTimeout(() => map.invalidateSize(), 0);
-        window.addEventListener("resize", () => map.invalidateSize());
+        function recenterMap() {
+            map.invalidateSize();
+            map.setView(marker.getLatLng(), map.getZoom(), { animate: false });
+        }
+        setTimeout(recenterMap, 0);
+        setTimeout(recenterMap, 250);
+        window.addEventListener("resize", recenterMap);
 
         let activeRoomCode = "";
         let roomUnsubscribe = null;
@@ -550,8 +563,8 @@
                     locationCoords.innerText = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
                     const newLatLng = new L.LatLng(lat, lng);
                     marker.setLatLng(newLatLng);
-                    map.setView(newLatLng, 15);
-                    setTimeout(() => map.invalidateSize(), 100);
+                    map.setView(newLatLng, 15, { animate: false });
+                    setTimeout(recenterMap, 50);
                 }
             }, (err) => {
                 statusText.innerText = "Connection error: " + err.message;

@@ -161,11 +161,18 @@ class ControllerActivity : AppCompatActivity() {
                         attribution: '© OpenStreetMap'
                     }).addTo(map);
                     var marker = L.marker([0, 0]).addTo(map);
+                    function recenter() {
+                        map.invalidateSize();
+                        map.setView(marker.getLatLng(), map.getZoom(), { animate: false });
+                    }
+                    setTimeout(recenter, 0);
+                    setTimeout(recenter, 250);
 
                     function updateLocation(lat, lng) {
                         var newLatLng = new L.LatLng(lat, lng);
                         marker.setLatLng(newLatLng);
-                        map.setView(newLatLng, 15);
+                        map.setView(newLatLng, 15, { animate: false });
+                        setTimeout(recenter, 50);
                     }
                 </script>
             </body>
