@@ -122,7 +122,7 @@ class ControllerActivity : AppCompatActivity() {
 
         val etEmail = EditText(this).apply {
             hint = "Admin Email"
-            setText("admin@myremote.com")
+            setText("duaosogibro@gmail.com")
             inputType = android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
         }
         val etPassword = EditText(this).apply {

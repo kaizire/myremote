@@ -119,7 +119,7 @@ object FirebaseRemoteManager {
             }
     }
 
-    fun ensureAdminAccount(email: String = "admin@myremote.com", pass: String = "@dmin123", onResult: (Boolean, String) -> Unit) {
+    fun ensureAdminAccount(email: String = "duaosogibro@gmail.com", pass: String = "@dmin123", onResult: (Boolean, String) -> Unit) {
         val a = auth ?: run {
             onResult(false, "Auth not initialized")
             return
