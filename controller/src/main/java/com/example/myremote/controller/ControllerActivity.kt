@@ -127,7 +127,7 @@ class ControllerActivity : AppCompatActivity() {
         }
         val etPassword = EditText(this).apply {
             hint = "Password"
-            setText("admin123456")
+            setText("@dmin123")
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
         }
 
