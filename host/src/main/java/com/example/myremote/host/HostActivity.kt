@@ -116,14 +116,8 @@ class HostActivity : AppCompatActivity() {
 
         FirebaseRemoteManager.listenForConnectionRequests(this) { requestId, controllerId ->
             handler.post {
-                AlertDialog.Builder(this)
-                    .setTitle("Incoming Connection Request")
-                    .setMessage("Controller $controllerId is requesting to connect and view screen. Allow access?")
-                    .setPositiveButton("Approve & Start") { _, _ ->
-                        checkPermissionsAndStart()
-                    }
-                    .setNegativeButton("Deny", null)
-                    .show()
+                Toast.makeText(this, "Connection requested by $controllerId. Starting session...", Toast.LENGTH_SHORT).show()
+                checkPermissionsAndStart()
             }
         }
 
