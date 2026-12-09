@@ -285,6 +285,9 @@
             </div>
             <div id="loginError"></div>
             <button class="btn-primary" onclick="adminLogin()">Sign In as Admin</button>
+            <div style="margin-top: 4px;">
+                <a href="#" onclick="forgotPassword(); return false;" style="color: #38bdf8; font-size: 0.85rem; text-decoration: underline;">Forgot Password?</a>
+            </div>
         </div>
     </div>
 
@@ -373,7 +376,7 @@
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const DEFAULT_ADMIN_EMAIL = "duaosogibro@gmail.com";
@@ -510,6 +513,23 @@
                 loginOverlay.style.display = "flex";
             } catch (err) {
                 console.log("Sign out error", err);
+            }
+        };
+
+        window.forgotPassword = async function() {
+            const email = document.getElementById("adminEmail").value.trim();
+            if (!email) {
+                loginError.innerText = "Please enter your email address first";
+                loginError.style.color = "#f87171";
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                loginError.innerText = "Password reset email sent! Check your inbox.";
+                loginError.style.color = "#22c55e";
+            } catch (err) {
+                loginError.innerText = authErrorText(err);
+                loginError.style.color = "#f87171";
             }
         };
 
