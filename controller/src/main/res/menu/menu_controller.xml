@@ -6,6 +6,10 @@
         android:title="Admin Login"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_active_devices"
+        android:title="Active Devices"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_refresh_devices"
         android:title="Refresh Devices"
         app:showAsAction="never" />

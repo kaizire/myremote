@@ -107,6 +107,10 @@ class ControllerActivity : AppCompatActivity() {
                 showAdminLoginDialog()
                 return true
             }
+            R.id.action_active_devices -> {
+                showActiveDevicesDialog()
+                return true
+            }
             R.id.action_refresh_devices -> {
                 updateConnectedDevicesUi()
                 Toast.makeText(this, "Refreshing devices...", Toast.LENGTH_SHORT).show()
@@ -603,5 +607,40 @@ class ControllerActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun showActiveDevicesDialog() {
+        val dialogRecyclerView = RecyclerView(this).apply {
+            layoutManager = LinearLayoutManager(this@ControllerActivity)
+            setPadding(32, 24, 32, 24)
+            clipToPadding = false
+        }
+
+        val dialogAdapter = DevicesAdapter(
+            devices = allRegisteredHosts,
+            onBlockToggle = { device ->
+                updateConnectedDevicesUi()
+            },
+            onDeviceClick = { device ->
+                val targetCode = if (device.roomCode.isNotEmpty()) device.roomCode else device.ipAddress
+                if (targetCode.isNotEmpty()) {
+                    etTargetIp.setText(targetCode)
+                    Toast.makeText(this, "Connecting to ${device.deviceName.ifEmpty { "Host" }} ($targetCode)...", Toast.LENGTH_SHORT).show()
+                    if (device.deviceId.isNotEmpty()) {
+                        FirebaseRemoteManager.sendConnectionRequest(device.deviceId, "Controller") { _, _ -> }
+                    }
+                    btnConnect.performClick()
+                } else {
+                    Toast.makeText(this, "Selected device has no valid Room Code or IP address", Toast.LENGTH_SHORT).show()
+                }
+            }
+        )
+        dialogRecyclerView.adapter = dialogAdapter
+
+        AlertDialog.Builder(this)
+            .setTitle("📱 Active / Registered Devices")
+            .setView(dialogRecyclerView)
+            .setPositiveButton("Close", null)
+            .show()
     }
 }
