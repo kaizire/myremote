@@ -107,9 +107,7 @@ class HostActivity : AppCompatActivity() {
         setContentView(R.layout.activity_host)
 
         FirebaseRemoteManager.init(this)
-        FirebaseRemoteManager.ensureAdminAccount { _, _ ->
-            handler.post { updateAccountUi() }
-        }
+        FirebaseRemoteManager.signInAnonymously { _, _ -> }
 
         val roomCode = FirebaseRemoteManager.getOrCreateRoomCode(this)
         FirebaseRemoteManager.registerHostDevice(this, if (RemoteScreenService.isServiceRunning) "Connected" else "Online", roomCode)

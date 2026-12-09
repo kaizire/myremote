@@ -28,11 +28,12 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Host Account Card -->
+            <!-- Host Account Card (Hidden) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
+                android:visibility="gone"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="3dp"
                 app:strokeWidth="1dp"
