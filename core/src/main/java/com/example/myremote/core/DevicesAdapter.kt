@@ -39,8 +39,20 @@ class DevicesAdapter(
         private val btnBlockToggle: Button = itemView.findViewById(R.id.btnBlockToggle)
 
         fun bind(device: ConnectedDevice) {
-            tvDeviceIp.text = device.ipAddress
-            tvDeviceType.text = device.deviceType
+            val titleText = when {
+                device.deviceName.isNotEmpty() && device.ipAddress.isNotEmpty() -> "${device.deviceName} (${device.ipAddress})"
+                device.deviceName.isNotEmpty() -> device.deviceName
+                device.ipAddress.isNotEmpty() -> device.ipAddress
+                else -> device.deviceId.ifEmpty { "Host Device" }
+            }
+            tvDeviceIp.text = titleText
+
+            val typeText = when {
+                device.roomCode.isNotEmpty() && device.deviceType.isNotEmpty() -> "Room Code: ${device.roomCode} • ${device.deviceType}"
+                device.roomCode.isNotEmpty() -> "Room Code: ${device.roomCode}"
+                else -> device.deviceType.ifEmpty { "Android Host" }
+            }
+            tvDeviceType.text = typeText
             tvLastActive.text = "${device.getFormattedLastActive()} • ${device.requestCount} requests"
 
             if (device.isBlocked) {
@@ -50,9 +62,14 @@ class DevicesAdapter(
                 btnBlockToggle.text = "Unblock"
                 btnBlockToggle.setTextColor(Color.parseColor("#166534"))
             } else {
-                tvStatusBadge.text = "ACTIVE"
-                tvStatusBadge.setBackgroundColor(Color.parseColor("#DCFCE7"))
-                tvStatusBadge.setTextColor(Color.parseColor("#166534"))
+                tvStatusBadge.text = device.status.uppercase()
+                if (device.status.equals("Online", ignoreCase = true) || device.status.equals("Connected", ignoreCase = true) || device.status.equals("Active", ignoreCase = true)) {
+                    tvStatusBadge.setBackgroundColor(Color.parseColor("#DCFCE7"))
+                    tvStatusBadge.setTextColor(Color.parseColor("#166534"))
+                } else {
+                    tvStatusBadge.setBackgroundColor(Color.parseColor("#F1F5F9"))
+                    tvStatusBadge.setTextColor(Color.parseColor("#64748B"))
+                }
                 btnBlockToggle.text = "Block"
                 btnBlockToggle.setTextColor(Color.parseColor("#B91C1C"))
             }

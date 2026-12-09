@@ -390,8 +390,26 @@ class HostActivity : AppCompatActivity() {
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
         }
 
+        val tvForgotPassword = TextView(this).apply {
+            text = "Forgot Password?"
+            setTextColor(android.graphics.Color.parseColor("#2563EB"))
+            textSize = 14f
+            setPadding(0, 16, 0, 16)
+            setOnClickListener {
+                val email = etEmail.text.toString().trim()
+                if (email.isNotEmpty()) {
+                    FirebaseRemoteManager.sendPasswordResetEmail(email) { success, msg ->
+                        handler.post { showAccountResult(success, msg) }
+                    }
+                } else {
+                    Toast.makeText(this@HostActivity, "Please enter your email address first", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
         layout.addView(etEmail)
         layout.addView(etPassword)
+        layout.addView(tvForgotPassword)
         builder.setView(layout)
 
         builder.setPositiveButton("Sign In") { _, _ ->

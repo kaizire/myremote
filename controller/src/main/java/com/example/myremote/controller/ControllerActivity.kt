@@ -131,8 +131,28 @@ class ControllerActivity : AppCompatActivity() {
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
         }
 
+        val tvForgotPassword = TextView(this).apply {
+            text = "Forgot Password?"
+            setTextColor(android.graphics.Color.parseColor("#2563EB"))
+            textSize = 14f
+            setPadding(0, 16, 0, 16)
+            setOnClickListener {
+                val email = etEmail.text.toString().trim()
+                if (email.isNotEmpty()) {
+                    FirebaseRemoteManager.sendPasswordResetEmail(email) { success, msg ->
+                        handler.post {
+                            Toast.makeText(this@ControllerActivity, msg, Toast.LENGTH_LONG).show()
+                        }
+                    }
+                } else {
+                    Toast.makeText(this@ControllerActivity, "Please enter your admin email first", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
         layout.addView(etEmail)
         layout.addView(etPassword)
+        layout.addView(tvForgotPassword)
         builder.setView(layout)
 
         builder.setPositiveButton("Sign In") { _, _ ->
@@ -144,16 +164,9 @@ class ControllerActivity : AppCompatActivity() {
                         if (success) {
                             Toast.makeText(this, "Signed in as Admin", Toast.LENGTH_SHORT).show()
                         } else {
-                            FirebaseRemoteManager.signUpHostAccount(email, pass) { createSuccess, _ ->
-                                handler.post {
-                                    if (createSuccess) {
-                                        Toast.makeText(this, "Admin account created and signed in", Toast.LENGTH_SHORT).show()
-                                    } else {
-                                        Toast.makeText(this, "Login failed: $msg", Toast.LENGTH_LONG).show()
-                                        showAdminLoginDialog()
-                                    }
-                                }
-                            }
+                            // If sign-in fails, offer to try creating it or show error
+                            Toast.makeText(this, "Login failed: $msg", Toast.LENGTH_LONG).show()
+                            showAdminLoginDialog()
                         }
                     }
                 }
@@ -176,6 +189,19 @@ class ControllerActivity : AppCompatActivity() {
                 Toast.makeText(this, "Please enter your admin email first", Toast.LENGTH_SHORT).show()
                 showAdminLoginDialog()
             }
+        }
+        
+        builder.setNegativeButton("Register New") { _, _ ->
+             val email = etEmail.text.toString().trim()
+            val pass = etPassword.text.toString().trim()
+             if (email.isNotEmpty() && pass.isNotEmpty()) {
+                FirebaseRemoteManager.signUpHostAccount(email, pass) { success, msg ->
+                    handler.post {
+                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                        showAdminLoginDialog()
+                    }
+                }
+             }
         }
 
         builder.show()
@@ -230,10 +256,16 @@ class ControllerActivity : AppCompatActivity() {
             },
             onDeviceClick = { device ->
                 val targetCode = if (device.roomCode.isNotEmpty()) device.roomCode else device.ipAddress
-                etTargetIp.setText(targetCode)
-                Toast.makeText(this, "Connecting to ${device.deviceName} ($targetCode)...", Toast.LENGTH_SHORT).show()
-                FirebaseRemoteManager.sendConnectionRequest(device.deviceId, "Controller") { _, _ -> }
-                btnConnect.performClick()
+                if (targetCode.isNotEmpty()) {
+                    etTargetIp.setText(targetCode)
+                    Toast.makeText(this, "Connecting to ${device.deviceName.ifEmpty { "Host" }} ($targetCode)...", Toast.LENGTH_SHORT).show()
+                    if (device.deviceId.isNotEmpty()) {
+                        FirebaseRemoteManager.sendConnectionRequest(device.deviceId, "Controller") { _, _ -> }
+                    }
+                    btnConnect.performClick()
+                } else {
+                    Toast.makeText(this, "Selected device has no valid Room Code or IP address", Toast.LENGTH_SHORT).show()
+                }
             }
         )
         rvConnectedDevices.layoutManager = LinearLayoutManager(this)
@@ -311,10 +343,14 @@ class ControllerActivity : AppCompatActivity() {
     }
 
     private fun updateConnectedDevicesUi() {
-        tvAdminDeviceCount.text = "Target Controller Ready"
-        tvNoDevices.visibility = View.VISIBLE
-        tvNoDevices.text = "Enter Host IP or Room Code above to connect"
-        rvConnectedDevices.visibility = View.GONE
+        if (allRegisteredHosts.isNotEmpty()) {
+            updateDashboardAndDevices(allRegisteredHosts)
+        } else {
+            tvAdminDeviceCount.text = "Target Controller Ready"
+            tvNoDevices.visibility = View.VISIBLE
+            tvNoDevices.text = "Enter Host IP or Room Code above to connect"
+            rvConnectedDevices.visibility = View.GONE
+        }
     }
 
     private fun hostIsReachable(hostIp: String): Boolean {
