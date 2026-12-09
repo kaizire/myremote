@@ -250,6 +250,19 @@ object FirebaseRemoteManager {
             "lastActive" to System.currentTimeMillis()
         )
         db.collection(COLLECTION_HOSTS).document(deviceId).set(hostData, SetOptions.merge())
+
+        if (roomCode.isNotEmpty()) {
+            val roomRef = db.collection(COLLECTION_ROOMS).document(roomCode)
+            val roomInitData = mapOf(
+                "hostOnline" to false,
+                "deviceId" to deviceId,
+                "deviceName" to deviceName,
+                "ipAddress" to primaryIp,
+                "ipAddresses" to ips,
+                "lastUpdated" to System.currentTimeMillis()
+            )
+            roomRef.set(roomInitData, SetOptions.merge())
+        }
     }
 
     private var registeredHostsListener: ListenerRegistration? = null
