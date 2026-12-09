@@ -122,12 +122,10 @@ class ControllerActivity : AppCompatActivity() {
 
         val etEmail = EditText(this).apply {
             hint = "Admin Email"
-            setText("duaosogibro@gmail.com")
             inputType = android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
         }
         val etPassword = EditText(this).apply {
             hint = "Password"
-            setText("@dmin123")
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
         }
 
