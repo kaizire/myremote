@@ -251,7 +251,7 @@ class RemoteScreenService : Service() {
             }
 
             val baos = ByteArrayOutputStream()
-            finalBitmap.compress(Bitmap.CompressFormat.JPEG, 35, baos)
+            finalBitmap.compress(Bitmap.CompressFormat.JPEG, 85, baos)
             val jpegBytes = baos.toByteArray()
 
             latestFrameJpeg = jpegBytes
