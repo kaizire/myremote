@@ -3,6 +3,7 @@
     "rules": "firestore.rules"
   },
   "hosting": {
+    "site": "myremote-3b004",
     "public": "public",
     "ignore": [
       "firebase.json",
