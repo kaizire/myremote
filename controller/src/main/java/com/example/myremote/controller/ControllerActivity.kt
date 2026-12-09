@@ -102,10 +102,29 @@ class ControllerActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
-        if (item.itemId == R.id.action_sign_out) {
-            FirebaseRemoteManager.signOutHostAccount()
-            showAdminLoginDialog()
-            return true
+        when (item.itemId) {
+            R.id.action_admin_login -> {
+                showAdminLoginDialog()
+                return true
+            }
+            R.id.action_refresh_devices -> {
+                updateConnectedDevicesUi()
+                Toast.makeText(this, "Refreshing devices...", Toast.LENGTH_SHORT).show()
+                return true
+            }
+            R.id.action_about -> {
+                AlertDialog.Builder(this)
+                    .setTitle("About My Remote Controller")
+                    .setMessage("My Remote Controller v1.0\nSecurely control and manage remote Android host devices via Firebase & LAN.")
+                    .setPositiveButton("OK", null)
+                    .show()
+                return true
+            }
+            R.id.action_sign_out -> {
+                FirebaseRemoteManager.signOutHostAccount()
+                showAdminLoginDialog()
+                return true
+            }
         }
         return super.onOptionsItemSelected(item)
     }

@@ -2,7 +2,19 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_admin_login"
+        android:title="Admin Login"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_refresh_devices"
+        android:title="Refresh Devices"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_about"
+        android:title="About My Remote"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_sign_out"
         android:title="Sign Out"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 </menu>
