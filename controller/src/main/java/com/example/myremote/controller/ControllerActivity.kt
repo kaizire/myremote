@@ -4,13 +4,16 @@ import android.graphics.Bitmap
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -109,6 +112,10 @@ class ControllerActivity : AppCompatActivity() {
             }
             R.id.action_active_devices -> {
                 showActiveDevicesDialog()
+                return true
+            }
+            R.id.action_fullscreen -> {
+                showFullscreenStreamDialog()
                 return true
             }
             R.id.action_refresh_devices -> {
@@ -607,6 +614,56 @@ class ControllerActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun showFullscreenStreamDialog() {
+        val rawInput = etTargetIp.text.toString().trim()
+        if (rawInput.isEmpty()) {
+            Toast.makeText(this, "Connect to a target IP or Room Code first", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val dialog = android.app.Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        val frame = FrameLayout(this).apply {
+            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            setBackgroundColor(android.graphics.Color.BLACK)
+        }
+
+        if (rawInput.length == 6 && rawInput.all { it.isDigit() }) {
+            val fullImageView = ImageView(this).apply {
+                layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                setImageDrawable(imageViewRemote.drawable)
+            }
+            frame.addView(fullImageView)
+        } else {
+            val fullWebView = WebView(this).apply {
+                layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
+                settings.javaScriptEnabled = true
+                settings.domStorageEnabled = true
+                settings.useWideViewPort = true
+                settings.loadWithOverviewMode = true
+                webViewClient = WebViewClient()
+                loadUrl(formatUrl(rawInput))
+            }
+            frame.addView(fullWebView)
+        }
+
+        val btnExit = Button(this).apply {
+            text = "✕ Exit Fullscreen"
+            setTextColor(android.graphics.Color.WHITE)
+            setBackgroundColor(android.graphics.Color.parseColor("#99000000"))
+            setPadding(32, 16, 32, 16)
+            layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT).apply {
+                gravity = Gravity.TOP or Gravity.END
+                setMargins(32, 32, 32, 32)
+            }
+            setOnClickListener { dialog.dismiss() }
+        }
+        frame.addView(btnExit)
+
+        dialog.setContentView(frame)
+        dialog.show()
     }
 
     private fun showActiveDevicesDialog() {

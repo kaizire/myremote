@@ -19,6 +19,7 @@ int drawable ic_launcher_foreground 0x0
 int id action_about 0x0
 int id action_active_devices 0x0
 int id action_admin_login 0x0
+int id action_fullscreen 0x0
 int id action_refresh_devices 0x0
 int id action_sign_out 0x0
 int id btnBlockToggle 0x0
