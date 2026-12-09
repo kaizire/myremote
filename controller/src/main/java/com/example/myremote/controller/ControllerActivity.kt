@@ -208,19 +208,6 @@ class ControllerActivity : AppCompatActivity() {
             }
         }
         
-        builder.setNegativeButton("Register New") { _, _ ->
-             val email = etEmail.text.toString().trim()
-            val pass = etPassword.text.toString().trim()
-             if (email.isNotEmpty() && pass.isNotEmpty()) {
-                FirebaseRemoteManager.signUpHostAccount(email, pass) { success, msg ->
-                    handler.post {
-                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
-                        showAdminLoginDialog()
-                    }
-                }
-             }
-        }
-
         builder.show()
     }
 
