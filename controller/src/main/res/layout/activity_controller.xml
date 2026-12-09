@@ -246,7 +246,7 @@
             <!-- Remote Screen WebView & Online ImageView Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="360dp"
+                android:layout_height="520dp"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="3dp"
