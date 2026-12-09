@@ -635,7 +635,53 @@ class ControllerActivity : AppCompatActivity() {
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 setImageDrawable(imageViewRemote.drawable)
             }
+
+            var fsTouchDownX = 0f
+            var fsTouchDownY = 0f
+            fullImageView.setOnTouchListener { view, event ->
+                val viewWidth = view.width.toFloat()
+                val viewHeight = view.height.toFloat()
+                if (viewWidth <= 0 || viewHeight <= 0) return@setOnTouchListener false
+
+                when (event.action) {
+                    MotionEvent.ACTION_DOWN -> {
+                        fsTouchDownX = event.x / viewWidth
+                        fsTouchDownY = event.y / viewHeight
+                        true
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        val upX = event.x / viewWidth
+                        val upY = event.y / viewHeight
+                        val dx = Math.abs(upX - fsTouchDownX)
+                        val dy = Math.abs(upY - fsTouchDownY)
+
+                        if (dx < 0.05f && dy < 0.05f) {
+                            view.performClick()
+                            FirebaseRemoteManager.sendRemoteCommand(rawInput, "tap", x = fsTouchDownX, y = fsTouchDownY) { _, _ -> }
+                        } else {
+                            view.performClick()
+                            FirebaseRemoteManager.sendRemoteCommand(rawInput, "swipe", x = fsTouchDownX, y = fsTouchDownY, x2 = upX, y2 = upY) { _, _ -> }
+                        }
+                        true
+                    }
+                    else -> false
+                }
+            }
+
             frame.addView(fullImageView)
+
+            FirebaseRemoteManager.connectAsController(rawInput, { bitmap ->
+                fullImageView.post {
+                    if (dialog.isShowing) {
+                        fullImageView.setImageBitmap(bitmap)
+                    }
+                }
+            }, { _, _ -> }, {}, { _, _ -> })
+
+            dialog.setOnDismissListener {
+                // Re-connect normal controller stream
+                btnConnect.performClick()
+            }
         } else {
             val fullWebView = WebView(this).apply {
                 layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
