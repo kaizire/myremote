@@ -10,6 +10,10 @@
         android:title="Active Devices"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_favorites"
+        android:title="⭐ Saved Favorites"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_fullscreen"
         android:title="Fullscreen"
         app:showAsAction="ifRoom" />
@@ -28,6 +32,10 @@
     <item
         android:id="@+id/action_vibrate"
         android:title="📳 Vibrate Device"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_toggle_theme"
+        android:title="🌓 Toggle Dark/Light Theme"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_refresh_devices"

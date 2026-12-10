@@ -117,6 +117,14 @@ class ControllerActivity : AppCompatActivity() {
                 showActiveDevicesDialog()
                 return true
             }
+            R.id.action_favorites -> {
+                showFavoritesDialog()
+                return true
+            }
+            R.id.action_toggle_theme -> {
+                toggleAppTheme()
+                return true
+            }
             R.id.action_fullscreen -> {
                 showFullscreenStreamDialog()
                 return true
@@ -848,5 +856,60 @@ class ControllerActivity : AppCompatActivity() {
                 androidx.core.app.ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION), 101)
             }
         } catch (_: Exception) {}
+    }
+
+    private fun toggleAppTheme() {
+        val prefs = getSharedPreferences("my_remote_prefs", Context.MODE_PRIVATE)
+        val isDark = prefs.getBoolean("is_dark_theme", true)
+        val newDark = !isDark
+        prefs.edit().putBoolean("is_dark_theme", newDark).apply()
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+            if (newDark) androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+            else androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+        )
+        Toast.makeText(this, if (newDark) "Dark Mode Enabled" else "Light Mode Enabled", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showFavoritesDialog() {
+        val prefs = getSharedPreferences("my_remote_prefs", Context.MODE_PRIVATE)
+        val favorites = prefs.getStringSet("saved_favorites", emptySet())?.toList().orEmpty()
+
+        if (favorites.isEmpty()) {
+            AlertDialog.Builder(this)
+                .setTitle("⭐ Saved Favorites")
+                .setMessage("No saved favorite rooms/devices yet.\n\nYou can save the current Room Code or IP by clicking 'Save Current'.")
+                .setPositiveButton("Save Current") { _, _ ->
+                    val currentInput = etTargetIp.text.toString().trim()
+                    if (currentInput.isNotEmpty()) {
+                        val set = favorites.toMutableSet()
+                        set.add(currentInput)
+                        prefs.edit().putStringSet("saved_favorites", set).apply()
+                        Toast.makeText(this, "Saved $currentInput to Favorites", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                .setNegativeButton("Close", null)
+                .show()
+            return
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("⭐ Saved Favorites")
+            .setItems(favorites.toTypedArray()) { _, which ->
+                val selected = favorites[which]
+                etTargetIp.setText(selected)
+                Toast.makeText(this, "Loaded $selected", Toast.LENGTH_SHORT).show()
+                btnConnect.performClick()
+            }
+            .setPositiveButton("Save Current") { _, _ ->
+                val currentInput = etTargetIp.text.toString().trim()
+                if (currentInput.isNotEmpty()) {
+                    val set = favorites.toMutableSet()
+                    set.add(currentInput)
+                    prefs.edit().putStringSet("saved_favorites", set).apply()
+                    Toast.makeText(this, "Saved $currentInput to Favorites", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Close", null)
+            .show()
     }
 }
