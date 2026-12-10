@@ -326,9 +326,10 @@ class ControllerActivity : AppCompatActivity() {
                 <div id="map"></div>
                 <script>
                     var map = L.map('map').setView([0, 0], 2);
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        maxZoom: 19,
-                        attribution: '© OpenStreetMap'
+                    L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+                        maxZoom: 20,
+                        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                        attribution: '© Google Maps'
                     }).addTo(map);
                     var marker = L.marker([0, 0]).addTo(map);
                     function recenter() {
