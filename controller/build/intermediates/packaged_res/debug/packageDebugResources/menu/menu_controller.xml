@@ -18,6 +18,18 @@
         android:title="🚨 Ring Lost Phone"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_flashlight_on"
+        android:title="🔦 Torch On"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_flashlight_off"
+        android:title="🔦 Torch Off"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_vibrate"
+        android:title="📳 Vibrate Device"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_refresh_devices"
         android:title="Refresh Devices"
         app:showAsAction="never" />

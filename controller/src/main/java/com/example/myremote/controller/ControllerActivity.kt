@@ -123,6 +123,21 @@ class ControllerActivity : AppCompatActivity() {
                 Toast.makeText(this, "Ringing siren on target device...", Toast.LENGTH_SHORT).show()
                 return true
             }
+            R.id.action_flashlight_on -> {
+                sendRemoteCommand("flashlight_on")
+                Toast.makeText(this, "Turning torch ON...", Toast.LENGTH_SHORT).show()
+                return true
+            }
+            R.id.action_flashlight_off -> {
+                sendRemoteCommand("flashlight_off")
+                Toast.makeText(this, "Turning torch OFF...", Toast.LENGTH_SHORT).show()
+                return true
+            }
+            R.id.action_vibrate -> {
+                sendRemoteCommand("vibrate")
+                Toast.makeText(this, "Triggering vibration...", Toast.LENGTH_SHORT).show()
+                return true
+            }
             R.id.action_refresh_devices -> {
                 updateConnectedDevicesUi()
                 Toast.makeText(this, "Refreshing devices...", Toast.LENGTH_SHORT).show()
@@ -730,17 +745,43 @@ class ControllerActivity : AppCompatActivity() {
                 updateConnectedDevicesUi()
             },
             onDeviceClick = { device ->
-                val targetCode = if (device.roomCode.isNotEmpty()) device.roomCode else device.ipAddress
-                if (targetCode.isNotEmpty()) {
-                    etTargetIp.setText(targetCode)
-                    Toast.makeText(this, "Connecting to ${device.deviceName.ifEmpty { "Host" }} ($targetCode)...", Toast.LENGTH_SHORT).show()
-                    if (device.deviceId.isNotEmpty()) {
-                        FirebaseRemoteManager.sendConnectionRequest(device.deviceId, "Controller") { _, _ -> }
-                    }
-                    btnConnect.performClick()
-                } else {
-                    Toast.makeText(this, "Selected device has no valid Room Code or IP address", Toast.LENGTH_SHORT).show()
+                val details = buildString {
+                    append("Device: ${device.deviceName.ifEmpty { "Android Host" }}\n")
+                    append("Device ID: ${device.deviceId}\n")
+                    append("IP Address: ${device.ipAddress}\n")
+                    append("Room Code: ${device.roomCode.ifEmpty { "N/A" }}\n")
+                    append("Android Version: ${device.androidVersion}\n")
+                    append("Battery: 🔋 ${device.batteryPct}% ${if (device.isCharging) "(Charging ⚡)" else ""}\n")
+                    append("Status: ${device.status.uppercase()}\n")
+                    append("Requests: ${device.requestCount}")
                 }
+
+                AlertDialog.Builder(this)
+                    .setTitle("📱 Host Device Details")
+                    .setMessage(details)
+                    .setPositiveButton("Connect") { _, _ ->
+                        val targetCode = if (device.roomCode.isNotEmpty()) device.roomCode else device.ipAddress
+                        if (targetCode.isNotEmpty()) {
+                            etTargetIp.setText(targetCode)
+                            Toast.makeText(this, "Connecting to ${device.deviceName} ($targetCode)...", Toast.LENGTH_SHORT).show()
+                            if (device.deviceId.isNotEmpty()) {
+                                FirebaseRemoteManager.sendConnectionRequest(device.deviceId, "Controller") { _, _ -> }
+                            }
+                            btnConnect.performClick()
+                        } else {
+                            Toast.makeText(this, "Selected device has no valid Room Code or IP address", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                    .setNeutralButton("🚨 Ring Siren") { _, _ ->
+                        if (device.roomCode.isNotEmpty()) {
+                            FirebaseRemoteManager.sendRemoteCommand(device.roomCode, "play_siren") { _, _ -> }
+                            Toast.makeText(this, "Ringing siren on ${device.deviceName}...", Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(this, "Device has no room code", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                    .setNegativeButton("Close", null)
+                    .show()
             }
         )
         dialogRecyclerView.adapter = dialogAdapter
