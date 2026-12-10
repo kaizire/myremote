@@ -34,6 +34,14 @@
         android:title="📳 Vibrate Device"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_wifi_toggle"
+        android:title="📶 Open Wi-Fi Settings"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_bluetooth_toggle"
+        android:title="📶 Open Bluetooth Settings"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_toggle_theme"
         android:title="🌓 Toggle Dark/Light Theme"
         app:showAsAction="never" />

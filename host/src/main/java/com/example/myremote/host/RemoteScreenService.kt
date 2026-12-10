@@ -364,6 +364,22 @@ class RemoteScreenService : Service() {
                         }, 6000)
                     } catch (_: Exception) {}
                 }
+                "wifi_settings" -> {
+                    try {
+                        val intent = Intent(android.provider.Settings.ACTION_WIFI_SETTINGS).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        startActivity(intent)
+                    } catch (_: Exception) {}
+                }
+                "bluetooth_settings" -> {
+                    try {
+                        val intent = Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        startActivity(intent)
+                    } catch (_: Exception) {}
+                }
                 "tap" -> {
                     if (x != null && y != null) accessibility?.performTap(x, y)
                 }

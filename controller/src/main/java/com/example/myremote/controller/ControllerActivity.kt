@@ -152,6 +152,16 @@ class ControllerActivity : AppCompatActivity() {
                 Toast.makeText(this, "Triggering vibration...", Toast.LENGTH_SHORT).show()
                 return true
             }
+            R.id.action_wifi_toggle -> {
+                sendRemoteCommand("wifi_settings")
+                Toast.makeText(this, "Opening Wi-Fi settings...", Toast.LENGTH_SHORT).show()
+                return true
+            }
+            R.id.action_bluetooth_toggle -> {
+                sendRemoteCommand("bluetooth_settings")
+                Toast.makeText(this, "Opening Bluetooth settings...", Toast.LENGTH_SHORT).show()
+                return true
+            }
             R.id.action_refresh_devices -> {
                 updateConnectedDevicesUi()
                 Toast.makeText(this, "Refreshing devices...", Toast.LENGTH_SHORT).show()
