@@ -1,5 +1,7 @@
 package com.example.myremote.controller
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.os.Handler
@@ -93,6 +95,7 @@ class ControllerActivity : AppCompatActivity() {
         setupControllerListeners()
         setupDevicesListeners()
         setupImageViewTouchListener()
+        startControllerGpsTracking()
 
         FirebaseRemoteManager.listenToRegisteredHosts { hosts ->
             handler.post { updateDashboardAndDevices(hosts) }
@@ -345,25 +348,63 @@ class ControllerActivity : AppCompatActivity() {
             <body>
                 <div id="map"></div>
                 <script>
-                    var map = L.map('map').setView([0, 0], 2);
+                    var map = L.map('map', { zoomControl: false }).setView([0, 0], 2);
                     L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
                         maxZoom: 20,
                         subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
                         attribution: '© Google Maps'
                     }).addTo(map);
-                    var marker = L.marker([0, 0]).addTo(map);
+
+                    var hostMarker = L.marker([0, 0]).addTo(map).bindPopup("<b>Lost Phone (Host)</b>");
+                    var ctrlMarker = L.marker([0, 0], {
+                        icon: L.divIcon({
+                            className: 'ctrl-marker',
+                            html: '<div style="background:#3b82f6; width:16px; height:16px; border-radius:50%; border:3px solid white; box-shadow:0 0 10px rgba(59,130,246,0.8);"></div>',
+                            iconSize: [16, 16]
+                        })
+                    }).addTo(map).bindPopup("<b>Your Location (Controller)</b>");
+
+                    var routeLine = L.polyline([], {color: '#3b82f6', weight: 5, opacity: 0.8, dashArray: '10, 10'}).addTo(map);
+
+                    var hasHostLoc = false;
+                    var hasCtrlLoc = false;
+                    var lastHostLat = 0, lastHostLng = 0;
+                    var lastCtrlLat = 0, lastCtrlLng = 0;
+
                     function recenter() {
                         map.invalidateSize();
-                        map.setView(marker.getLatLng(), map.getZoom(), { animate: false });
+                        if (hasHostLoc) {
+                            map.setView([lastHostLat, lastHostLng], 17, { animate: false });
+                        }
                     }
                     setTimeout(recenter, 0);
                     setTimeout(recenter, 250);
 
                     function updateLocation(lat, lng) {
-                        var newLatLng = new L.LatLng(lat, lng);
-                        marker.setLatLng(newLatLng);
-                        map.setView(newLatLng, 17, { animate: true });
-                        setTimeout(recenter, 50);
+                        lastHostLat = lat;
+                        lastHostLng = lng;
+                        hasHostLoc = true;
+                        hostMarker.setLatLng([lat, lng]);
+                        updateRouteAndBounds();
+                    }
+
+                    function updateControllerLocation(lat, lng) {
+                        lastCtrlLat = lat;
+                        lastCtrlLng = lng;
+                        hasCtrlLoc = true;
+                        ctrlMarker.setLatLng([lat, lng]);
+                        updateRouteAndBounds();
+                    }
+
+                    function updateRouteAndBounds() {
+                        if (hasHostLoc && hasCtrlLoc) {
+                            var points = [[lastCtrlLat, lastCtrlLng], [lastHostLat, lastHostLng]];
+                            routeLine.setLatLngs(points);
+                            var bounds = L.latLngBounds(points);
+                            map.fitBounds(bounds, { padding: [50, 50], maxZoom: 17 });
+                        } else if (hasHostLoc) {
+                            map.setView([lastHostLat, lastHostLng], 17, { animate: true });
+                        }
                     }
                 </script>
             </body>
@@ -791,5 +832,21 @@ class ControllerActivity : AppCompatActivity() {
             .setView(dialogRecyclerView)
             .setPositiveButton("Close", null)
             .show()
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun startControllerGpsTracking() {
+        try {
+            val locationManager = getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
+            if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                locationManager.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER, 3000L, 2f) { loc ->
+                    val lat = loc.latitude
+                    val lng = loc.longitude
+                    webViewMap.evaluateJavascript("updateControllerLocation($lat, $lng);", null)
+                }
+            } else {
+                androidx.core.app.ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION), 101)
+            }
+        } catch (_: Exception) {}
     }
 }
