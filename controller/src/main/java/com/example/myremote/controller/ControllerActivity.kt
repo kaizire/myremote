@@ -22,6 +22,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.biometric.BiometricPrompt
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.myremote.core.ConnectedDevice
@@ -89,6 +90,8 @@ class ControllerActivity : AppCompatActivity() {
 
         if (FirebaseRemoteManager.getCurrentUser() == null) {
             showAdminLoginDialog()
+        } else {
+            checkBiometricAuth()
         }
 
         initViews()
@@ -855,6 +858,32 @@ class ControllerActivity : AppCompatActivity() {
             } else {
                 androidx.core.app.ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION), 101)
             }
+        } catch (_: Exception) {}
+    }
+
+    private fun checkBiometricAuth() {
+        try {
+            val executor = androidx.core.content.ContextCompat.getMainExecutor(this)
+            val biometricPrompt = androidx.biometric.BiometricPrompt(this, executor,
+                object : androidx.biometric.BiometricPrompt.AuthenticationCallback() {
+                    override fun onAuthenticationSucceeded(result: androidx.biometric.BiometricPrompt.AuthenticationResult) {
+                        Toast.makeText(applicationContext, "Biometric Verified", Toast.LENGTH_SHORT).show()
+                    }
+                    override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                        if (FirebaseRemoteManager.getCurrentUser() == null) {
+                            showAdminLoginDialog()
+                        }
+                    }
+                    override fun onAuthenticationFailed() {}
+                })
+
+            val promptInfo = androidx.biometric.BiometricPrompt.PromptInfo.Builder()
+                .setTitle("🔒 My Remote Security")
+                .setSubtitle("Authenticate to access remote dashboard")
+                .setNegativeButtonText("Use Password")
+                .build()
+
+            biometricPrompt.authenticate(promptInfo)
         } catch (_: Exception) {}
     }
 

@@ -5,6 +5,7 @@ INJECTED from C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\controller\src\
 INJECTED from C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\controller\src\main\AndroidManifest.xml:2:1-31:12
 INJECTED from C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\controller\src\main\AndroidManifest.xml:2:1-31:12
 MERGED from [:core] C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\2752abdc430ddb94e5b2e3940ad4ea78\transformed\biometric-1.1.0\AndroidManifest.xml:17:1-29:12
 MERGED from [com.google.android.material:material:1.14.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\e65847fdad3b6676278122633611e240\transformed\material-1.14.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.appcompat:appcompat-resources:1.8.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\e55a039ce87f7a0fd466a34172414c2a\transformed\appcompat-resources-1.8.0\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\e5322696545cd1241271bc74e9d4a131\transformed\constraintlayout-2.2.1\AndroidManifest.xml:2:1-9:12
@@ -196,6 +197,8 @@ INJECTED from C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\controller\src\
 INJECTED from C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\controller\src\main\AndroidManifest.xml
 MERGED from [:core] C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [:core] C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\core\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\2752abdc430ddb94e5b2e3940ad4ea78\transformed\biometric-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\2752abdc430ddb94e5b2e3940ad4ea78\transformed\biometric-1.1.0\AndroidManifest.xml:20:5-22:41
 MERGED from [com.google.android.material:material:1.14.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\e65847fdad3b6676278122633611e240\transformed\material-1.14.0\AndroidManifest.xml:20:5-44
 MERGED from [com.google.android.material:material:1.14.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\e65847fdad3b6676278122633611e240\transformed\material-1.14.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.appcompat:appcompat-resources:1.8.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\e55a039ce87f7a0fd466a34172414c2a\transformed\appcompat-resources-1.8.0\AndroidManifest.xml:5:5-44
@@ -334,6 +337,14 @@ MERGED from [com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gra
 		INJECTED from C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\controller\src\main\AndroidManifest.xml
 	android:minSdkVersion
 		INJECTED from C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\controller\src\main\AndroidManifest.xml
+uses-permission#android.permission.USE_BIOMETRIC
+ADDED from [androidx.biometric:biometric:1.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\2752abdc430ddb94e5b2e3940ad4ea78\transformed\biometric-1.1.0\AndroidManifest.xml:24:5-72
+	android:name
+		ADDED from [androidx.biometric:biometric:1.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\2752abdc430ddb94e5b2e3940ad4ea78\transformed\biometric-1.1.0\AndroidManifest.xml:24:22-69
+uses-permission#android.permission.USE_FINGERPRINT
+ADDED from [androidx.biometric:biometric:1.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\2752abdc430ddb94e5b2e3940ad4ea78\transformed\biometric-1.1.0\AndroidManifest.xml:27:5-74
+	android:name
+		ADDED from [androidx.biometric:biometric:1.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\2752abdc430ddb94e5b2e3940ad4ea78\transformed\biometric-1.1.0\AndroidManifest.xml:27:22-71
 activity#com.google.firebase.auth.internal.GenericIdpActivity
 ADDED from [com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:29:9-46:20
 	android:excludeFromRecents

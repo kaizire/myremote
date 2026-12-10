@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.myremote.controller-mergeDebugResources-42:/values-v22/values-v22.xml",
+            "outputFile": "com.example.myremote.controller-mergeDebugResources-43:/values-v22/values-v22.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Edu Gajeto\\.gradle\\caches\\9.9.3\\transforms\\9466601f8f71e0326904c71c446f2f18\\transformed\\appcompat-1.8.0\\res\\values-v22\\values-v22.xml",
