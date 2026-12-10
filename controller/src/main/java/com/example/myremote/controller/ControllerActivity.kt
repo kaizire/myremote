@@ -484,10 +484,7 @@ class ControllerActivity : AppCompatActivity() {
             imageViewRemote.post {
                 remoteDrawPosted.set(false)
                 val next = pendingRemoteBitmap.getAndSet(null) ?: return@post
-                val drawable = android.graphics.drawable.BitmapDrawable(resources, next).apply {
-                    isFilterBitmap = false
-                }
-                imageViewRemote.setImageDrawable(drawable)
+                imageViewRemote.setImageBitmap(next)
             }
         }
     }
