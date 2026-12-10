@@ -342,7 +342,7 @@ class ControllerActivity : AppCompatActivity() {
                     function updateLocation(lat, lng) {
                         var newLatLng = new L.LatLng(lat, lng);
                         marker.setLatLng(newLatLng);
-                        map.setView(newLatLng, 15, { animate: false });
+                        map.setView(newLatLng, 17, { animate: true });
                         setTimeout(recenter, 50);
                     }
                 </script>

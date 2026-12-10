@@ -625,7 +625,7 @@
                     locationCoords.innerText = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
                     const newLatLng = new L.LatLng(lat, lng);
                     marker.setLatLng(newLatLng);
-                    map.setView(newLatLng, 15, { animate: false });
+                    map.setView(newLatLng, 17, { animate: true });
                     setTimeout(recenterMap, 50);
                 }
             }, (err) => {
