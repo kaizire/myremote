@@ -237,6 +237,7 @@ object FirebaseRemoteManager {
             prefs.edit().putLong("install_date", installDate).apply()
         }
 
+        val (batteryPct, isCharging) = getBatteryStats(context)
         val hostData = mapOf(
             "deviceId" to deviceId,
             "deviceName" to deviceName,
@@ -247,6 +248,8 @@ object FirebaseRemoteManager {
             "ipAddress" to primaryIp,
             "ipAddresses" to ips,
             "roomCode" to roomCode,
+            "batteryPct" to batteryPct,
+            "isCharging" to isCharging,
             "lastActive" to System.currentTimeMillis()
         )
         db.collection(COLLECTION_HOSTS).document(deviceId).set(hostData, SetOptions.merge())
@@ -259,9 +262,26 @@ object FirebaseRemoteManager {
                 "deviceName" to deviceName,
                 "ipAddress" to primaryIp,
                 "ipAddresses" to ips,
+                "batteryPct" to batteryPct,
+                "isCharging" to isCharging,
                 "lastUpdated" to System.currentTimeMillis()
             )
             roomRef.set(roomInitData, SetOptions.merge())
+        }
+    }
+
+    private fun getBatteryStats(context: Context): Pair<Int, Boolean> {
+        return try {
+            val filter = android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)
+            val intent = context.registerReceiver(null, filter)
+            val level = intent?.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1) ?: -1
+            val scale = intent?.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, -1) ?: -1
+            val status = intent?.getIntExtra(android.os.BatteryManager.EXTRA_STATUS, -1) ?: -1
+            val isCharging = status == android.os.BatteryManager.BATTERY_STATUS_CHARGING || status == android.os.BatteryManager.BATTERY_STATUS_FULL
+            val pct = if (level >= 0 && scale > 0) (level * 100 / scale.toFloat()).toInt() else 100
+            Pair(pct, isCharging)
+        } catch (_: Exception) {
+            Pair(100, false)
         }
     }
 
@@ -298,6 +318,9 @@ object FirebaseRemoteManager {
                         "Offline"
                     }
 
+                    val batteryPct = (doc.getLong("batteryPct") ?: 100L).toInt()
+                    val isCharging = doc.getBoolean("isCharging") ?: false
+
                     ConnectedDevice(
                         deviceId = id,
                         deviceName = name,
@@ -307,7 +330,9 @@ object FirebaseRemoteManager {
                         status = computedStatus,
                         ipAddress = ip,
                         roomCode = code,
-                        lastActiveTime = lastActive
+                        lastActiveTime = lastActive,
+                        batteryPct = batteryPct,
+                        isCharging = isCharging
                     )
                 }
                 onHostsReceived(devices)

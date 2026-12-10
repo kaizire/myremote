@@ -21,6 +21,7 @@ id action_about
 id action_active_devices
 id action_admin_login
 id action_fullscreen
+id action_play_siren
 id action_refresh_devices
 id action_sign_out
 id btnBlockToggle

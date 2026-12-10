@@ -118,6 +118,11 @@ class ControllerActivity : AppCompatActivity() {
                 showFullscreenStreamDialog()
                 return true
             }
+            R.id.action_play_siren -> {
+                sendRemoteCommand("play_siren")
+                Toast.makeText(this, "Ringing siren on target device...", Toast.LENGTH_SHORT).show()
+                return true
+            }
             R.id.action_refresh_devices -> {
                 updateConnectedDevicesUi()
                 Toast.makeText(this, "Refreshing devices...", Toast.LENGTH_SHORT).show()

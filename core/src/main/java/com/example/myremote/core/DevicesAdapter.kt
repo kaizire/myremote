@@ -53,7 +53,11 @@ class DevicesAdapter(
                 else -> device.deviceType.ifEmpty { "Android Host" }
             }
             tvDeviceType.text = typeText
-            tvLastActive.text = "${device.getFormattedLastActive()} • ${device.requestCount} requests"
+            val batteryText = if (device.batteryPct in 1..100) {
+                val chargingIcon = if (device.isCharging) "⚡" else "🔋"
+                " • $chargingIcon ${device.batteryPct}%"
+            } else ""
+            tvLastActive.text = "${device.getFormattedLastActive()}$batteryText • ${device.requestCount} requests"
 
             if (device.isBlocked) {
                 tvStatusBadge.text = "BLOCKED"

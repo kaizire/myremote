@@ -15,7 +15,9 @@ data class ConnectedDevice(
     val firstConnectedTime: Long = System.currentTimeMillis(),
     var lastActiveTime: Long = System.currentTimeMillis(),
     var requestCount: Int = 1,
-    var isBlocked: Boolean = false
+    var isBlocked: Boolean = false,
+    val batteryPct: Int = 100,
+    val isCharging: Boolean = false
 ) {
     fun getFormattedLastActive(): String {
         val diffSec = (System.currentTimeMillis() - lastActiveTime) / 1000

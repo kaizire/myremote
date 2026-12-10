@@ -348,6 +348,20 @@ class RemoteScreenService : Service() {
                         am.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_LOWER, android.media.AudioManager.FLAG_SHOW_UI)
                     } catch (_: Exception) {}
                 }
+                "play_siren" -> {
+                    try {
+                        val audioManager = getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+                        val maxVol = audioManager.getStreamMaxVolume(android.media.AudioManager.STREAM_ALARM)
+                        audioManager.setStreamVolume(android.media.AudioManager.STREAM_ALARM, maxVol, 0)
+                        val alarmUri = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_ALARM)
+                            ?: android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_RINGTONE)
+                        val ringtone = android.media.RingtoneManager.getRingtone(this, alarmUri)
+                        ringtone.play()
+                        handler.postDelayed({
+                            if (ringtone.isPlaying) ringtone.stop()
+                        }, 6000)
+                    } catch (_: Exception) {}
+                }
                 "tap" -> {
                     if (x != null && y != null) accessibility?.performTap(x, y)
                 }
