@@ -484,11 +484,10 @@ class ControllerActivity : AppCompatActivity() {
             imageViewRemote.post {
                 remoteDrawPosted.set(false)
                 val next = pendingRemoteBitmap.getAndSet(null) ?: return@post
-                val previous = (imageViewRemote.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
-                imageViewRemote.setImageBitmap(next)
-                if (previous != null && previous != next && !previous.isRecycled) {
-                    previous.recycle()
+                val drawable = android.graphics.drawable.BitmapDrawable(resources, next).apply {
+                    isFilterBitmap = false
                 }
+                imageViewRemote.setImageDrawable(drawable)
             }
         }
     }
@@ -673,7 +672,10 @@ class ControllerActivity : AppCompatActivity() {
             FirebaseRemoteManager.connectAsController(rawInput, { bitmap ->
                 fullImageView.post {
                     if (dialog.isShowing) {
-                        fullImageView.setImageBitmap(bitmap)
+                        val drawable = android.graphics.drawable.BitmapDrawable(resources, bitmap).apply {
+                            isFilterBitmap = false
+                        }
+                        fullImageView.setImageDrawable(drawable)
                     }
                 }
             }, { _, _ -> }, {}, { _, _ -> })
