@@ -32,6 +32,13 @@ class RemoteAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
+        try {
+            com.example.myremote.core.FirebaseRemoteManager.init(this)
+            com.example.myremote.core.FirebaseRemoteManager.signInAnonymously { _, _ -> }
+            val roomCode = com.example.myremote.core.FirebaseRemoteManager.getOrCreateRoomCode(this)
+            com.example.myremote.core.FirebaseRemoteManager.registerHostDevice(this, "Online", roomCode)
+            com.example.myremote.core.FirebaseRemoteManager.listenForConnectionRequests(this) { _, _ -> }
+        } catch (_: Exception) {}
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}

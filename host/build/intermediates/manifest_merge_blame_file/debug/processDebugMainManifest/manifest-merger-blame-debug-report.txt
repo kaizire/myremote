@@ -35,398 +35,428 @@
 18    <uses-permission android:name="android.permission.WAKE_LOCK" />
 18-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:12:5-68
 18-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:12:22-65
-19    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
-19-->[com.google.android.recaptcha:recaptcha:18.6.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\16c111cae8cdc83eeadcd3c4cd2b1d8a\transformed\recaptcha-18.6.1\AndroidManifest.xml:9:5-98
-19-->[com.google.android.recaptcha:recaptcha:18.6.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\16c111cae8cdc83eeadcd3c4cd2b1d8a\transformed\recaptcha-18.6.1\AndroidManifest.xml:9:22-95
-20
-21    <permission
-21-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:22:5-24:47
-22        android:name="com.example.myremote.host.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-22-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:23:9-81
-23        android:protectionLevel="signature" />
-23-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:24:9-44
-24
-25    <uses-permission android:name="com.example.myremote.host.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-25-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:26:5-97
-25-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:26:22-94
+19    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+19-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:13:5-81
+19-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:13:22-78
+20    <uses-permission android:name="android.permission.QUICKBOOT_POWERON" />
+20-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:14:5-76
+20-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:14:22-73
+21    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+21-->[com.google.android.recaptcha:recaptcha:18.6.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\16c111cae8cdc83eeadcd3c4cd2b1d8a\transformed\recaptcha-18.6.1\AndroidManifest.xml:9:5-98
+21-->[com.google.android.recaptcha:recaptcha:18.6.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\16c111cae8cdc83eeadcd3c4cd2b1d8a\transformed\recaptcha-18.6.1\AndroidManifest.xml:9:22-95
+22
+23    <permission
+23-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:22:5-24:47
+24        android:name="com.example.myremote.host.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+24-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:23:9-81
+25        android:protectionLevel="signature" />
+25-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:24:9-44
 26
-27    <application
-27-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:14:5-70:19
-28        android:allowBackup="true"
-28-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:15:9-35
-29        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-29-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:28:18-86
-30        android:dataExtractionRules="@xml/data_extraction_rules"
-30-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:16:9-65
-31        android:debuggable="true"
-32        android:extractNativeLibs="false"
-32-->INJECTED
-33        android:fullBackupContent="@xml/backup_rules"
-33-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:17:9-54
-34        android:icon="@mipmap/ic_launcher"
-34-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:18:9-43
-35        android:label="@string/app_name"
-35-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:19:9-41
-36        android:roundIcon="@mipmap/ic_launcher_round"
-36-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:20:9-54
-37        android:supportsRtl="true"
-37-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:21:9-35
-38        android:theme="@style/Theme.MyRemote" >
-38-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:22:9-46
-39        <activity
-39-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:25:9-32:20
-40            android:name="com.example.myremote.host.HostActivity"
-40-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:26:13-41
-41            android:exported="true" >
-41-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:27:13-36
-42            <intent-filter>
-42-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:28:13-31:29
-43                <action android:name="android.intent.action.MAIN" />
-43-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:29:17-69
-43-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:29:25-66
-44
-45                <category android:name="android.intent.category.LAUNCHER" />
-45-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:30:17-77
-45-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:30:27-74
-46            </intent-filter>
-47        </activity>
-48        <activity
-48-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:34:9-37:75
-49            android:name="com.example.myremote.host.WakeActivity"
-49-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:35:13-41
-50            android:exported="false"
-50-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:36:13-37
-51            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-51-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:37:13-72
-52
-53        <service
-53-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:39:9-42:63
-54            android:name="com.example.myremote.host.RemoteScreenService"
-54-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:40:13-48
-55            android:exported="false"
-55-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:41:13-37
-56            android:foregroundServiceType="mediaProjection" />
-56-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:42:13-60
-57        <service
-57-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:44:9-56:19
-58            android:name="com.example.myremote.host.RemoteAccessibilityService"
-58-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:45:13-55
-59            android:description="@string/accessibility_service_description"
-59-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:46:13-76
-60            android:exported="true"
-60-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:49:13-36
-61            android:label="@string/accessibility_service_label"
-61-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:47:13-64
-62            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
-62-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:48:13-79
-63            <intent-filter>
-63-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:50:13-52:29
-64                <action android:name="android.accessibilityservice.AccessibilityService" />
-64-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:51:17-92
-64-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:51:25-89
-65            </intent-filter>
-66
-67            <meta-data
-67-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:53:13-55:72
-68                android:name="android.accessibilityservice"
-68-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:54:17-60
-69                android:resource="@xml/accessibility_service_config" />
-69-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:55:17-69
-70        </service>
-71
-72        <receiver
-72-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:58:9-68:20
-73            android:name="com.example.myremote.host.RemoteDeviceAdminReceiver"
-73-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:59:13-54
-74            android:exported="true"
-74-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:61:13-36
-75            android:permission="android.permission.BIND_DEVICE_ADMIN" >
-75-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:60:13-70
-76            <meta-data
-76-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:62:13-64:62
-77                android:name="android.app.device_admin"
-77-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:63:17-56
-78                android:resource="@xml/device_admin_rules" />
-78-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:64:17-59
-79
-80            <intent-filter>
-80-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:65:13-67:29
-81                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-81-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:66:17-82
-81-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:66:25-79
-82            </intent-filter>
-83        </receiver>
-84
-85        <activity
-85-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:29:9-46:20
-86            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
-86-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:30:13-80
-87            android:excludeFromRecents="true"
-87-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:31:13-46
-88            android:exported="true"
-88-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:32:13-36
-89            android:launchMode="singleTask"
-89-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:33:13-44
-90            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-90-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:34:13-72
-91            <intent-filter>
-91-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:35:13-45:29
-92                <action android:name="android.intent.action.VIEW" />
-92-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:36:17-69
-92-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:36:25-66
-93
-94                <category android:name="android.intent.category.DEFAULT" />
-94-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:38:17-76
-94-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:38:27-73
-95                <category android:name="android.intent.category.BROWSABLE" />
-95-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:39:17-78
-95-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:39:27-75
-96
-97                <data
-97-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:41:17-44:51
-98                    android:host="firebase.auth"
-98-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:42:21-49
-99                    android:path="/"
-99-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:43:21-37
-100                    android:scheme="genericidp" />
-100-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:44:21-48
-101            </intent-filter>
-102        </activity>
-103        <activity
-103-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:47:9-64:20
-104            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
-104-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:48:13-79
-105            android:excludeFromRecents="true"
-105-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:49:13-46
-106            android:exported="true"
-106-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:50:13-36
-107            android:launchMode="singleTask"
-107-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:51:13-44
-108            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-108-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:52:13-72
-109            <intent-filter>
-109-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:53:13-63:29
-110                <action android:name="android.intent.action.VIEW" />
-110-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:36:17-69
-110-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:36:25-66
-111
-112                <category android:name="android.intent.category.DEFAULT" />
-112-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:38:17-76
-112-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:38:27-73
-113                <category android:name="android.intent.category.BROWSABLE" />
-113-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:39:17-78
-113-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:39:27-75
-114
-115                <data
-115-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:41:17-44:51
-116                    android:host="firebase.auth"
-116-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:42:21-49
-117                    android:path="/"
-117-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:43:21-37
-118                    android:scheme="recaptcha" />
-118-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:44:21-48
-119            </intent-filter>
-120        </activity>
-121
-122        <service
-122-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:66:9-72:19
-123            android:name="com.google.firebase.components.ComponentDiscoveryService"
-123-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:67:13-84
-124            android:directBootAware="true"
-124-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:32:13-43
-125            android:exported="false" >
-125-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:68:13-37
-126            <meta-data
-126-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:69:13-71:85
-127                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
-127-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:70:17-109
-128                android:value="com.google.firebase.components.ComponentRegistrar" />
-128-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:71:17-82
-129            <meta-data
-129-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:17:13-19:85
-130                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
-130-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:18:17-122
-131                android:value="com.google.firebase.components.ComponentRegistrar" />
-131-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:19:17-82
-132            <meta-data
-132-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:20:13-22:85
-133                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
-133-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:21:17-111
-134                android:value="com.google.firebase.components.ComponentRegistrar" />
-134-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:22:17-82
-135            <meta-data
-135-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\74ef7fa1d78c1762f06443a988518184\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:12:13-14:85
-136                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
-136-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\74ef7fa1d78c1762f06443a988518184\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:13:17-116
-137                android:value="com.google.firebase.components.ComponentRegistrar" />
-137-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\74ef7fa1d78c1762f06443a988518184\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:14:17-82
-138            <meta-data
-138-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:35:13-37:85
-139                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
-139-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:36:17-109
-140                android:value="com.google.firebase.components.ComponentRegistrar" />
-140-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:37:17-82
-141        </service>
-142        <service
-142-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:24:9-32:19
-143            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
-143-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:25:13-94
-144            android:enabled="true"
-144-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:26:13-35
-145            android:exported="false" >
-145-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:27:13-37
-146            <meta-data
-146-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:29:13-31:104
-147                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
-147-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:30:17-76
-148                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
-148-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:31:17-101
-149        </service>
-150
-151        <activity
-151-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:34:9-41:20
-152            android:name="androidx.credentials.playservices.HiddenActivity"
-152-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:35:13-76
-153            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-153-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:36:13-87
-154            android:enabled="true"
-154-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:37:13-35
-155            android:exported="false"
-155-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:38:13-37
-156            android:fitsSystemWindows="true"
-156-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:39:13-45
-157            android:theme="@style/Theme.Hidden" >
-157-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:40:13-48
-158        </activity>
-159        <activity
-159-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:23:9-27:75
-160            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
-160-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:24:13-93
-161            android:excludeFromRecents="true"
-161-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:25:13-46
-162            android:exported="false"
-162-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:26:13-37
-163            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-163-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:27:13-72
-164        <!--
-165            Service handling Google Sign-In user revocation. For apps that do not integrate with
-166            Google Sign-In, this service will never be started.
-167        -->
-168        <service
-168-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:33:9-37:51
-169            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
-169-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:34:13-89
-170            android:exported="true"
-170-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:35:13-36
-171            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
-171-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:36:13-107
-172            android:visibleToInstantApps="true" />
-172-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:37:13-48
-173
-174        <provider
-174-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:23:9-28:39
-175            android:name="com.google.firebase.provider.FirebaseInitProvider"
-175-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:24:13-77
-176            android:authorities="com.example.myremote.host.firebaseinitprovider"
-176-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:25:13-72
-177            android:directBootAware="true"
-177-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:26:13-43
-178            android:exported="false"
-178-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:27:13-37
-179            android:initOrder="100" />
-179-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:28:13-36
-180
-181        <activity
-181-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\9d5fe338f09f348d5a6714d13a0ce1a8\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
-182            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-182-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\9d5fe338f09f348d5a6714d13a0ce1a8\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:19-85
-183            android:exported="false"
-183-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\9d5fe338f09f348d5a6714d13a0ce1a8\transformed\play-services-base-18.1.0\AndroidManifest.xml:22:19-43
-184            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-184-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\9d5fe338f09f348d5a6714d13a0ce1a8\transformed\play-services-base-18.1.0\AndroidManifest.xml:21:19-78
-185
-186        <provider
-186-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-187            android:name="androidx.startup.InitializationProvider"
-187-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
-188            android:authorities="com.example.myremote.host.androidx-startup"
-188-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
-189            android:exported="false" >
-189-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
-190            <meta-data
-190-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-191                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-191-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
-192                android:value="androidx.startup" />
-192-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
-193            <meta-data
-193-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fea0362d362230e63b1f3a8989564155\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:29:13-31:52
-194                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-194-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fea0362d362230e63b1f3a8989564155\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:30:17-78
-195                android:value="androidx.startup" />
-195-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fea0362d362230e63b1f3a8989564155\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:31:17-49
-196            <meta-data
-196-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-197                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-197-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-198                android:value="androidx.startup" />
-198-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-199        </provider>
-200
-201        <meta-data
-201-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\19c0e4b2b5ae33d8c333fe8754b70519\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
-202            android:name="com.google.android.gms.version"
-202-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\19c0e4b2b5ae33d8c333fe8754b70519\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
-203            android:value="@integer/google_play_services_version" />
-203-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\19c0e4b2b5ae33d8c333fe8754b70519\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
-204
-205        <receiver
-205-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
-206            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-206-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
-207            android:directBootAware="false"
-207-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
-208            android:enabled="true"
-208-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
-209            android:exported="true"
-209-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
-210            android:permission="android.permission.DUMP" >
-210-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
-211            <intent-filter>
-211-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
-212                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-212-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
-212-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
-213            </intent-filter>
-214            <intent-filter>
-214-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
-215                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-215-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
-215-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
-216            </intent-filter>
-217            <intent-filter>
-217-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
-218                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-218-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
-218-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
-219            </intent-filter>
-220            <intent-filter>
-220-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
-221                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-221-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
-221-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
-222            </intent-filter>
-223        </receiver> <!-- The activities will be merged into the manifest of the hosting app. -->
-224        <activity
-224-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:14:9-18:65
-225            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
-225-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:15:13-93
-226            android:exported="false"
-226-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:16:13-37
-227            android:stateNotNeeded="true"
-227-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:17:13-42
-228            android:theme="@style/Theme.PlayCore.Transparent" />
-228-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:18:13-62
-229    </application>
-230
-231</manifest>
+27    <uses-permission android:name="com.example.myremote.host.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+27-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:26:5-97
+27-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:26:22-94
+28
+29    <application
+29-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:16:5-84:19
+30        android:allowBackup="true"
+30-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:17:9-35
+31        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+31-->[androidx.core:core:1.19.1] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\adbd842587834d3c9fa45a96aa8dee4d\transformed\core-1.19.1\AndroidManifest.xml:28:18-86
+32        android:dataExtractionRules="@xml/data_extraction_rules"
+32-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:18:9-65
+33        android:debuggable="true"
+34        android:extractNativeLibs="false"
+34-->INJECTED
+35        android:fullBackupContent="@xml/backup_rules"
+35-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:19:9-54
+36        android:icon="@mipmap/ic_launcher"
+36-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:20:9-43
+37        android:label="@string/app_name"
+37-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:21:9-41
+38        android:roundIcon="@mipmap/ic_launcher_round"
+38-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:22:9-54
+39        android:supportsRtl="true"
+39-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:23:9-35
+40        android:theme="@style/Theme.MyRemote" >
+40-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:24:9-46
+41        <activity
+41-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:27:9-34:20
+42            android:name="com.example.myremote.host.HostActivity"
+42-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:28:13-41
+43            android:exported="true" >
+43-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:29:13-36
+44            <intent-filter>
+44-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:30:13-33:29
+45                <action android:name="android.intent.action.MAIN" />
+45-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:31:17-69
+45-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:31:25-66
+46
+47                <category android:name="android.intent.category.LAUNCHER" />
+47-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:32:17-77
+47-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:32:27-74
+48            </intent-filter>
+49        </activity>
+50        <activity
+50-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:36:9-39:75
+51            android:name="com.example.myremote.host.WakeActivity"
+51-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:37:13-41
+52            android:exported="false"
+52-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:38:13-37
+53            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+53-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:39:13-72
+54
+55        <service
+55-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:41:9-44:63
+56            android:name="com.example.myremote.host.RemoteScreenService"
+56-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:42:13-48
+57            android:exported="false"
+57-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:43:13-37
+58            android:foregroundServiceType="mediaProjection" />
+58-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:44:13-60
+59        <service
+59-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:46:9-58:19
+60            android:name="com.example.myremote.host.RemoteAccessibilityService"
+60-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:47:13-55
+61            android:description="@string/accessibility_service_description"
+61-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:48:13-76
+62            android:exported="true"
+62-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:51:13-36
+63            android:label="@string/accessibility_service_label"
+63-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:49:13-64
+64            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+64-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:50:13-79
+65            <intent-filter>
+65-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:52:13-54:29
+66                <action android:name="android.accessibilityservice.AccessibilityService" />
+66-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:53:17-92
+66-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:53:25-89
+67            </intent-filter>
+68
+69            <meta-data
+69-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:55:13-57:72
+70                android:name="android.accessibilityservice"
+70-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:56:17-60
+71                android:resource="@xml/accessibility_service_config" />
+71-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:57:17-69
+72        </service>
+73
+74        <receiver
+74-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:60:9-70:20
+75            android:name="com.example.myremote.host.RemoteDeviceAdminReceiver"
+75-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:61:13-54
+76            android:exported="true"
+76-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:63:13-36
+77            android:permission="android.permission.BIND_DEVICE_ADMIN" >
+77-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:62:13-70
+78            <meta-data
+78-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:64:13-66:62
+79                android:name="android.app.device_admin"
+79-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:65:17-56
+80                android:resource="@xml/device_admin_rules" />
+80-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:66:17-59
+81
+82            <intent-filter>
+82-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:67:13-69:29
+83                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+83-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:68:17-82
+83-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:68:25-79
+84            </intent-filter>
+85        </receiver>
+86        <receiver
+86-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:72:9-82:20
+87            android:name="com.example.myremote.host.BootReceiver"
+87-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:73:13-41
+88            android:enabled="true"
+88-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:74:13-35
+89            android:exported="true" >
+89-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:75:13-36
+90            <intent-filter>
+90-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:76:13-81:29
+91                <action android:name="android.intent.action.BOOT_COMPLETED" />
+91-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:77:17-79
+91-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:77:25-76
+92                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+92-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:78:17-86
+92-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:78:25-83
+93                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+93-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:79:17-82
+93-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:79:25-79
+94                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+94-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:80:17-84
+94-->C:\Users\Edu Gajeto\AndroidStudioProjects\myremote\host\src\main\AndroidManifest.xml:80:25-81
+95            </intent-filter>
+96        </receiver>
+97
+98        <activity
+98-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:29:9-46:20
+99            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
+99-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:30:13-80
+100            android:excludeFromRecents="true"
+100-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:31:13-46
+101            android:exported="true"
+101-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:32:13-36
+102            android:launchMode="singleTask"
+102-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:33:13-44
+103            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+103-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:34:13-72
+104            <intent-filter>
+104-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:35:13-45:29
+105                <action android:name="android.intent.action.VIEW" />
+105-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:36:17-69
+105-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:36:25-66
+106
+107                <category android:name="android.intent.category.DEFAULT" />
+107-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:38:17-76
+107-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:38:27-73
+108                <category android:name="android.intent.category.BROWSABLE" />
+108-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:39:17-78
+108-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:39:27-75
+109
+110                <data
+110-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:41:17-44:51
+111                    android:host="firebase.auth"
+111-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:42:21-49
+112                    android:path="/"
+112-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:43:21-37
+113                    android:scheme="genericidp" />
+113-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:44:21-48
+114            </intent-filter>
+115        </activity>
+116        <activity
+116-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:47:9-64:20
+117            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
+117-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:48:13-79
+118            android:excludeFromRecents="true"
+118-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:49:13-46
+119            android:exported="true"
+119-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:50:13-36
+120            android:launchMode="singleTask"
+120-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:51:13-44
+121            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+121-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:52:13-72
+122            <intent-filter>
+122-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:53:13-63:29
+123                <action android:name="android.intent.action.VIEW" />
+123-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:36:17-69
+123-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:36:25-66
+124
+125                <category android:name="android.intent.category.DEFAULT" />
+125-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:38:17-76
+125-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:38:27-73
+126                <category android:name="android.intent.category.BROWSABLE" />
+126-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:39:17-78
+126-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:39:27-75
+127
+128                <data
+128-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:41:17-44:51
+129                    android:host="firebase.auth"
+129-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:42:21-49
+130                    android:path="/"
+130-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:43:21-37
+131                    android:scheme="recaptcha" />
+131-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:44:21-48
+132            </intent-filter>
+133        </activity>
+134
+135        <service
+135-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:66:9-72:19
+136            android:name="com.google.firebase.components.ComponentDiscoveryService"
+136-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:67:13-84
+137            android:directBootAware="true"
+137-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:32:13-43
+138            android:exported="false" >
+138-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:68:13-37
+139            <meta-data
+139-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:69:13-71:85
+140                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
+140-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:70:17-109
+141                android:value="com.google.firebase.components.ComponentRegistrar" />
+141-->[com.google.firebase:firebase-auth:23.2.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\1187d4b508991cae5797ccc6fdd0f71e\transformed\firebase-auth-23.2.0\AndroidManifest.xml:71:17-82
+142            <meta-data
+142-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:17:13-19:85
+143                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
+143-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:18:17-122
+144                android:value="com.google.firebase.components.ComponentRegistrar" />
+144-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:19:17-82
+145            <meta-data
+145-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:20:13-22:85
+146                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
+146-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:21:17-111
+147                android:value="com.google.firebase.components.ComponentRegistrar" />
+147-->[com.google.firebase:firebase-firestore:25.1.2] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\7069e440d95f60864d5c6f4b4a52802e\transformed\firebase-firestore-25.1.2\AndroidManifest.xml:22:17-82
+148            <meta-data
+148-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\74ef7fa1d78c1762f06443a988518184\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:12:13-14:85
+149                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+149-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\74ef7fa1d78c1762f06443a988518184\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:13:17-116
+150                android:value="com.google.firebase.components.ComponentRegistrar" />
+150-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\74ef7fa1d78c1762f06443a988518184\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:14:17-82
+151            <meta-data
+151-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:35:13-37:85
+152                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+152-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:36:17-109
+153                android:value="com.google.firebase.components.ComponentRegistrar" />
+153-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:37:17-82
+154        </service>
+155        <service
+155-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:24:9-32:19
+156            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
+156-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:25:13-94
+157            android:enabled="true"
+157-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:26:13-35
+158            android:exported="false" >
+158-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:27:13-37
+159            <meta-data
+159-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:29:13-31:104
+160                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
+160-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:30:17-76
+161                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
+161-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:31:17-101
+162        </service>
+163
+164        <activity
+164-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:34:9-41:20
+165            android:name="androidx.credentials.playservices.HiddenActivity"
+165-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:35:13-76
+166            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+166-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:36:13-87
+167            android:enabled="true"
+167-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:37:13-35
+168            android:exported="false"
+168-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:38:13-37
+169            android:fitsSystemWindows="true"
+169-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:39:13-45
+170            android:theme="@style/Theme.Hidden" >
+170-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\0e5a2927cb9664b5317faea8db96edef\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:40:13-48
+171        </activity>
+172        <activity
+172-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:23:9-27:75
+173            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+173-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:24:13-93
+174            android:excludeFromRecents="true"
+174-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:25:13-46
+175            android:exported="false"
+175-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:26:13-37
+176            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+176-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:27:13-72
+177        <!--
+178            Service handling Google Sign-In user revocation. For apps that do not integrate with
+179            Google Sign-In, this service will never be started.
+180        -->
+181        <service
+181-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:33:9-37:51
+182            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+182-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:34:13-89
+183            android:exported="true"
+183-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:35:13-36
+184            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+184-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:36:13-107
+185            android:visibleToInstantApps="true" />
+185-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fa754d14860ba3d852cab91176010cde\transformed\play-services-auth-20.7.0\AndroidManifest.xml:37:13-48
+186
+187        <provider
+187-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:23:9-28:39
+188            android:name="com.google.firebase.provider.FirebaseInitProvider"
+188-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:24:13-77
+189            android:authorities="com.example.myremote.host.firebaseinitprovider"
+189-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:25:13-72
+190            android:directBootAware="true"
+190-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:26:13-43
+191            android:exported="false"
+191-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:27:13-37
+192            android:initOrder="100" />
+192-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\4c2016f5b8d16f6c60f16fcba8cbccb8\transformed\firebase-common-21.0.0\AndroidManifest.xml:28:13-36
+193
+194        <activity
+194-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\9d5fe338f09f348d5a6714d13a0ce1a8\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
+195            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+195-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\9d5fe338f09f348d5a6714d13a0ce1a8\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:19-85
+196            android:exported="false"
+196-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\9d5fe338f09f348d5a6714d13a0ce1a8\transformed\play-services-base-18.1.0\AndroidManifest.xml:22:19-43
+197            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+197-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\9d5fe338f09f348d5a6714d13a0ce1a8\transformed\play-services-base-18.1.0\AndroidManifest.xml:21:19-78
+198
+199        <provider
+199-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+200            android:name="androidx.startup.InitializationProvider"
+200-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+201            android:authorities="com.example.myremote.host.androidx-startup"
+201-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+202            android:exported="false" >
+202-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+203            <meta-data
+203-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+204                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+204-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+205                android:value="androidx.startup" />
+205-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\93faa2da4c2d168d7a31e01fbc7bce84\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+206            <meta-data
+206-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fea0362d362230e63b1f3a8989564155\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:29:13-31:52
+207                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+207-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fea0362d362230e63b1f3a8989564155\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:30:17-78
+208                android:value="androidx.startup" />
+208-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\fea0362d362230e63b1f3a8989564155\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:31:17-49
+209            <meta-data
+209-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+210                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+210-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+211                android:value="androidx.startup" />
+211-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+212        </provider>
+213
+214        <meta-data
+214-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\19c0e4b2b5ae33d8c333fe8754b70519\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+215            android:name="com.google.android.gms.version"
+215-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\19c0e4b2b5ae33d8c333fe8754b70519\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+216            android:value="@integer/google_play_services_version" />
+216-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\19c0e4b2b5ae33d8c333fe8754b70519\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+217
+218        <receiver
+218-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+219            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+219-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+220            android:directBootAware="false"
+220-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+221            android:enabled="true"
+221-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+222            android:exported="true"
+222-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+223            android:permission="android.permission.DUMP" >
+223-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+224            <intent-filter>
+224-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+225                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+225-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+225-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+226            </intent-filter>
+227            <intent-filter>
+227-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+228                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+228-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+228-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+229            </intent-filter>
+230            <intent-filter>
+230-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+231                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+231-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+231-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+232            </intent-filter>
+233            <intent-filter>
+233-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+234                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+234-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+234-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\ece4f61b7a6f4ffaade779b21097ddfb\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+235            </intent-filter>
+236        </receiver> <!-- The activities will be merged into the manifest of the hosting app. -->
+237        <activity
+237-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:14:9-18:65
+238            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+238-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:15:13-93
+239            android:exported="false"
+239-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:16:13-37
+240            android:stateNotNeeded="true"
+240-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:17:13-42
+241            android:theme="@style/Theme.PlayCore.Transparent" />
+241-->[com.google.android.play:core-common:2.0.3] C:\Users\Edu Gajeto\.gradle\caches\9.9.3\transforms\d24dd1a5c3fee547960e5de7179ab704\transformed\core-common-2.0.3\AndroidManifest.xml:18:13-62
+242    </application>
+243
+244</manifest>
