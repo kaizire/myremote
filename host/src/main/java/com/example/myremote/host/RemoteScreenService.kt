@@ -122,7 +122,8 @@ class RemoteScreenService : Service() {
                 override fun onLocationChanged(location: android.location.Location) {
                     val roomCode = FirebaseRemoteManager.currentRoomCode
                     if (roomCode.isNotEmpty()) {
-                        FirebaseRemoteManager.publishLocation(roomCode, location.latitude, location.longitude)
+                        val speedKmh = location.speed * 3.6f
+                        FirebaseRemoteManager.publishLocation(roomCode, location.latitude, location.longitude, speedKmh, location.bearing)
                     }
                 }
                 override fun onProviderEnabled(provider: String) {}
@@ -138,7 +139,8 @@ class RemoteScreenService : Service() {
                 if (lastKnown != null) {
                     val roomCode = FirebaseRemoteManager.currentRoomCode
                     if (roomCode.isNotEmpty()) {
-                        FirebaseRemoteManager.publishLocation(roomCode, lastKnown.latitude, lastKnown.longitude)
+                        val speedKmh = lastKnown.speed * 3.6f
+                        FirebaseRemoteManager.publishLocation(roomCode, lastKnown.latitude, lastKnown.longitude, speedKmh, lastKnown.bearing)
                     }
                 }
             }

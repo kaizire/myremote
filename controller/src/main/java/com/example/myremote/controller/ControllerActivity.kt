@@ -607,10 +607,11 @@ class ControllerActivity : AppCompatActivity() {
                             }
                         }
                     }
-                }, { lat, lng ->
+                }, { lat, lng, speed, bearing ->
                     handler.post {
-                        tvLocationCoordinates.text = "Lat: $lat, Lng: $lng"
-                        webViewMap.evaluateJavascript("updateLocation($lat, $lng);", null)
+                        val dir = getCompassDirection(bearing)
+                        tvLocationCoordinates.text = "Lat: ${String.format("%.4f", lat)}, Lng: ${String.format("%.4f", lng)} • ${String.format("%.1f", speed)} km/h ($dir)"
+                        webViewMap.evaluateJavascript("updateLocation($lat, $lng, $speed, '$dir');", null)
                     }
                 })
             } else {
@@ -748,7 +749,7 @@ class ControllerActivity : AppCompatActivity() {
                         fullImageView.setImageDrawable(drawable)
                     }
                 }
-            }, { _, _ -> }, {}, { _, _ -> })
+            }, { _, _ -> }, {}, { _, _, _, _ -> })
 
             dialog.setOnDismissListener {
                 // Re-connect normal controller stream
@@ -940,5 +941,11 @@ class ControllerActivity : AppCompatActivity() {
             }
             .setNegativeButton("Close", null)
             .show()
+    }
+
+    private fun getCompassDirection(bearing: Float): String {
+        val directions = arrayOf("N", "NE", "E", "SE", "S", "SW", "W", "NW", "N")
+        val index = ((bearing + 22.5) / 45).toInt() % 8
+        return directions[index]
     }
 }

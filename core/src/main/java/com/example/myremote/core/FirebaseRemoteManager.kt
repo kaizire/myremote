@@ -499,7 +499,7 @@ object FirebaseRemoteManager {
         }
     }
 
-    fun publishLocation(roomCode: String, lat: Double, lng: Double) {
+    fun publishLocation(roomCode: String, lat: Double, lng: Double, speed: Float = 0f, bearing: Float = 0f) {
         val db = firestore ?: return
         if (roomCode.isEmpty()) return
         db.collection(COLLECTION_ROOMS).document(roomCode)
@@ -507,6 +507,8 @@ object FirebaseRemoteManager {
                 mapOf(
                     "latitude" to lat,
                     "longitude" to lng,
+                    "speed" to speed,
+                    "bearing" to bearing,
                     "locationTime" to System.currentTimeMillis()
                 ),
                 SetOptions.merge()
@@ -518,7 +520,7 @@ object FirebaseRemoteManager {
         onFrameReceived: (Bitmap) -> Unit,
         onStatusChanged: (Boolean, String) -> Unit,
         onHostIps: (List<String>) -> Unit = {},
-        onLocationReceived: (Double, Double) -> Unit = { _, _ -> }
+        onLocationReceived: (Double, Double, Float, Float) -> Unit = { _, _, _, _ -> }
     ) {
         val db = firestore ?: run {
             onStatusChanged(false, "Firebase not initialized. Check google-services.json.")
@@ -542,8 +544,10 @@ object FirebaseRemoteManager {
 
             val lat = snapshot.getDouble("latitude")
             val lng = snapshot.getDouble("longitude")
+            val speed = (snapshot.getDouble("speed") ?: 0.0).toFloat()
+            val bearing = (snapshot.getDouble("bearing") ?: 0.0).toFloat()
             if (lat != null && lng != null) {
-                onLocationReceived(lat, lng)
+                onLocationReceived(lat, lng, speed, bearing)
             }
 
             val listed = (snapshot.get("ipAddresses") as? List<*>)?.mapNotNull { it as? String }.orEmpty()
