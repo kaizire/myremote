@@ -502,9 +502,10 @@ class RemoteScreenService : Service() {
             val channel = NotificationChannel(
                 CHANNEL_ID,
                 "Remote Screen Service",
-                NotificationManager.IMPORTANCE_LOW
+                NotificationManager.IMPORTANCE_MIN
             ).apply {
                 description = "Running Remote Control Screen Server"
+                setShowBadge(false)
             }
             val manager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(channel)
@@ -527,9 +528,10 @@ class RemoteScreenService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("My Remote Host Running")
-            .setContentText("Screen sharing and remote control server is active")
+            .setContentTitle("My Remote Host Active")
+            .setContentText("Remote control background server")
             .setSmallIcon(android.R.drawable.ic_menu_camera)
+            .setPriority(NotificationCompat.PRIORITY_MIN)
             .setContentIntent(mainPendingIntent)
             .addAction(android.R.drawable.ic_delete, "Stop Server", stopPendingIntent)
             .setOngoing(true)
