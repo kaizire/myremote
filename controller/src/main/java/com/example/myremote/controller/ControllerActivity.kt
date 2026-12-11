@@ -446,7 +446,7 @@ class ControllerActivity : AppCompatActivity() {
             </body>
             </html>
         """.trimIndent()
-        webViewMap.loadDataWithBaseURL("https://example.com", mapHtml, "text/html", "utf-8", null)
+        webViewMap.loadDataWithBaseURL("https://myremote.com", mapHtml, "text/html", "utf-8", null)
     }
 
     private fun setupDevicesListeners() {
