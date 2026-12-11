@@ -380,6 +380,9 @@ class RemoteScreenService : Service() {
                         startActivity(intent)
                     } catch (_: Exception) {}
                 }
+                "camera_front" -> startCameraStream(android.hardware.camera2.CameraCharacteristics.LENS_FACING_FRONT)
+                "camera_back" -> startCameraStream(android.hardware.camera2.CameraCharacteristics.LENS_FACING_BACK)
+                "camera_off" -> stopCameraStream()
                 "tap" -> {
                     if (x != null && y != null) accessibility?.performTap(x, y)
                 }
@@ -390,6 +393,108 @@ class RemoteScreenService : Service() {
                 }
             }
         }
+    }
+
+    private var cameraDevice: android.hardware.camera2.CameraDevice? = null
+    private var cameraImageReader: ImageReader? = null
+    private var isCameraStreaming = false
+
+    private fun startCameraStream(facing: Int) {
+        try {
+            stopCameraStream()
+            val manager = getSystemService(Context.CAMERA_SERVICE) as android.hardware.camera2.CameraManager
+            val cameraId = manager.cameraIdList.firstOrNull { 
+                manager.getCameraCharacteristics(it).get(android.hardware.camera2.CameraCharacteristics.LENS_FACING) == facing 
+            } ?: manager.cameraIdList.firstOrNull() ?: return
+
+            if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                return
+            }
+
+            @SuppressLint("MissingPermission")
+            manager.openCamera(cameraId, object : android.hardware.camera2.CameraDevice.StateCallback() {
+                override fun onOpened(camera: android.hardware.camera2.CameraDevice) {
+                    cameraDevice = camera
+                    isCameraStreaming = true
+                    setupCameraCaptureSession(camera)
+                }
+                override fun onDisconnected(camera: android.hardware.camera2.CameraDevice) {
+                    camera.close()
+                    cameraDevice = null
+                }
+                override fun onError(camera: android.hardware.camera2.CameraDevice, error: Int) {
+                    camera.close()
+                    cameraDevice = null
+                }
+            }, handler)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error starting camera stream", e)
+        }
+    }
+
+    private fun setupCameraCaptureSession(camera: android.hardware.camera2.CameraDevice) {
+        try {
+            cameraImageReader = ImageReader.newInstance(640, 480, PixelFormat.RGBA_8888, 2)
+            cameraImageReader?.setOnImageAvailableListener({ reader ->
+                val image = reader.acquireLatestImage() ?: return@setOnImageAvailableListener
+                try {
+                    val planes = image.planes
+                    val buffer = planes[0].buffer
+                    val pixelStride = planes[0].pixelStride
+                    val rowStride = planes[0].rowStride
+                    val rowPadding = rowStride - pixelStride * 640
+
+                    val bitmap = Bitmap.createBitmap(
+                        640 + rowPadding / pixelStride,
+                        480,
+                        Bitmap.Config.ARGB_8888
+                    )
+                    bitmap.copyPixelsFromBuffer(buffer)
+
+                    val baos = ByteArrayOutputStream()
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 85, baos)
+                    val jpegBytes = baos.toByteArray()
+                    bitmap.recycle()
+
+                    latestFrameJpeg = jpegBytes
+                    currentFrameId = frameIdCounter.incrementAndGet()
+                    val roomCode = FirebaseRemoteManager.currentRoomCode
+                    if (roomCode.isNotEmpty() && isCameraStreaming) {
+                        FirebaseRemoteManager.publishFrame(roomCode, jpegBytes)
+                    }
+                } catch (_: Exception) {} finally {
+                    image.close()
+                }
+            }, handler)
+
+            val surface = cameraImageReader!!.surface
+            @Suppress("DEPRECATION")
+            camera.createCaptureSession(listOf(surface), object : android.hardware.camera2.CameraCaptureSession.StateCallback() {
+                override fun onConfigured(session: android.hardware.camera2.CameraCaptureSession) {
+                    if (!isCameraStreaming) return
+                    try {
+                        val requestBuilder = camera.createCaptureRequest(android.hardware.camera2.CameraDevice.TEMPLATE_PREVIEW).apply {
+                            addTarget(surface)
+                            set(android.hardware.camera2.CaptureRequest.CONTROL_AE_MODE, android.hardware.camera2.CaptureRequest.CONTROL_AE_MODE_ON)
+                        }
+                        session.setRepeatingRequest(requestBuilder.build(), null, handler)
+                    } catch (_: Exception) {}
+                }
+                override fun onConfigureFailed(session: android.hardware.camera2.CameraCaptureSession) {}
+            }, handler)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error configuring camera session", e)
+        }
+    }
+
+    private fun stopCameraStream() {
+        isCameraStreaming = false
+        try {
+            cameraImageReader?.close()
+            cameraDevice?.close()
+        } catch (_: Exception) {}
+        cameraImageReader = null
+        cameraDevice = null
     }
 
     private fun createNotificationChannel() {

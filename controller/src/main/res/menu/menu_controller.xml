@@ -22,6 +22,18 @@
         android:title="🚨 Ring Lost Phone"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_camera_front"
+        android:title="📷 Front Camera Stream"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_camera_back"
+        android:title="📷 Back Camera Stream"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_camera_off"
+        android:title="📷 Stop Camera Stream"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_flashlight_on"
         android:title="🔦 Torch On"
         app:showAsAction="never" />

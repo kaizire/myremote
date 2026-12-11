@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hikari — Anime catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@380;500;650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="#discover" data-nav="discover">
+      <span class="mark" aria-hidden="true"></span>
+      <span>Hikari</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <button type="button" class="nav-btn is-active" data-nav="discover">Discover</button>
+      <button type="button" class="nav-btn" data-nav="season">Season</button>
+      <button type="button" class="nav-btn" data-nav="top">Top</button>
+      <button type="button" class="nav-btn" data-nav="uploads">Uploads</button>
+      <button type="button" class="nav-btn" data-nav="compiler">Compiler</button>
+      <button type="button" class="nav-btn" data-nav="list">My list <span id="list-count">0</span></button>
+    </nav>
+    <button type="button" class="upload-btn" id="open-upload">Upload</button>
+    <form class="search" id="search-form" role="search">
+      <label class="sr-only" for="q">Search anime</label>
+      <input id="q" type="search" placeholder="Search titles" autocomplete="off" enterkeyhint="search">
+    </form>
+  </header>
+
+  <main id="app">
+    <section class="hero" id="hero" aria-busy="true">
+      <div class="hero-copy">
+        <p class="kicker">Loading the season…</p>
+        <h1>Hikari</h1>
+        <p class="lede">A quiet catalog of series, films, and what is airing right now.</p>
+      </div>
+    </section>
+    <section class="genres" id="genres" aria-label="Genres"></section>
+    <div id="rails"></div>
+  </main>
+
+  <dialog id="detail" class="detail">
+    <div class="detail-scroll" id="detail-body"></div>
+  </dialog>
+
+  <dialog id="upload" class="detail">
+    <form id="upload-form" class="detail-scroll upload-form">
+      <div class="close-row"><button type="button" id="close-upload">Close</button></div>
+      <h2>Upload a clip</h2>
+      <p class="jp">The video stays in this browser. The compiler plays your clips in order.</p>
+      <div class="drop-pair">
+        <label class="drop">
+          <input id="poster" name="poster" type="file" accept="image/*">
+          <img id="poster-preview" alt="" hidden>
+          <span id="drop-label">Poster, optional</span>
+        </label>
+        <label class="drop drop-video">
+          <input id="video" name="video" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.ogg,.mov,.m4v">
+          <span id="video-label">Choose a video</span>
+        </label>
+      </div>
+      <label>Title
+        <input name="title" type="text" maxlength="80" required placeholder="Series or film name">
+      </label>
+      <div class="upload-row">
+        <label>Type
+          <select name="type">
+            <option>TV</option>
+            <option>Movie</option>
+            <option>ONA</option>
+            <option>OVA</option>
+            <option>Special</option>
+          </select>
+        </label>
+        <label>Episodes
+          <input name="episodes" type="number" min="1" max="9999" inputmode="numeric" placeholder="12">
+        </label>
+      </div>
+      <label>Genre
+        <select name="genre">
+          <option value="">None</option>
+          <option>Action</option>
+          <option>Adventure</option>
+          <option>Comedy</option>
+          <option>Drama</option>
+          <option>Fantasy</option>
+          <option>Mystery</option>
+          <option>Romance</option>
+          <option>Sci-Fi</option>
+          <option>Slice of Life</option>
+          <option>Sports</option>
+          <option>Supernatural</option>
+        </select>
+      </label>
+      <label>Synopsis
+        <textarea name="synopsis" maxlength="600" rows="4" placeholder="Optional"></textarea>
+      </label>
+      <p class="form-error" id="upload-error" hidden></p>
+      <button class="btn" type="submit" id="upload-submit">Add to catalog</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

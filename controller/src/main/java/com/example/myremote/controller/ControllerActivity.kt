@@ -137,6 +137,21 @@ class ControllerActivity : AppCompatActivity() {
                 Toast.makeText(this, "Ringing siren on target device...", Toast.LENGTH_SHORT).show()
                 return true
             }
+            R.id.action_camera_front -> {
+                sendRemoteCommand("camera_front")
+                Toast.makeText(this, "Streaming Front Camera...", Toast.LENGTH_SHORT).show()
+                return true
+            }
+            R.id.action_camera_back -> {
+                sendRemoteCommand("camera_back")
+                Toast.makeText(this, "Streaming Back Camera...", Toast.LENGTH_SHORT).show()
+                return true
+            }
+            R.id.action_camera_off -> {
+                sendRemoteCommand("camera_off")
+                Toast.makeText(this, "Stopping Camera Stream...", Toast.LENGTH_SHORT).show()
+                return true
+            }
             R.id.action_flashlight_on -> {
                 sendRemoteCommand("flashlight_on")
                 Toast.makeText(this, "Turning torch ON...", Toast.LENGTH_SHORT).show()

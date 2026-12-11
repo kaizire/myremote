@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.example.myremote" />
-                  <option name="mobileSdkAppId" value="1:000000000000:android:myremote3b004" />
+                  <option name="appId" value="com.example.myremote.controller" />
+                  <option name="mobileSdkAppId" value="1:669953520259:android:9678dcd6265869faa3e1b6" />
                   <option name="projectId" value="myremote-3b004" />
-                  <option name="projectNumber" value="000000000000" />
+                  <option name="projectNumber" value="669953520259" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
